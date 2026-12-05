@@ -92,6 +92,14 @@ details.grp[open] .feat{animation:fadein .45s ease}
 .src{color:#64748b;font-size:14px;margin:8px 0 0}
 .back2{left:auto;right:24px}
 .uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gal figure{margin:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.14)}
+.gal img{display:block;width:100%;height:190px;object-fit:cover;object-position:top left}
+.gal figcaption{padding:10px 14px;font-size:14.5px;color:#475569}.gal figcaption b{display:block;color:var(--c1);font-size:16px}
+.gal figure.big{grid-column:1/-1}.gal figure.big img{height:auto}
+.lb{position:fixed;inset:0;background:rgba(15,23,42,.9);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;cursor:zoom-out;padding:20px}
+.lb.on{display:flex}.lb img{max-width:96vw;max-height:86vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.lb p{color:#fff;margin:12px 0 0;font-size:16px}
 </style>
 </head>
 <body>
@@ -100,6 +108,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <span class="icon">&#128640;</span><h1>The 64-bit HTTP job server</h1><p>Let other programs hand work to UBS and collect the answers later</p></section>
 <main>
 <div class="card reveal"><h2>What it does</h2><p class="intro">The 64-bit HTTP job server is a small program that runs UBS jobs for other programs. A program hands it a job, carries on with its own work, and collects the answer later. It never has to sit and wait, even when the job asks a slow AI model or a busy web service.</p><p>Each job is a UBS script. The server runs several jobs at the same time, each on its own worker with its own copy of the 64-bit UBS engine. It only answers programs on the same computer.</p></div>
+<div class="card reveal"><h2>See it working</h2><p style="margin-top:0;color:#64748b">The job server running for the Tax AI Copilot, an accounting program that hands it questions for an AI model. Click a picture to see it full size.</p><div class="gal"><figure class="big" data-full="../../images/win64/http-server-3.jpg"><img src="../../images/win64/http-server-3.jpg" alt="Jobs answered by AI, live" loading="lazy"><figcaption><b>Jobs answered by AI, live</b> Each red block is a question the job put to the AI model and the answer it gave. The plain lines show the server counting the requests answered, with one job running and none waiting.</figcaption></figure><figure data-full="../../images/win64/http-server-1.jpg"><img src="../../images/win64/http-server-1.jpg" alt="The server started" loading="lazy"><figcaption><b>The server started</b> Its address, two workers each with its own UBS engine, and the first job starting.</figcaption></figure><figure data-full="../../images/win64/http-server-2.jpg"><img src="../../images/win64/http-server-2.jpg" alt="Work in progress" loading="lazy"><figcaption><b>Work in progress</b> The caller carries on with its own work while the job runs and the answers arrive.</figcaption></figure></div></div>
 <div class="card reveal"><h2>How a program talks to it</h2><ul><li><b>GET /status</b> &ndash; how many workers there are and how many jobs are waiting, running, done or failed.</li><li><b>POST /job/<i>script</i></b> &ndash; start a job. The body is the job&#x27;s request. The answer gives the job number.</li><li><b>GET /job/<i>number</i></b> &ndash; the job&#x27;s state and, when it is done, its result. Adding <b>?wait=</b><i>ms</i> holds the answer until the job ends.</li><li><b>POST /shutdown</b> &ndash; finish the running jobs and stop.</li></ul><p>Any program that can make a web request can use it: a Clarion program, a 32-bit UBS script, a batch file with curl, or another service.</p></div>
 <div class="card reveal"><h2>Writing a job script</h2><p>A job script is a UBS script saved as <b><i>name</i>.ubs</b> in the server&#x27;s <b>jobscripts</b> folder. This one sends back the word it was given:</p></div>
 <div class="card reveal"><h2>A job script, step by step</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS line, then what it means in plain words.</p>
@@ -136,12 +145,14 @@ curl http://127.0.0.1:18110/job/1?wait=10000<button class="copy" type="button">C
 <div class="card reveal note"><h2>Good to know</h2><ul><li>Jobs ready to use include <b>echo</b> (a test), <b>aiask</b> (ask a local AI model) and browser jobs that open a page, put a question in and read the reply.</li><li>Only programs on the same computer can reach the server.</li><li>Set each member of the <b>ai</b> service as text in its own line, for example <b>st = '' .. ai.status;</b>.</li></ul></div>
 <div class="nav reveal"><a href="ubs-64bit.html"><small>&larr; Previous guide</small><b>UBS on 64-bit Windows</b></a><a class="nx" href="../../index.html"><small>Back to &rarr;</small><b>All services</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<div class="lb" id="lb"><img alt=""><p></p></div>
 <script>
 
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
 document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
 function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+document.querySelectorAll('.gal figure').forEach(function(f){f.addEventListener('click',function(){var l=document.getElementById('lb');l.querySelector('img').src=f.getAttribute('data-full');l.querySelector('p').textContent=(f.querySelector('figcaption')||f).textContent;l.classList.add('on');});});document.getElementById('lb').addEventListener('click',function(){this.classList.remove('on');});
 </script>
 </body>
 </html>
