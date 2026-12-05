@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Universal Script Language - UBS services guide</title>
+<style>:root{--c1:#9333ea;--c2:#c084fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+.card h3{margin:20px 0 4px;color:var(--c1);font-size:17px}.card ul li{margin:3px 0}
+</style>
+</head>
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+<a class="back" href="../index.html">&larr; All services</a>
+<span class="icon">&#128221;</span><h1>The Universal Script Language</h1><p>The language of UBS: industry-standard modern syntax, where every keyword is itself a binding</p></section>
+<main>
+<div class="card reveal"><h2>What it is</h2><p class="intro">The Universal Script Language is how people and AI tell UBS what to connect and in what order. It uses the industry-standard syntax of modern languages such as C, Java and JavaScript: statements ending in semicolons, blocks in curly braces, if and else, for and while loops, switch, functions and classes. Anyone who has seen one of those languages can read it.</p><p>Inside UBS, every keyword and operator of the language is itself a binding, plugged into UBS the same way as Excel, a database or an AI service. That is why the language is typeless (a value is text or a number as needed) and why it can grow without changing the scripts already written.</p></div>
+<div class="card reveal"><h2>A first script &ndash; step by step</h2><p style="margin-top:0;color:#64748b">Each step shows the line, then what it means in plain words.</p>
+<div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="// Monthly check - written in the Universal Script Language">// Monthly check - written in the Universal Script Language<button class="copy" type="button">Copy</button></div><p class="mean">A comment: a note for people, ignored by UBS.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="total = 0;">total = 0;<button class="copy" type="button">Copy</button></div><p class="mean">Make a variable. There is nothing to declare: a name comes into being when it is first given a value.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="sales = data [ 1200, 850, 2300, 640 ];">sales = data [ 1200, 850, 2300, 640 ];<button class="copy" type="button">Copy</button></div><p class="mean">A list of four numbers, written in one line with <b>data</b>.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="forarray(sales) { total = total + sales[key]; }">forarray(sales) { total = total + sales[key]; }<button class="copy" type="button">Copy</button></div><p class="mean">Go through the list. <b>key</b> is the position of each item (0, 1, 2, 3); add each one to the total.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="addtax = function(n)
+{
+    return n * 1.15;
+}">addtax = function(n)
+{
+    return n * 1.15;
+}<button class="copy" type="button">Copy</button></div><p class="mean">A function: a named set of steps that takes a value and returns an answer.</p></div></div>
+<div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="if (total &gt; 4000) { result = &#x27;Good month&#x27;; }
+else { result = &#x27;Below target&#x27;; }">if (total &gt; 4000) { result = 'Good month'; }
+else { result = 'Below target'; }<button class="copy" type="button">Copy</button></div><p class="mean">Choose between two paths.</p></div></div>
+<div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="messagebox(&#x27;Sales &#x27; .. total .. &#x27;, with tax &#x27; .. addtax(total) .. &#x27;: &#x27; .. result, &#x27;Monthly check&#x27;);">messagebox('Sales ' .. total .. ', with tax ' .. addtax(total) .. ': ' .. result, 'Monthly check');<button class="copy" type="button">Copy</button></div><p class="mean">Join text and numbers with <b>..</b> and show them.</p></div></div>
+</div>
+<div class="card reveal"><h2>The building blocks</h2><h3>Writing</h3><ul><li><b>a = 5;</b> &ndash; a statement ends with a semicolon</li><li><b>{ ... }  or  ... end</b> &ndash; a block of statements, in curly braces or closed with end</li><li><b>// note   # note   /* note */</b> &ndash; comments for people</li><li><b>&#x27;text&#x27;  &quot;text&quot;</b> &ndash; text in single or double quotes</li></ul><h3>Numbers</h3><ul><li><b>+  -  *  /  %</b> &ndash; add, subtract, multiply, divide, remainder</li><li><b>==  !=  &lt;&gt;  &lt;  &gt;  &lt;=  &gt;=</b> &ndash; compare numbers</li><li><b>&amp;  |  ^  ~  &lt;&lt;  &gt;&gt;</b> &ndash; bit operations</li><li><b>+ 0</b> &ndash; make a value a number</li></ul><h3>Text</h3><ul><li><b>..</b> &ndash; join text: 'Total ' .. t</li><li><b>$=  $!=  $&lt;  $&gt;  $&lt;=  $&gt;=</b> &ndash; compare text (alphabetical order)</li><li><b>&gt;&lt;</b> &ndash; contains: 'hello world' &gt;&lt; 'wor' is true</li><li><b>&#x27;&#x27; ..</b> &ndash; make a value text</li></ul><h3>Logic</h3><ul><li><b>&amp;&amp;  and</b> &ndash; both are true</li><li><b>||  or</b> &ndash; either is true</li><li><b>^^</b> &ndash; exactly one is true</li><li><b>!</b> &ndash; not</li></ul><h3>Choosing and repeating</h3><ul><li><b>if ( ) { } else { }</b> &ndash; choose a path</li><li><b>switch ( ) { case ( ) ... default: ... }</b> &ndash; choose one of many; only the matching case runs</li><li><b>while ( ) { }</b> &ndash; repeat while something is true</li><li><b>for (a = 1; a &lt;= 10; a = a + 1) { }</b> &ndash; count from one value to another</li><li><b>loop(n) { }</b> &ndash; repeat n times</li><li><b>forarray(x) { }</b> &ndash; go through the numbered items of x, in order, with key</li><li><b>foreach(x) { }</b> &ndash; go through every item of x, numbered or named, with key</li><li><b>break  continue  return  exit</b> &ndash; leave a loop, skip to its next turn, leave a function, end the script</li></ul><h3>Building your own</h3><ul><li><b>name = function(n) { return ...; }</b> &ndash; a function; arg[0] or args(n) also give its values</li><li><b>name = class ... end</b> &ndash; a class: data and functions kept together, with this.</li><li><b>inherit(parent)</b> &ndash; a class takes everything from another class</li><li><b>global.name</b> &ndash; a variable or function shared by the whole script</li><li><b>data { a:1, b:&quot;x&quot; }  data [ 1, 2 ]</b> &ndash; write a record or a list in one line</li></ul><h3>Built in</h3><ul><li><b>print( )</b> &ndash; write text to the output</li><li><b>assert(test, message)</b> &ndash; stop with the message if the test is false</li><li><b>exists(x, key)</b> &ndash; 1 when x has an item with that key</li><li><b>remove(x, key)</b> &ndash; remove an item</li><li><b>after(x, key)</b> &ndash; the key that comes after key, to walk through items one by one</li><li><b>source(file)</b> &ndash; run another script file</li><li><b>addon(name, folder)</b> &ndash; load an add-in, such as the PDF reader</li></ul></div>
+<div class="card reveal"><h2>Records and lists</h2><p>Every variable can hold items, numbered or named, so lists and records need no special setup.</p><div class="code" data-code="customer = data { code:&#x27;C100&#x27;, name:&#x27;Acme Ltd&#x27;, balance:1250.50 };
+messagebox(customer.name .. &#x27; owes &#x27; .. customer.balance, &#x27;Customer&#x27;);
+codes[0] = &#x27;A100&#x27;; codes[1] = &#x27;A200&#x27;; codes[&#x27;spare&#x27;] = &#x27;Z999&#x27;;
+if (exists(codes, &#x27;spare&#x27;)) { remove(codes, &#x27;spare&#x27;); }">customer = data { code:'C100', name:'Acme Ltd', balance:1250.50 };
+messagebox(customer.name .. ' owes ' .. customer.balance, 'Customer');
+codes[0] = 'A100'; codes[1] = 'A200'; codes['spare'] = 'Z999';
+if (exists(codes, 'spare')) { remove(codes, 'spare'); }<button class="copy" type="button">Copy</button></div><p class="mean">A record written with <b>data</b>, read by name; a list filled item by item; and a named item checked for and removed.</p></div>
+<div class="card reveal"><h2>A class</h2><p>Classes keep data and the functions that work on it together. One class can inherit another.</p><div class="code" data-code="account = class
+    this.balance = 0;
+    this.pay = function(a)
+        balance = balance + a;
+    end
+    this.owing = function
+        return balance;
+    end
+end
+account.pay(100);
+account.pay(50);
+messagebox(&#x27;Paid &#x27; .. account.owing(), &#x27;Account&#x27;);">account = class
+    this.balance = 0;
+    this.pay = function(a)
+        balance = balance + a;
+    end
+    this.owing = function
+        return balance;
+    end
+end
+account.pay(100);
+account.pay(50);
+messagebox('Paid ' .. account.owing(), 'Account');<button class="copy" type="button">Copy</button></div><p class="mean">An account with a balance and two functions. <b>this.</b> makes a member that can be reached from outside; <b>end</b> closes each block.</p></div>
+<div class="card reveal"><h2>Choosing one of many</h2><div class="code" data-code="switch (month)
+{
+case (1)
+    q = &#x27;Q1&#x27;;
+case (4)
+    q = &#x27;Q2&#x27;;
+default:
+    q = &#x27;Other&#x27;;
+}">switch (month)
+{
+case (1)
+    q = 'Q1';
+case (4)
+    q = 'Q2';
+default:
+    q = 'Other';
+}<button class="copy" type="button">Copy</button></div><p class="mean">Only the matching case runs, so there is no need for break after each one, unlike C and JavaScript.</p></div>
+<div class="card reveal"><h2>Every item, numbered or named</h2><div class="code" data-code="prices[0] = 10; prices[1] = 20; prices[&#x27;extra&#x27;] = 5;
+total = 0;
+foreach(prices) { total = total + prices[key]; }">prices[0] = 10; prices[1] = 20; prices['extra'] = 5;
+total = 0;
+foreach(prices) { total = total + prices[key]; }<button class="copy" type="button">Copy</button></div><p class="mean"><b>foreach</b> visits every item, including named ones (total 35). <b>forarray</b> would visit only the numbered items 0 and 1 (total 30).</p></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>A function sees its own values and anything named <b>global.</b> Write shared variables and functions as <b>global.name</b>.</li><li>Values are typeless: <b>+ 0</b> makes a number, <b>'' ..</b> makes text. Compare text with the <b>$</b> forms such as <b>$=</b>, and numbers with <b>==</b>.</li><li>Every service in this guide is used from the same language: <b>qtgui.create(...)</b>, <b>odbc.query(...)</b>, <b>ai.ask(...)</b>.</li><li>A script can begin with <b>#!</b> on its first line; UBS treats it as a comment.</li></ul></div>
+<div class="nav reveal"><a href="guides/text-files.html"><small>Start with a guide &rarr;</small><b>Read and write a text file</b></a><a class="nx" href="../index.html"><small>Back to &rarr;</small><b>All services</b></a></div></main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+</script>
+</body>
+</html>
