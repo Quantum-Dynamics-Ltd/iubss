@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect it to Telegram - UBS services guide</title>
+<style>:root{--c1:#2563eb;--c2:#3b82f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+</style>
+<link rel="stylesheet" href="../../css/brand.css?v=3">
+<link rel="icon" type="image/png" href="../../images/brand/qd-icon.png">
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="../../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
+<a class="back" href="index.html">&larr; AI Agent home</a>
+<span class="icon">&#128172;</span><h1>Connect it to Telegram</h1><p>Talk to the agent from your phone, through your own Telegram bot</p></section>
+<main>
+<div class="card reveal"><p class="uses" style="margin:0">AI Agent UBSBindable: <a href="index.html">The AI Agent UBSBindable</a><a href="from-ai-to-agent.html">From the AI service to an agent</a><a href="threads.html">Its own threads</a><a href="agent-loop.html">The agent loop</a><a href="workspace.html">Tools, skills, memory and heartbeat</a><a href="http-server.html">Agents in the 64-bit HTTP job server</a><a href="telegram.html" style="outline:2px solid currentColor">Connect it to Telegram</a><a href="script-usage.html">Use it from a script</a><a href="build-with-ai.html">Build it with AI</a></p></div>
+<div class="card reveal"><h2>What it does</h2><p class="intro">The Telegram UBSBindable is a small add-in that connects UBS to your own Telegram bot. Messages you send the bot reach your script or the AI agent, and the answers come back to your phone.</p><p style="margin:0">It asks Telegram for new messages over HTTPS (long polling), so the computer needs no public web address and no open port. Only the people you allow can reach it. Built for Windows 32-bit and 64-bit; the same source builds for Linux.</p></div>
+<div class="card reveal"><h2>Before you start</h2><ul><li>In Telegram, open <b>@BotFather</b>, send <b>/newbot</b>, give it a name and a user name ending in <b>bot</b>. BotFather answers with the bot's token.</li><li>Tap the token to copy it, and save it as the only line of a text file outside your scripts, for example C:\ubskeys\telegram.token. Copying avoids typing mistakes: one wrong letter (O for 0) makes Telegram refuse it.</li><li>Never put the token in a script or a message. Anyone with the token controls the bot.</li></ul></div>
+<div class="card reveal"><h2>Step 1 &ndash; find your chat id</h2><p style="margin-top:0;color:#64748b">Run this, then send your bot any message within 2 minutes.</p><div class="code" data-code="addon(&#x27;telegram&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+tg = newtelegram();
+tg.tokenfile = &#x27;C:\\ubskeys\\telegram.token&#x27;;
+tg.allow = &#x27;&#x27;;
+ok = &#x27;&#x27; .. tg.start();
+b = &#x27;&#x27; .. tg.bot;
+loop(120) { m = &#x27;&#x27; .. tg.next(1000); }
+lr = &#x27;&#x27; .. tg.lastrejected;
+print(&#x27;bot=&#x27; .. b .. &#x27; last refused=&#x27; .. lr);
+tg.stop();">addon('telegram', 'C:\\UBS\\addons\\');
+tg = newtelegram();
+tg.tokenfile = 'C:\\ubskeys\\telegram.token';
+tg.allow = '';
+ok = '' .. tg.start();
+b = '' .. tg.bot;
+loop(120) { m = '' .. tg.next(1000); }
+lr = '' .. tg.lastrejected;
+print('bot=' .. b .. ' last refused=' .. lr);
+tg.stop();<button class="copy" type="button">Copy</button></div><p class="mean">With allow empty, every sender is refused, and lastrejected shows who it was, with the chat id to allow.</p></div>
+<div class="card reveal"><h2>Step 2 &ndash; answer your messages</h2><div class="code" data-code="addon(&#x27;telegram&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+tg = newtelegram();
+tg.tokenfile = &#x27;C:\\ubskeys\\telegram.token&#x27;;
+tg.allow = &#x27;YOUR-CHAT-ID&#x27;;
+ok = &#x27;&#x27; .. tg.start();
+if (ok $= &#x27;1&#x27;) {
+  loop(300) {
+    m = &#x27;&#x27; .. tg.next(1000);
+    if (cstrlen(m) &gt; 0) {
+      chat = &#x27;&#x27; .. jsonread(m, &#x27;chat&#x27;);
+      text = &#x27;&#x27; .. jsonread(m, &#x27;text&#x27;);
+      tg.send(chat, &#x27;UBS received: &#x27; .. text);
+    }
+  }
+}
+tg.stop();">addon('telegram', 'C:\\UBS\\addons\\');
+tg = newtelegram();
+tg.tokenfile = 'C:\\ubskeys\\telegram.token';
+tg.allow = 'YOUR-CHAT-ID';
+ok = '' .. tg.start();
+if (ok $= '1') {
+  loop(300) {
+    m = '' .. tg.next(1000);
+    if (cstrlen(m) &gt; 0) {
+      chat = '' .. jsonread(m, 'chat');
+      text = '' .. jsonread(m, 'text');
+      tg.send(chat, 'UBS received: ' .. text);
+    }
+  }
+}
+tg.stop();<button class="copy" type="button">Copy</button></div><p class="mean">For 5 minutes, every message from your chat comes straight back as "UBS received: ...". This proves the whole round trip.</p></div>
+<div class="card reveal"><h2>Step 3 &ndash; hand each message to the AI agent</h2><div class="code" data-code="addon(&#x27;telegram&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+addon(&#x27;aiagent&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+tg = newtelegram();
+tg.tokenfile = &#x27;C:\\ubskeys\\telegram.token&#x27;;
+tg.allow = &#x27;YOUR-CHAT-ID&#x27;;
+agent = newaiagent();
+agent.provider = &#x27;local&#x27;;
+agent.host = &#x27;127.0.0.1&#x27;;
+agent.port = &#x27;FOUNDRY-PORT&#x27;;
+agent.model = &#x27;qwen2.5-1.5b-instruct-generic-cpu:4&#x27;;
+agent.workspace = &#x27;C:\\ubsagent\\&#x27;;
+agent.session = &#x27;telegram&#x27;;
+ok = &#x27;&#x27; .. tg.start();
+if (ok $= &#x27;1&#x27;) {
+  agent.start();
+  loop(100000) {
+    m = &#x27;&#x27; .. tg.next(2000);
+    if (cstrlen(m) &gt; 0) {
+      chat = &#x27;&#x27; .. jsonread(m, &#x27;chat&#x27;);
+      text = &#x27;&#x27; .. jsonread(m, &#x27;text&#x27;);
+      tg.typing(chat);
+      id = agent.send(text);
+      loop(600) { if (agent.wait(id, 1000) == 1) { break; } if (key % 4 == 3) { tg.typing(chat); } }
+      a = &#x27;&#x27; .. agent.reply(id);
+      if (cstrlen(a) &gt; 0) { tg.send(chat, a); } else { tg.send(chat, &#x27;Sorry: &#x27; .. agent.error(id)); }
+    }
+  }
+  agent.stop();
+}
+tg.stop();">addon('telegram', 'C:\\UBS\\addons\\');
+addon('aiagent', 'C:\\UBS\\addons\\');
+tg = newtelegram();
+tg.tokenfile = 'C:\\ubskeys\\telegram.token';
+tg.allow = 'YOUR-CHAT-ID';
+agent = newaiagent();
+agent.provider = 'local';
+agent.host = '127.0.0.1';
+agent.port = 'FOUNDRY-PORT';
+agent.model = 'qwen2.5-1.5b-instruct-generic-cpu:4';
+agent.workspace = 'C:\\ubsagent\\';
+agent.session = 'telegram';
+ok = '' .. tg.start();
+if (ok $= '1') {
+  agent.start();
+  loop(100000) {
+    m = '' .. tg.next(2000);
+    if (cstrlen(m) &gt; 0) {
+      chat = '' .. jsonread(m, 'chat');
+      text = '' .. jsonread(m, 'text');
+      tg.typing(chat);
+      id = agent.send(text);
+      loop(600) { if (agent.wait(id, 1000) == 1) { break; } if (key % 4 == 3) { tg.typing(chat); } }
+      a = '' .. agent.reply(id);
+      if (cstrlen(a) &gt; 0) { tg.send(chat, a); } else { tg.send(chat, 'Sorry: ' .. agent.error(id)); }
+    }
+  }
+  agent.stop();
+}
+tg.stop();<button class="copy" type="button">Copy</button></div><p class="mean">Each message becomes an agent task; Telegram shows typing... while the agent works, then the reply arrives. Here the model runs on the computer itself through Foundry Local, so nothing leaves it except the Telegram messages.</p></div>
+<div class="card reveal"><h2>Run it in the 64-bit HTTP job server</h2><p>In the <a href="http-server.html">64-bit HTTP job server</a> the same work is split into two jobs. The <b>telegram</b> job holds the bot connection; each allowed message becomes an <b>agent</b> job in a lane for that chat, so one conversation never runs two turns at once, and each chat keeps its own session.</p><div class="code" data-code="curl -X POST --data &quot;{\&quot;minutes\&quot;:60,\&quot;port\&quot;:\&quot;FOUNDRY-PORT\&quot;,\&quot;model\&quot;:\&quot;qwen2.5-1.5b-instruct-generic-cpu:4\&quot;}&quot; http://127.0.0.1:18110/job/telegram">curl -X POST --data "{\"minutes\":60,\"port\":\"FOUNDRY-PORT\",\"model\":\"qwen2.5-1.5b-instruct-generic-cpu:4\"}" http://127.0.0.1:18110/job/telegram<button class="copy" type="button">Copy</button></div><p class="mean">Starts the Telegram channel for an hour. Give the server one worker more than the agents need, because the telegram job holds one.</p></div>
+<div class="card reveal"><h2>Members</h2><details class="grp" open><summary>Members<span class="chev">&#9662;</span></summary><div class="feat"><code>token</code><span>the bot token; never read back or written anywhere</span></div><div class="feat"><code>tokenfile</code><span>a file whose first line is the token - keeps it out of scripts</span></div><div class="feat"><code>allow</code><span>chat or user ids, comma separated; '*' = anyone; empty = nobody</span></div><div class="feat"><code>poll</code><span>seconds Telegram holds each request open (default 10)</span></div><div class="feat"><code>start()</code><span>checks the token with Telegram and starts the receive thread; 1 connected, 0 failed</span></div><div class="feat"><code>next(ms)</code><span>the next allowed message as JSON, or '' when none came within ms</span></div><div class="feat"><code>send(chat, text)</code><span>sends text; long text goes in several messages</span></div><div class="feat"><code>typing(chat)</code><span>shows typing... for about 5 seconds</span></div><div class="feat"><code>stop()</code><span>ends the receive thread</span></div><div class="feat"><code>bot</code><span>the bot's user name (read)</span></div><div class="feat"><code>error</code><span>the last problem, for example HTTP 401 for a wrong token (read)</span></div><div class="feat"><code>lastrejected</code><span>who was last refused, with their chat id (read)</span></div><div class="feat"><code>received, rejected, waiting, running</code><span>counts and state (read)</span></div></details></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>Read every member as text in its own statement before comparing it: ok = '' .. tg.start(); then if (ok $= '1').</li><li>Test for a message with if (cstrlen(m) > 0) { ... }.</li><li>Ids are text: Telegram ids can be larger than a 32-bit number.</li><li>Only one program may read a bot's messages at a time; a second one gets HTTP 409.</li><li>Messages wait at Telegram for up to 24 hours while nothing is reading them.</li></ul></div>
+<div class="card reveal"><h2>Other channels</h2><ul><li><b>Email and SMS</b>: already in UBS through <a href="../newmail.html">newmail</a>.</li><li><b>Slack and Discord</b>: both connect out from the computer over a WebSocket, so they fit the same pattern as Telegram.</li><li><b>WhatsApp</b>: only through Meta's WhatsApp Business Cloud API, which needs a business number and a public HTTPS address for incoming messages.</li></ul></div>
+<div class="card reveal"><p class="src" style="margin:0">Written with the help of Claude, an AI by Anthropic.</p></div>
+<div class="nav reveal"><a href="http-server.html"><small>&larr; Previous</small><b>Agents in the 64-bit HTTP job server</b></a><a class="nx" href="script-usage.html"><small>Next &rarr;</small><b>Use it from a script</b></a></div></main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+</script>
+</body>
+</html>

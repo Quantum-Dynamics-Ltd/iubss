@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create a UBSBindable - UBS services guide</title>
+<style>:root{--c1:#2563eb;--c2:#3b82f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+</style>
+<link rel="stylesheet" href="../../css/brand.css?v=3">
+<link rel="icon" type="image/png" href="../../images/brand/qd-icon.png">
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="../../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
+<a class="back" href="../../index.html">&larr; All services</a>
+<span class="icon">&#128295;</span><h1>Create a UBSBindable</h1><p>Add your own service to UBS as a small Windows DLL</p></section>
+<main>
+<div class="card reveal"><h2>What it does</h2><p class="intro">A UBSBindable is an object a UBS script can create and use: read its properties, set them and call its methods. Every UBS service on this site is one. A new UBSBindable is written in C++ as an add-in DLL that scripts load with <b>addon()</b>.</p>
+<p>An add-in needs only the three public UBS headers: <b>compat.h</b>, <b>scriptinterface.h</b> and <b>scriptbindable.h</b>. Every UBSBindable class derives from <b>ubsbindable</b>, declared in scriptbindable.h. It needs no UBS engine source and does not link to ubs3win32.lib, because the engine hands its interface to the add-in when the add-in is loaded.</p>
+<p class="uses" style="margin:0">Built the same way: <a href="../newpdf.html">newpdf</a><a href="../newpropresolver.html">newpropresolver</a><a href="../newpropwriter.html">newpropwriter</a></p></div>
+<div class="card reveal"><h2>How a script reaches it</h2><ul class="chips"><li>addon('hello')</li><li>scripthello.dll loaded</li><li>scripthello(ifc) binds newgreeter</li><li>g = newgreeter()</li><li>g.name, g.greet()</li></ul>
+<p>addon('hello') looks for <b>scripthello.dll</b> and calls its exported function <b>scripthello</b>. That function binds the names the script will use. When the script writes <b>g.greet('Ada')</b>, the engine first calls <b>selectMember</b> with "greet", then <b>invoke</b> with the parameters. Reading <b>g.count</b> calls <b>getAsInteger</b> or <b>getAsString</b>; setting <b>g.name = 'Ada'</b> calls <b>setToString</b>.</p>
+<p style="margin-bottom:0">addon() looks for the DLL in this order: the folder given as its second parameter (ending in a back slash), .\Debug\, \Program Files\ubs\script\addons.3\, \Program Files\ubs\script\addons\, and then the usual Windows DLL search. On Linux addon('hello') loads <b>libscripthello.so</b>, from the folder given or from /usr/script/addons.1/.</p></div>
+<div class="card reveal"><h2>Build it &ndash; step by step</h2><p style="margin-top:0;color:#64748b">The example is a greeter: a property <b>name</b>, a method <b>greet</b> and a counter <b>count</b>. Each step shows the C++ code, then what it does in plain words.</p>
+<div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="// Visual Studio: new project, Dynamic-Link Library, platform Win32 (x86).
+// C/C++ &gt; Additional Include Directories: the UBS include folder.
+// Target name: scripthello  (the DLL must be called script + add-in name).
+// No ubs3win32.lib: the engine hands its interface to the add-in at run time.
+
+// Or from an x86 Developer Command Prompt:
+cl /LD /EHsc /I &quot;C:\ubs\include&quot; greeter.cpp /Fe:scripthello.dll
+
+// Linux: the same source as a shared library
+g++ -shared -fPIC -O2 -I /opt/ubs/include greeter.cpp -o libscripthello.so">// Visual Studio: new project, Dynamic-Link Library, platform Win32 (x86).
+// C/C++ &gt; Additional Include Directories: the UBS include folder.
+// Target name: scripthello  (the DLL must be called script + add-in name).
+// No ubs3win32.lib: the engine hands its interface to the add-in at run time.
+
+// Or from an x86 Developer Command Prompt:
+cl /LD /EHsc /I "C:\ubs\include" greeter.cpp /Fe:scripthello.dll
+
+// Linux: the same source as a shared library
+g++ -shared -fPIC -O2 -I /opt/ubs/include greeter.cpp -o libscripthello.so<button class="copy" type="button">Copy</button></div><p class="mean">Make a Windows DLL with the same bitness as the UBS engine: 32-bit for ubs3win32.dll, 64-bit for the 64-bit edition. On Linux the same source becomes libscripthello.so.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="#include &lt;string&gt;
+#include &lt;string.h&gt;
+#ifndef _WIN32                  // Linux
+#include &lt;strings.h&gt;
+#define _stricmp strcasecmp
+#define __cdecl
+typedef unsigned char byte;
+#endif
+#include &quot;scriptbindable.h&quot;     // also brings in scriptinterface.h and compat.h
+
+enum { GREET_NONE, GREET_NAME, GREET_GREET, GREET_COUNT };
+
+struct GreeterMember { const char *name; int equ; };
+
+static const GreeterMember greeterMembers[] =
+{
+    { &quot;name&quot;,  GREET_NAME  },     // property: read and set
+    { &quot;greet&quot;, GREET_GREET },     // method: greet() or greet(name)
+    { &quot;count&quot;, GREET_COUNT }      // property: read only
+};
+static const int greeterMemberCount = sizeof(greeterMembers) / sizeof(greeterMembers[0]);
+
+static int findMember(string_t memberName)
+{
+    for (int i = 0; i &lt; greeterMemberCount; i++)
+    {
+        if (memberName != NULL &amp;&amp; _stricmp(memberName, greeterMembers[i].name) == 0)
+        {
+            return greeterMembers[i].equ;
+        }
+    }
+    return GREET_NONE;
+}">#include &lt;string&gt;
+#include &lt;string.h&gt;
+#ifndef _WIN32                  // Linux
+#include &lt;strings.h&gt;
+#define _stricmp strcasecmp
+#define __cdecl
+typedef unsigned char byte;
+#endif
+#include "scriptbindable.h"     // also brings in scriptinterface.h and compat.h
+
+enum { GREET_NONE, GREET_NAME, GREET_GREET, GREET_COUNT };
+
+struct GreeterMember { const char *name; int equ; };
+
+static const GreeterMember greeterMembers[] =
+{
+    { "name",  GREET_NAME  },     // property: read and set
+    { "greet", GREET_GREET },     // method: greet() or greet(name)
+    { "count", GREET_COUNT }      // property: read only
+};
+static const int greeterMemberCount = sizeof(greeterMembers) / sizeof(greeterMembers[0]);
+
+static int findMember(string_t memberName)
+{
+    for (int i = 0; i &lt; greeterMemberCount; i++)
+    {
+        if (memberName != NULL &amp;&amp; _stricmp(memberName, greeterMembers[i].name) == 0)
+        {
+            return greeterMembers[i].equ;
+        }
+    }
+    return GREET_NONE;
+}<button class="copy" type="button">Copy</button></div><p class="mean">List the members a script can use. Each name gets a number; the case of the letters does not matter.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="class GreeterBindable : public ubsbindable
+{
+public:
+    GreeterBindable() : shareCount(1), memberEqu(GREET_NONE), greetCount(0), personName(&quot;World&quot;) {}
+    ~GreeterBindable() {}
+
+    void CALL_TYPE share()   { shareCount++; }
+    void CALL_TYPE unShare() { shareCount--; if (shareCount &lt;= 0) { delete this; } }
+    ScriptBindable* CALL_TYPE copy() { share(); return this; }">class GreeterBindable : public ubsbindable
+{
+public:
+    GreeterBindable() : shareCount(1), memberEqu(GREET_NONE), greetCount(0), personName("World") {}
+    ~GreeterBindable() {}
+
+    void CALL_TYPE share()   { shareCount++; }
+    void CALL_TYPE unShare() { shareCount--; if (shareCount &lt;= 0) { delete this; } }
+    ScriptBindable* CALL_TYPE copy() { share(); return this; }<button class="copy" type="button">Copy</button></div><p class="mean">The object starts with one reference, the one its creator holds. share adds a reference and unShare removes one; at zero the object deletes itself. copy hands the same object to a script variable.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="    ScriptBindable* CALL_TYPE selectMember(string_t memberName, integer_t equ, integer_t addressType)
+    {
+        memberEqu = findMember(memberName);
+        share();                  // the reference returned belongs to the engine
+        return this;
+    }
+    void      CALL_TYPE removeMember(string_t memberName) {}
+    integer_t CALL_TYPE existsMember(string_t memberName) { return findMember(memberName) != GREET_NONE; }
+    integer_t CALL_TYPE nextMemberName(string_t *memberName) { return 0; }">    ScriptBindable* CALL_TYPE selectMember(string_t memberName, integer_t equ, integer_t addressType)
+    {
+        memberEqu = findMember(memberName);
+        share();                  // the reference returned belongs to the engine
+        return this;
+    }
+    void      CALL_TYPE removeMember(string_t memberName) {}
+    integer_t CALL_TYPE existsMember(string_t memberName) { return findMember(memberName) != GREET_NONE; }
+    integer_t CALL_TYPE nextMemberName(string_t *memberName) { return 0; }<button class="copy" type="button">Copy</button></div><p class="mean">The engine names the member the script wrote after the dot. The object remembers it as the member in focus and returns itself.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="    integer_t CALL_TYPE getAsInteger() { return memberEqu == GREET_COUNT ? greetCount : 0; }
+    number_t  CALL_TYPE getAsNumber()  { return (number_t)getAsInteger(); }
+    string_t  CALL_TYPE getAsString()
+    {
+        if (memberEqu == GREET_NAME)       { answerText = personName; }
+        else if (memberEqu == GREET_COUNT) { answerText = std::to_string(greetCount); }
+        else                               { answerText = &quot;&quot;; }
+        return answerText.c_str();
+    }
+
+    void CALL_TYPE setToString(string_t text)
+    {
+        if (memberEqu == GREET_NAME &amp;&amp; text != NULL) { personName = text; }
+    }
+    void CALL_TYPE setToInteger(integer_t integer) { setToString(std::to_string(integer).c_str()); }
+    void CALL_TYPE setToNumber(number_t number)    { setToInteger((integer_t)number); }
+    void CALL_TYPE setToBindable(ScriptBindable *b)
+    {
+        // b is borrowed: read its text, never unShare it
+        if (b != NULL &amp;&amp; b != this) { setToString(b-&gt;getAsString()); }
+    }">    integer_t CALL_TYPE getAsInteger() { return memberEqu == GREET_COUNT ? greetCount : 0; }
+    number_t  CALL_TYPE getAsNumber()  { return (number_t)getAsInteger(); }
+    string_t  CALL_TYPE getAsString()
+    {
+        if (memberEqu == GREET_NAME)       { answerText = personName; }
+        else if (memberEqu == GREET_COUNT) { answerText = std::to_string(greetCount); }
+        else                               { answerText = ""; }
+        return answerText.c_str();
+    }
+
+    void CALL_TYPE setToString(string_t text)
+    {
+        if (memberEqu == GREET_NAME &amp;&amp; text != NULL) { personName = text; }
+    }
+    void CALL_TYPE setToInteger(integer_t integer) { setToString(std::to_string(integer).c_str()); }
+    void CALL_TYPE setToNumber(number_t number)    { setToInteger((integer_t)number); }
+    void CALL_TYPE setToBindable(ScriptBindable *b)
+    {
+        // b is borrowed: read its text, never unShare it
+        if (b != NULL &amp;&amp; b != this) { setToString(b-&gt;getAsString()); }
+    }<button class="copy" type="button">Copy</button></div><p class="mean">Reading and setting properties. The getAs and setTo functions act on the member in focus. Text handed back is kept in the object so it stays valid after the function returns.</p></div></div>
+<div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="    integer_t CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        // Read every parameter into a local copy first.
+        int paramCount = ifc-&gt;getParamCount();
+        std::string firstParam = paramCount &gt;= 1 ? ifc-&gt;getParamAsString(0) : &quot;&quot;;
+
+        switch (memberEqu)
+        {
+        case GREET_GREET:
+            if (paramCount &gt;= 1) { personName = firstParam; }
+            greetCount++;
+            answerText = &quot;Hello, &quot; + personName + &quot;!&quot;;
+            ifc-&gt;setReturnString(answerText.c_str());
+            break;
+        default:
+            ifc-&gt;setReturnInteger(0);
+            break;
+        }
+        return BINDING_HANDLED;
+    }
+
+    string_t CALL_TYPE getDescription(byte metatype) { return &quot;GreeterBindable&quot;; }
+    void*    CALL_TYPE getBinding() { return this; }
+
+private:
+    int         shareCount;
+    int         memberEqu;
+    int         greetCount;
+    std::string personName;
+    std::string answerText;     // text handed back stays alive until the next answer
+};">    integer_t CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        // Read every parameter into a local copy first.
+        int paramCount = ifc-&gt;getParamCount();
+        std::string firstParam = paramCount &gt;= 1 ? ifc-&gt;getParamAsString(0) : "";
+
+        switch (memberEqu)
+        {
+        case GREET_GREET:
+            if (paramCount &gt;= 1) { personName = firstParam; }
+            greetCount++;
+            answerText = "Hello, " + personName + "!";
+            ifc-&gt;setReturnString(answerText.c_str());
+            break;
+        default:
+            ifc-&gt;setReturnInteger(0);
+            break;
+        }
+        return BINDING_HANDLED;
+    }
+
+    string_t CALL_TYPE getDescription(byte metatype) { return "GreeterBindable"; }
+    void*    CALL_TYPE getBinding() { return this; }
+
+private:
+    int         shareCount;
+    int         memberEqu;
+    int         greetCount;
+    std::string personName;
+    std::string answerText;     // text handed back stays alive until the next answer
+};<button class="copy" type="button">Copy</button></div><p class="mean">Calling a method. invoke reads the parameters, does the work and sets the answer. Parameter 0 is the first parameter the script wrote.</p></div></div>
+<div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="// newgreeter - the function the script calls. Kept by the engine for the whole run.
+class GreeterNewBindable : public ubsbindable
+{
+public:
+    integer_t       CALL_TYPE getAsInteger()                        { return 0; }
+    number_t        CALL_TYPE getAsNumber()                         { return 0.0; }
+    string_t        CALL_TYPE getAsString()                         { return &quot;&quot;; }
+    ScriptBindable* CALL_TYPE copy()                                { return NULL; }
+    void            CALL_TYPE setToInteger(integer_t)               {}
+    void            CALL_TYPE setToNumber(number_t)                 {}
+    void            CALL_TYPE setToString(string_t)                 {}
+    void            CALL_TYPE setToBindable(ScriptBindable *)       {}
+    integer_t       CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        GreeterBindable *greeter = new GreeterBindable();
+        ifc-&gt;setReturnBindable(greeter);   // the engine takes its own reference
+        greeter-&gt;unShare();                // release the construction reference
+        return BINDING_HANDLED;
+    }
+    ScriptBindable* CALL_TYPE selectMember(string_t, integer_t, integer_t) { return NULL; }
+    void            CALL_TYPE removeMember(string_t)                {}
+    integer_t       CALL_TYPE existsMember(string_t)                { return 0; }
+    integer_t       CALL_TYPE nextMemberName(string_t *memberName)  { *memberName = &quot;&quot;; return 0; }
+    void            CALL_TYPE share()                               {}
+    void            CALL_TYPE unShare()                             {}
+    string_t        CALL_TYPE getDescription(byte)                  { return &quot;bound function&quot;; }
+    void*           CALL_TYPE getBinding()                          { return this; }
+};
+
+// The entry point: addon(&#x27;hello&#x27;) loads scripthello.dll and calls scripthello.
+extern &quot;C&quot; DLL_EXPORT void __cdecl scripthello(ScriptInterface *ifc)
+{
+    ifc-&gt;bindBindable(&quot;newgreeter&quot;, new GreeterNewBindable());
+}">// newgreeter - the function the script calls. Kept by the engine for the whole run.
+class GreeterNewBindable : public ubsbindable
+{
+public:
+    integer_t       CALL_TYPE getAsInteger()                        { return 0; }
+    number_t        CALL_TYPE getAsNumber()                         { return 0.0; }
+    string_t        CALL_TYPE getAsString()                         { return ""; }
+    ScriptBindable* CALL_TYPE copy()                                { return NULL; }
+    void            CALL_TYPE setToInteger(integer_t)               {}
+    void            CALL_TYPE setToNumber(number_t)                 {}
+    void            CALL_TYPE setToString(string_t)                 {}
+    void            CALL_TYPE setToBindable(ScriptBindable *)       {}
+    integer_t       CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        GreeterBindable *greeter = new GreeterBindable();
+        ifc-&gt;setReturnBindable(greeter);   // the engine takes its own reference
+        greeter-&gt;unShare();                // release the construction reference
+        return BINDING_HANDLED;
+    }
+    ScriptBindable* CALL_TYPE selectMember(string_t, integer_t, integer_t) { return NULL; }
+    void            CALL_TYPE removeMember(string_t)                {}
+    integer_t       CALL_TYPE existsMember(string_t)                { return 0; }
+    integer_t       CALL_TYPE nextMemberName(string_t *memberName)  { *memberName = ""; return 0; }
+    void            CALL_TYPE share()                               {}
+    void            CALL_TYPE unShare()                             {}
+    string_t        CALL_TYPE getDescription(byte)                  { return "bound function"; }
+    void*           CALL_TYPE getBinding()                          { return this; }
+};
+
+// The entry point: addon('hello') loads scripthello.dll and calls scripthello.
+extern "C" DLL_EXPORT void __cdecl scripthello(ScriptInterface *ifc)
+{
+    ifc-&gt;bindBindable("newgreeter", new GreeterNewBindable());
+}<button class="copy" type="button">Copy</button></div><p class="mean">The factory and the entry point. The script calls newgreeter() to get a new greeter; the entry point binds that name when addon() loads the DLL.</p></div></div>
+</div>
+<div class="card reveal"><h2>Use it from a script</h2><div class="code" data-code="addon(&#x27;hello&#x27;, &#x27;C:\\uniscriptdlls\\&#x27;);
+g = newgreeter();
+print(g.greet());
+g.name = &#x27;Ada&#x27;;
+print(g.greet());
+print(g.greet(&#x27;UBS&#x27;));
+print(g.count);">addon('hello', 'C:\\uniscriptdlls\\');
+g = newgreeter();
+print(g.greet());
+g.name = 'Ada';
+print(g.greet());
+print(g.greet('UBS'));
+print(g.count);<button class="copy" type="button">Copy</button></div><p class="mean">Copy scripthello.dll to C:\uniscriptdlls\ and run the script. It prints "Hello, World!", "Hello, Ada!", "Hello, UBS!" and 3.</p></div>
+<div class="card reveal"><h2>The whole example</h2><details class="full"><summary>Show greeter.cpp</summary><div class="code" data-code="// greeter.cpp - scripthello.dll, a UBS UBSBindable add-in
+#include &lt;string&gt;
+#include &lt;string.h&gt;
+#ifndef _WIN32                  // Linux
+#include &lt;strings.h&gt;
+#define _stricmp strcasecmp
+#define __cdecl
+typedef unsigned char byte;
+#endif
+#include &quot;scriptbindable.h&quot;     // also brings in scriptinterface.h and compat.h
+
+enum { GREET_NONE, GREET_NAME, GREET_GREET, GREET_COUNT };
+
+struct GreeterMember { const char *name; int equ; };
+
+static const GreeterMember greeterMembers[] =
+{
+    { &quot;name&quot;,  GREET_NAME  },     // property: read and set
+    { &quot;greet&quot;, GREET_GREET },     // method: greet() or greet(name)
+    { &quot;count&quot;, GREET_COUNT }      // property: read only
+};
+static const int greeterMemberCount = sizeof(greeterMembers) / sizeof(greeterMembers[0]);
+
+static int findMember(string_t memberName)
+{
+    for (int i = 0; i &lt; greeterMemberCount; i++)
+    {
+        if (memberName != NULL &amp;&amp; _stricmp(memberName, greeterMembers[i].name) == 0)
+        {
+            return greeterMembers[i].equ;
+        }
+    }
+    return GREET_NONE;
+}
+
+class GreeterBindable : public ubsbindable
+{
+public:
+    GreeterBindable() : shareCount(1), memberEqu(GREET_NONE), greetCount(0), personName(&quot;World&quot;) {}
+    ~GreeterBindable() {}
+
+    void CALL_TYPE share()   { shareCount++; }
+    void CALL_TYPE unShare() { shareCount--; if (shareCount &lt;= 0) { delete this; } }
+    ScriptBindable* CALL_TYPE copy() { share(); return this; }
+
+    ScriptBindable* CALL_TYPE selectMember(string_t memberName, integer_t equ, integer_t addressType)
+    {
+        memberEqu = findMember(memberName);
+        share();                  // the reference returned belongs to the engine
+        return this;
+    }
+    void      CALL_TYPE removeMember(string_t memberName) {}
+    integer_t CALL_TYPE existsMember(string_t memberName) { return findMember(memberName) != GREET_NONE; }
+    integer_t CALL_TYPE nextMemberName(string_t *memberName) { return 0; }
+
+    integer_t CALL_TYPE getAsInteger() { return memberEqu == GREET_COUNT ? greetCount : 0; }
+    number_t  CALL_TYPE getAsNumber()  { return (number_t)getAsInteger(); }
+    string_t  CALL_TYPE getAsString()
+    {
+        if (memberEqu == GREET_NAME)       { answerText = personName; }
+        else if (memberEqu == GREET_COUNT) { answerText = std::to_string(greetCount); }
+        else                               { answerText = &quot;&quot;; }
+        return answerText.c_str();
+    }
+
+    void CALL_TYPE setToString(string_t text)
+    {
+        if (memberEqu == GREET_NAME &amp;&amp; text != NULL) { personName = text; }
+    }
+    void CALL_TYPE setToInteger(integer_t integer) { setToString(std::to_string(integer).c_str()); }
+    void CALL_TYPE setToNumber(number_t number)    { setToInteger((integer_t)number); }
+    void CALL_TYPE setToBindable(ScriptBindable *b)
+    {
+        // b is borrowed: read its text, never unShare it
+        if (b != NULL &amp;&amp; b != this) { setToString(b-&gt;getAsString()); }
+    }
+
+    integer_t CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        // Read every parameter into a local copy first.
+        int paramCount = ifc-&gt;getParamCount();
+        std::string firstParam = paramCount &gt;= 1 ? ifc-&gt;getParamAsString(0) : &quot;&quot;;
+
+        switch (memberEqu)
+        {
+        case GREET_GREET:
+            if (paramCount &gt;= 1) { personName = firstParam; }
+            greetCount++;
+            answerText = &quot;Hello, &quot; + personName + &quot;!&quot;;
+            ifc-&gt;setReturnString(answerText.c_str());
+            break;
+        default:
+            ifc-&gt;setReturnInteger(0);
+            break;
+        }
+        return BINDING_HANDLED;
+    }
+
+    string_t CALL_TYPE getDescription(byte metatype) { return &quot;GreeterBindable&quot;; }
+    void*    CALL_TYPE getBinding() { return this; }
+
+private:
+    int         shareCount;
+    int         memberEqu;
+    int         greetCount;
+    std::string personName;
+    std::string answerText;     // text handed back stays alive until the next answer
+};
+
+// newgreeter - the function the script calls. Kept by the engine for the whole run.
+class GreeterNewBindable : public ubsbindable
+{
+public:
+    integer_t       CALL_TYPE getAsInteger()                        { return 0; }
+    number_t        CALL_TYPE getAsNumber()                         { return 0.0; }
+    string_t        CALL_TYPE getAsString()                         { return &quot;&quot;; }
+    ScriptBindable* CALL_TYPE copy()                                { return NULL; }
+    void            CALL_TYPE setToInteger(integer_t)               {}
+    void            CALL_TYPE setToNumber(number_t)                 {}
+    void            CALL_TYPE setToString(string_t)                 {}
+    void            CALL_TYPE setToBindable(ScriptBindable *)       {}
+    integer_t       CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        GreeterBindable *greeter = new GreeterBindable();
+        ifc-&gt;setReturnBindable(greeter);   // the engine takes its own reference
+        greeter-&gt;unShare();                // release the construction reference
+        return BINDING_HANDLED;
+    }
+    ScriptBindable* CALL_TYPE selectMember(string_t, integer_t, integer_t) { return NULL; }
+    void            CALL_TYPE removeMember(string_t)                {}
+    integer_t       CALL_TYPE existsMember(string_t)                { return 0; }
+    integer_t       CALL_TYPE nextMemberName(string_t *memberName)  { *memberName = &quot;&quot;; return 0; }
+    void            CALL_TYPE share()                               {}
+    void            CALL_TYPE unShare()                             {}
+    string_t        CALL_TYPE getDescription(byte)                  { return &quot;bound function&quot;; }
+    void*           CALL_TYPE getBinding()                          { return this; }
+};
+
+// The entry point: addon(&#x27;hello&#x27;) loads scripthello.dll and calls scripthello.
+extern &quot;C&quot; DLL_EXPORT void __cdecl scripthello(ScriptInterface *ifc)
+{
+    ifc-&gt;bindBindable(&quot;newgreeter&quot;, new GreeterNewBindable());
+}">// greeter.cpp - scripthello.dll, a UBS UBSBindable add-in
+#include &lt;string&gt;
+#include &lt;string.h&gt;
+#ifndef _WIN32                  // Linux
+#include &lt;strings.h&gt;
+#define _stricmp strcasecmp
+#define __cdecl
+typedef unsigned char byte;
+#endif
+#include "scriptbindable.h"     // also brings in scriptinterface.h and compat.h
+
+enum { GREET_NONE, GREET_NAME, GREET_GREET, GREET_COUNT };
+
+struct GreeterMember { const char *name; int equ; };
+
+static const GreeterMember greeterMembers[] =
+{
+    { "name",  GREET_NAME  },     // property: read and set
+    { "greet", GREET_GREET },     // method: greet() or greet(name)
+    { "count", GREET_COUNT }      // property: read only
+};
+static const int greeterMemberCount = sizeof(greeterMembers) / sizeof(greeterMembers[0]);
+
+static int findMember(string_t memberName)
+{
+    for (int i = 0; i &lt; greeterMemberCount; i++)
+    {
+        if (memberName != NULL &amp;&amp; _stricmp(memberName, greeterMembers[i].name) == 0)
+        {
+            return greeterMembers[i].equ;
+        }
+    }
+    return GREET_NONE;
+}
+
+class GreeterBindable : public ubsbindable
+{
+public:
+    GreeterBindable() : shareCount(1), memberEqu(GREET_NONE), greetCount(0), personName("World") {}
+    ~GreeterBindable() {}
+
+    void CALL_TYPE share()   { shareCount++; }
+    void CALL_TYPE unShare() { shareCount--; if (shareCount &lt;= 0) { delete this; } }
+    ScriptBindable* CALL_TYPE copy() { share(); return this; }
+
+    ScriptBindable* CALL_TYPE selectMember(string_t memberName, integer_t equ, integer_t addressType)
+    {
+        memberEqu = findMember(memberName);
+        share();                  // the reference returned belongs to the engine
+        return this;
+    }
+    void      CALL_TYPE removeMember(string_t memberName) {}
+    integer_t CALL_TYPE existsMember(string_t memberName) { return findMember(memberName) != GREET_NONE; }
+    integer_t CALL_TYPE nextMemberName(string_t *memberName) { return 0; }
+
+    integer_t CALL_TYPE getAsInteger() { return memberEqu == GREET_COUNT ? greetCount : 0; }
+    number_t  CALL_TYPE getAsNumber()  { return (number_t)getAsInteger(); }
+    string_t  CALL_TYPE getAsString()
+    {
+        if (memberEqu == GREET_NAME)       { answerText = personName; }
+        else if (memberEqu == GREET_COUNT) { answerText = std::to_string(greetCount); }
+        else                               { answerText = ""; }
+        return answerText.c_str();
+    }
+
+    void CALL_TYPE setToString(string_t text)
+    {
+        if (memberEqu == GREET_NAME &amp;&amp; text != NULL) { personName = text; }
+    }
+    void CALL_TYPE setToInteger(integer_t integer) { setToString(std::to_string(integer).c_str()); }
+    void CALL_TYPE setToNumber(number_t number)    { setToInteger((integer_t)number); }
+    void CALL_TYPE setToBindable(ScriptBindable *b)
+    {
+        // b is borrowed: read its text, never unShare it
+        if (b != NULL &amp;&amp; b != this) { setToString(b-&gt;getAsString()); }
+    }
+
+    integer_t CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        // Read every parameter into a local copy first.
+        int paramCount = ifc-&gt;getParamCount();
+        std::string firstParam = paramCount &gt;= 1 ? ifc-&gt;getParamAsString(0) : "";
+
+        switch (memberEqu)
+        {
+        case GREET_GREET:
+            if (paramCount &gt;= 1) { personName = firstParam; }
+            greetCount++;
+            answerText = "Hello, " + personName + "!";
+            ifc-&gt;setReturnString(answerText.c_str());
+            break;
+        default:
+            ifc-&gt;setReturnInteger(0);
+            break;
+        }
+        return BINDING_HANDLED;
+    }
+
+    string_t CALL_TYPE getDescription(byte metatype) { return "GreeterBindable"; }
+    void*    CALL_TYPE getBinding() { return this; }
+
+private:
+    int         shareCount;
+    int         memberEqu;
+    int         greetCount;
+    std::string personName;
+    std::string answerText;     // text handed back stays alive until the next answer
+};
+
+// newgreeter - the function the script calls. Kept by the engine for the whole run.
+class GreeterNewBindable : public ubsbindable
+{
+public:
+    integer_t       CALL_TYPE getAsInteger()                        { return 0; }
+    number_t        CALL_TYPE getAsNumber()                         { return 0.0; }
+    string_t        CALL_TYPE getAsString()                         { return ""; }
+    ScriptBindable* CALL_TYPE copy()                                { return NULL; }
+    void            CALL_TYPE setToInteger(integer_t)               {}
+    void            CALL_TYPE setToNumber(number_t)                 {}
+    void            CALL_TYPE setToString(string_t)                 {}
+    void            CALL_TYPE setToBindable(ScriptBindable *)       {}
+    integer_t       CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        GreeterBindable *greeter = new GreeterBindable();
+        ifc-&gt;setReturnBindable(greeter);   // the engine takes its own reference
+        greeter-&gt;unShare();                // release the construction reference
+        return BINDING_HANDLED;
+    }
+    ScriptBindable* CALL_TYPE selectMember(string_t, integer_t, integer_t) { return NULL; }
+    void            CALL_TYPE removeMember(string_t)                {}
+    integer_t       CALL_TYPE existsMember(string_t)                { return 0; }
+    integer_t       CALL_TYPE nextMemberName(string_t *memberName)  { *memberName = ""; return 0; }
+    void            CALL_TYPE share()                               {}
+    void            CALL_TYPE unShare()                             {}
+    string_t        CALL_TYPE getDescription(byte)                  { return "bound function"; }
+    void*           CALL_TYPE getBinding()                          { return this; }
+};
+
+// The entry point: addon('hello') loads scripthello.dll and calls scripthello.
+extern "C" DLL_EXPORT void __cdecl scripthello(ScriptInterface *ifc)
+{
+    ifc-&gt;bindBindable("newgreeter", new GreeterNewBindable());
+}<button class="copy" type="button">Copy</button></div></details></div>
+<div class="card reveal note"><h2>Rules every UBSBindable follows</h2><ul>
+<li>share adds one reference; unShare removes one and deletes the object at zero. The engine calls them in balance; a UBSBindable never compensates by skipping or adding references.</li>
+<li>After setReturnBindable, release the construction reference with unShare, as the factory above does.</li>
+<li>selectMember returns a reference that belongs to the engine: when it returns the object itself, it calls share first.</li>
+<li>A bindable received through getParamAsBindable belongs to the caller: unShare it on every path, failures included.</li>
+<li>The bindable passed to setToBindable is borrowed: read its value and never unShare it.</li>
+<li>Read every parameter into local copies at the start of invoke. A parameter can be a member of the same object, and reading it moves the member in focus.</li>
+<li>The destructor releases everything the object holds: files, handles, memory.</li>
+<li>Debug lines go inside #ifdef _DEBUG, written with OutputDebugStringA: an add-in cannot reach the engine's own debug log.</li></ul></div>
+<div class="card reveal note"><h2>Good to know</h2><ul>
+<li>The text from getParamAsString is valid only until the next call to the interface: copy it into a std::string straight away.</li>
+<li>The exported entry point is extern "C" and __cdecl, so its name in the DLL is exactly script + the add-in name.</li>
+<li>The add-in functions use CALL_TYPE from compat.h, which is __stdcall in a Windows build. Use it on every member function.</li>
+<li>One DLL can bind several names: call bindBindable once for each.</li></ul>
+<p class="src">Written with the help of Claude, an AI by Anthropic.</p></div>
+<div class="nav reveal"><a href="pdf-read.html"><small>&larr; Previous guide</small><b>Read a PDF</b></a><a class="nx" href="../aiagent/index.html"><small>Next &rarr;</small><b>The AI Agent UBSBindable</b></a></div></main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+</script>
+</body>
+</html>

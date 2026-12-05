@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build it with AI - UBS services guide</title>
+<style>:root{--c1:#2563eb;--c2:#3b82f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+</style>
+<link rel="stylesheet" href="../../css/brand.css?v=3">
+<link rel="icon" type="image/png" href="../../images/brand/qd-icon.png">
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="../../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
+<a class="back" href="index.html">&larr; AI Agent home</a>
+<span class="icon">&#128295;</span><h1>Build it with AI</h1><p>The starting code, and what to give an AI to finish it</p></section>
+<main>
+<div class="card reveal"><p class="uses" style="margin:0">AI Agent UBSBindable: <a href="index.html">The AI Agent UBSBindable</a><a href="from-ai-to-agent.html">From the AI service to an agent</a><a href="threads.html">Its own threads</a><a href="agent-loop.html">The agent loop</a><a href="workspace.html">Tools, skills, memory and heartbeat</a><a href="http-server.html">Agents in the 64-bit HTTP job server</a><a href="telegram.html">Connect it to Telegram</a><a href="script-usage.html">Use it from a script</a><a href="build-with-ai.html" style="outline:2px solid currentColor">Build it with AI</a></p></div>
+<div class="card reveal note"><h2>UBSBindables are made to be generated by AI</h2><p style="margin:0">A UBSBindable follows one small interface and a short list of rules, which is exactly what AI is good at following. Give an AI the three public headers, the lifetime rules and these pages, and it can write and extend the add-in, including its tests. The AI Agent UBSBindable on these pages was itself written by AI this way, from the interface, the lifetime rules and the design on this mini-site.</p></div>
+<div class="card reveal"><h2>The source</h2><details class="full"><summary>Show aiagent.cpp</summary><div class="code" data-code="// aiagent.cpp - the AI Agent UBSBindable
+// scriptaiagent.dll (Windows, 32 or 64-bit) or libscriptaiagent.so (Linux)
+// (c) Copyright Quantum Dynamics Ltd 2026
+// AI-GENERATED: Claude. Architectural direction: Quantum Dynamics Ltd. 6 December 2026.
+//
+// SCRIPT USE:
+//   addon(&#x27;aiagent&#x27;, &#x27;C:\\uniscriptdlls\\&#x27;);
+//   agent = newaiagent();
+//   agent.provider = &#x27;claude&#x27;;  agent.key = k;  agent.model = &#x27;claude-sonnet-5-5&#x27;;
+//   agent.workspace = &#x27;C:\\ubsagent\\&#x27;;
+//   agent.start();
+//   id = agent.send(&#x27;...&#x27;);
+//   loop(600) { if (agent.wait(id, 1000) == 1) { break; } }
+//   s = &#x27;&#x27; .. agent.state(id);   r = &#x27;&#x27; .. agent.reply(id);   e = &#x27;&#x27; .. agent.error(id);
+//   agent.stop();
+//
+// THREADS: AgentCore owns a worker thread (the agent loop) and a heartbeat thread.
+// Only the script thread touches the script: AIAgentBindable runs on it, start()
+// copies the settings, and results go back through the task table.
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;deque&gt;
+#include &lt;thread&gt;
+#include &lt;mutex&gt;
+#include &lt;condition_variable&gt;
+#include &lt;chrono&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#ifndef _WIN32                          // Linux
+#include &lt;strings.h&gt;
+#define _stricmp strcasecmp
+#define __cdecl
+typedef unsigned char byte;
+#endif
+#include &quot;scriptbindable.h&quot;
+#include &quot;agentparts.h&quot;
+
+struct AgentTask
+{
+    std::string message, state, reply, error;
+};
+
+// ----------------------------------------------------------------------------
+// AgentCore - the queue, the worker thread and the heartbeat thread.
+// ----------------------------------------------------------------------------
+class AgentCore
+{
+public:
+    AgentCore() : stopping(false), nextId(0), heartbeatMinutes(0), maxSteps(10) {}
+    ~AgentCore() { stop(); }
+
+    void start(const AgentSettings &amp;startSettings)
+    {
+        stop();
+        settings = startSettings;
+        heartbeatMinutes = atoi(value(&quot;heartbeat&quot;).c_str());
+        maxSteps = atoi(value(&quot;maxsteps&quot;).c_str());
+        if (maxSteps &lt;= 0) { maxSteps = 10; }
+        history.clear();
+        agentLoadSession(settings, history);
+        stopping = false;
+        worker = std::thread(&amp;AgentCore::workerLoop, this);
+        if (heartbeatMinutes &gt; 0) { heartbeat = std::thread(&amp;AgentCore::heartbeatLoop, this); }
+    }
+
+    void stop()
+    {
+        {
+            std::lock_guard&lt;std::mutex&gt; lock(guard);
+            stopping = true;
+        }
+        wake.notify_all();
+        if (worker.joinable())    { worker.join(); }
+        if (heartbeat.joinable()) { heartbeat.join(); }
+    }
+
+    int send(const std::string &amp;message)
+    {
+        std::lock_guard&lt;std::mutex&gt; lock(guard);
+        return queueTask(message);
+    }
+
+    // 1 when task id has ended within waitMs, 0 while it is still working.
+    int wait(int id, int waitMs)
+    {
+        std::unique_lock&lt;std::mutex&gt; lock(guard);
+        if (waitMs &lt; 0) { waitMs = 0; }
+        return done.wait_for(lock, std::chrono::milliseconds(waitMs), [&amp;] { return ended(id); }) ? 1 : 0;
+    }
+
+    // what: 0 state, 1 reply, 2 error
+    std::string read(int id, int what)
+    {
+        std::lock_guard&lt;std::mutex&gt; lock(guard);
+        std::map&lt;int, AgentTask&gt;::iterator it = tasks.find(id);
+        if (it == tasks.end()) { return what == 0 ? &quot;UNKNOWN&quot; : &quot;&quot;; }
+        return what == 0 ? it-&gt;second.state : (what == 1 ? it-&gt;second.reply : it-&gt;second.error);
+    }
+
+private:
+    std::string value(const char *name) const
+    {
+        AgentSettings::const_iterator it = settings.find(name);
+        return it == settings.end() ? std::string() : it-&gt;second;
+    }
+
+    int queueTask(const std::string &amp;message)      // called with guard held
+    {
+        int id = ++nextId;
+        tasks[id].message = message;
+        tasks[id].state = &quot;QUEUED&quot;;
+        queue.push_back(id);
+        wake.notify_all();
+        return id;
+    }
+
+    bool ended(int id)                              // called with guard held
+    {
+        std::map&lt;int, AgentTask&gt;::iterator it = tasks.find(id);
+        return it == tasks.end() || it-&gt;second.state == &quot;DONE&quot; || it-&gt;second.state == &quot;FAILED&quot;;
+    }
+
+    void workerLoop()
+    {
+        for (;;)
+        {
+            int id = 0;
+            std::string message;
+            {
+                std::unique_lock&lt;std::mutex&gt; lock(guard);
+                wake.wait(lock, [this] { return stopping || !queue.empty(); });
+                if (stopping) { return; }
+                id = queue.front();
+                queue.pop_front();
+                tasks[id].state = &quot;RUNNING&quot;;
+                message = tasks[id].message;
+            }
+            std::string reply, error;
+            bool ok = runLoop(message, reply, error);
+            {
+                std::lock_guard&lt;std::mutex&gt; lock(guard);
+                tasks[id].state = ok ? &quot;DONE&quot; : &quot;FAILED&quot;;
+                tasks[id].reply = reply;
+                tasks[id].error = error;
+            }
+            done.notify_all();
+        }
+    }
+
+    // The agent loop: ask, run every tool asked for, hand back the results, ask again.
+    bool runLoop(const std::string &amp;message, std::string &amp;reply, std::string &amp;error)
+    {
+        agentLog(settings, &quot;TASK: &quot; + message);
+        history.push_back(agentUserMessage(message));
+        for (int step = 0; step &lt; maxSteps; step++)
+        {
+            std::string answer = agentCallModel(settings, history, error);
+            if (!error.empty())
+            {
+                history.pop_back();                 // the session keeps only complete turns
+                agentLog(settings, &quot;FAILED: &quot; + error);
+                return false;
+            }
+            history.push_back(answer);
+            std::vector&lt;AgentToolCall&gt; calls = agentToolCalls(answer);
+            if (calls.empty())
+            {
+                reply = agentFinalText(answer);
+                agentLog(settings, &quot;REPLY: &quot; + reply);
+                agentSaveSession(settings, history);
+                return true;
+            }
+            std::vector&lt;std::string&gt; results;
+            for (size_t i = 0; i &lt; calls.size(); i++)
+            {
+                results.push_back(agentRunTool(settings, calls[i]));
+                agentLog(settings, &quot;TOOL &quot; + calls[i].name + &quot; &quot; + calls[i].input + &quot; -&gt; &quot; + results.back());
+            }
+            history.push_back(agentToolResults(calls, results));
+        }
+        error = &quot;step limit reached&quot;;
+        agentLog(settings, &quot;FAILED: &quot; + error);
+        agentSaveSession(settings, history);
+        return false;
+    }
+
+    void heartbeatLoop()
+    {
+        std::unique_lock&lt;std::mutex&gt; lock(guard);
+        while (!wake.wait_for(lock, std::chrono::minutes(heartbeatMinutes), [this] { return stopping; }))
+        {
+            if (agentHeartbeatDue(settings))
+            {
+                queueTask(&quot;HEARTBEAT: read heartbeat.md in the workspace and do what is due. &quot;
+                          &quot;If nothing is due, answer HEARTBEAT_OK and do nothing else.&quot;);
+            }
+        }
+    }
+
+    AgentSettings            settings;      // read only while the threads run
+    std::vector&lt;std::string&gt; history;       // worker thread only, after start
+    std::map&lt;int, AgentTask&gt; tasks;
+    std::deque&lt;int&gt;          queue;
+    std::mutex               guard;
+    std::condition_variable  wake, done;
+    std::thread              worker, heartbeat;
+    bool                     stopping;
+    int                      nextId;
+    int                      heartbeatMinutes;
+    int                      maxSteps;
+};
+
+// ----------------------------------------------------------------------------
+// AIAgentBindable - what the script sees. Runs on the script thread only.
+// ----------------------------------------------------------------------------
+enum { AGENT_NONE, AGENT_SETTING, AGENT_START, AGENT_SEND, AGENT_WAIT,
+       AGENT_STATE, AGENT_REPLY, AGENT_ERROR, AGENT_STOP };
+
+static const char *agentSettingNames[] =
+    { &quot;provider&quot;, &quot;key&quot;, &quot;model&quot;, &quot;host&quot;, &quot;port&quot;, &quot;path&quot;, &quot;timeout&quot;, &quot;soul&quot;,
+      &quot;workspace&quot;, &quot;session&quot;, &quot;heartbeat&quot;, &quot;maxsteps&quot; };
+
+struct AgentMethod { const char *name; int equ; };
+static const AgentMethod agentMethods[] =
+    { { &quot;start&quot;, AGENT_START }, { &quot;send&quot;, AGENT_SEND }, { &quot;wait&quot;, AGENT_WAIT }, { &quot;state&quot;, AGENT_STATE },
+      { &quot;reply&quot;, AGENT_REPLY }, { &quot;error&quot;, AGENT_ERROR }, { &quot;stop&quot;, AGENT_STOP } };
+
+static int agentFindMember(string_t memberName, std::string &amp;settingName)
+{
+    settingName.clear();
+    if (memberName == NULL) { return AGENT_NONE; }
+    for (size_t i = 0; i &lt; sizeof(agentSettingNames) / sizeof(agentSettingNames[0]); i++)
+    {
+        if (_stricmp(memberName, agentSettingNames[i]) == 0) { settingName = agentSettingNames[i]; return AGENT_SETTING; }
+    }
+    for (size_t i = 0; i &lt; sizeof(agentMethods) / sizeof(agentMethods[0]); i++)
+    {
+        if (_stricmp(memberName, agentMethods[i].name) == 0) { return agentMethods[i].equ; }
+    }
+    return AGENT_NONE;
+}
+
+class AIAgentBindable : public ubsbindable
+{
+public:
+    AIAgentBindable() : shareCount(1), memberEqu(AGENT_NONE) {}
+    ~AIAgentBindable() { core.stop(); }
+
+    void CALL_TYPE share()   { shareCount++; }
+    void CALL_TYPE unShare() { shareCount--; if (shareCount &lt;= 0) { delete this; } }
+    ScriptBindable* CALL_TYPE copy() { share(); return this; }
+
+    ScriptBindable* CALL_TYPE selectMember(string_t memberName, integer_t equ, integer_t addressType)
+    {
+        memberEqu = agentFindMember(memberName, settingName);
+        share();                            // the reference returned belongs to the engine
+        return this;
+    }
+    void      CALL_TYPE removeMember(string_t memberName) {}
+    integer_t CALL_TYPE existsMember(string_t memberName) { std::string s; return agentFindMember(memberName, s) != AGENT_NONE; }
+    integer_t CALL_TYPE nextMemberName(string_t *memberName) { return 0; }
+
+    string_t CALL_TYPE getAsString()
+    {
+        answerText.clear();
+        if (memberEqu == AGENT_SETTING &amp;&amp; settingName != &quot;key&quot;) { answerText = settings[settingName]; }
+        return answerText.c_str();
+    }
+    integer_t CALL_TYPE getAsInteger() { return atoi(getAsString()); }
+    number_t  CALL_TYPE getAsNumber()  { return (number_t)getAsInteger(); }
+
+    void CALL_TYPE setToString(string_t text)
+    {
+        if (memberEqu == AGENT_SETTING &amp;&amp; text != NULL) { settings[settingName] = text; }
+    }
+    void CALL_TYPE setToInteger(integer_t integer) { setToString(std::to_string(integer).c_str()); }
+    void CALL_TYPE setToNumber(number_t number)    { setToInteger((integer_t)number); }
+    void CALL_TYPE setToBindable(ScriptBindable *b)
+    {
+        if (b == NULL || b == this) { return; }
+        int target = memberEqu;             // reading b must not move the member being set
+        std::string targetName = settingName;
+        string_t t = b-&gt;getAsString();
+        std::string text = (t != NULL) ? t : &quot;&quot;;
+        memberEqu = target;
+        settingName = targetName;
+        setToString(text.c_str());
+    }
+
+    integer_t CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        // Read every parameter first.
+        int memberInFocus = memberEqu;
+        std::string settingInFocus = settingName;
+        int paramCount = ifc-&gt;getParamCount();
+        std::string first = paramCount &gt;= 1 ? ifc-&gt;getParamAsString(0) : &quot;&quot;;
+        int second = paramCount &gt;= 2 ? (int)ifc-&gt;getParamAsInteger(1) : 0;
+        memberEqu = memberInFocus;
+        settingName = settingInFocus;
+        int id = atoi(first.c_str());
+
+        switch (memberEqu)
+        {
+        case AGENT_START:   core.start(settings); ifc-&gt;setReturnInteger(1); break;
+        case AGENT_SEND:    ifc-&gt;setReturnInteger(core.send(first)); break;
+        case AGENT_WAIT:    ifc-&gt;setReturnInteger(core.wait(id, second)); break;
+        case AGENT_STATE:   answerText = core.read(id, 0); ifc-&gt;setReturnString(answerText.c_str()); break;
+        case AGENT_REPLY:   answerText = core.read(id, 1); ifc-&gt;setReturnString(answerText.c_str()); break;
+        case AGENT_ERROR:   answerText = core.read(id, 2); ifc-&gt;setReturnString(answerText.c_str()); break;
+        case AGENT_STOP:    core.stop(); ifc-&gt;setReturnInteger(1); break;
+        case AGENT_SETTING: if (paramCount &gt;= 1) { settings[settingName] = first; } ifc-&gt;setReturnInteger(1); break;
+        default:            ifc-&gt;setReturnInteger(0); break;
+        }
+        return BINDING_HANDLED;
+    }
+
+    string_t CALL_TYPE getDescription(byte metatype) { return &quot;AIAgentBindable&quot;; }
+    void*    CALL_TYPE getBinding() { return this; }
+
+private:
+    int           shareCount;
+    int           memberEqu;
+    std::string   settingName;
+    std::string   answerText;
+    AgentSettings settings;
+    AgentCore     core;
+};
+
+// newaiagent - the factory the script calls; kept by the engine for the whole run.
+class AIAgentNewBindable : public ubsbindable
+{
+public:
+    integer_t       CALL_TYPE getAsInteger()                        { return 0; }
+    number_t        CALL_TYPE getAsNumber()                         { return 0.0; }
+    string_t        CALL_TYPE getAsString()                         { return &quot;&quot;; }
+    ScriptBindable* CALL_TYPE copy()                                { return NULL; }
+    void            CALL_TYPE setToInteger(integer_t)               {}
+    void            CALL_TYPE setToNumber(number_t)                 {}
+    void            CALL_TYPE setToString(string_t)                 {}
+    void            CALL_TYPE setToBindable(ScriptBindable *)       {}
+    integer_t       CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        AIAgentBindable *agent = new AIAgentBindable();
+        ifc-&gt;setReturnBindable(agent);
+        agent-&gt;unShare();                   // release the construction reference
+        return BINDING_HANDLED;
+    }
+    ScriptBindable* CALL_TYPE selectMember(string_t, integer_t, integer_t) { return NULL; }
+    void            CALL_TYPE removeMember(string_t)                {}
+    integer_t       CALL_TYPE existsMember(string_t)                { return 0; }
+    integer_t       CALL_TYPE nextMemberName(string_t *memberName)  { *memberName = &quot;&quot;; return 0; }
+    void            CALL_TYPE share()                               {}
+    void            CALL_TYPE unShare()                             {}
+    string_t        CALL_TYPE getDescription(byte)                  { return &quot;bound function&quot;; }
+    void*           CALL_TYPE getBinding()                          { return this; }
+};
+
+// Entry point - addon(&#x27;aiagent&#x27;) loads scriptaiagent.dll and calls scriptaiagent.
+extern &quot;C&quot; DLL_EXPORT void __cdecl scriptaiagent(ScriptInterface *ifc)
+{
+    ifc-&gt;bindBindable(&quot;newaiagent&quot;, new AIAgentNewBindable());
+}">// aiagent.cpp - the AI Agent UBSBindable
+// scriptaiagent.dll (Windows, 32 or 64-bit) or libscriptaiagent.so (Linux)
+// (c) Copyright Quantum Dynamics Ltd 2026
+// AI-GENERATED: Claude. Architectural direction: Quantum Dynamics Ltd. 6 December 2026.
+//
+// SCRIPT USE:
+//   addon('aiagent', 'C:\\uniscriptdlls\\');
+//   agent = newaiagent();
+//   agent.provider = 'claude';  agent.key = k;  agent.model = 'claude-sonnet-5-5';
+//   agent.workspace = 'C:\\ubsagent\\';
+//   agent.start();
+//   id = agent.send('...');
+//   loop(600) { if (agent.wait(id, 1000) == 1) { break; } }
+//   s = '' .. agent.state(id);   r = '' .. agent.reply(id);   e = '' .. agent.error(id);
+//   agent.stop();
+//
+// THREADS: AgentCore owns a worker thread (the agent loop) and a heartbeat thread.
+// Only the script thread touches the script: AIAgentBindable runs on it, start()
+// copies the settings, and results go back through the task table.
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+#include &lt;deque&gt;
+#include &lt;thread&gt;
+#include &lt;mutex&gt;
+#include &lt;condition_variable&gt;
+#include &lt;chrono&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#ifndef _WIN32                          // Linux
+#include &lt;strings.h&gt;
+#define _stricmp strcasecmp
+#define __cdecl
+typedef unsigned char byte;
+#endif
+#include "scriptbindable.h"
+#include "agentparts.h"
+
+struct AgentTask
+{
+    std::string message, state, reply, error;
+};
+
+// ----------------------------------------------------------------------------
+// AgentCore - the queue, the worker thread and the heartbeat thread.
+// ----------------------------------------------------------------------------
+class AgentCore
+{
+public:
+    AgentCore() : stopping(false), nextId(0), heartbeatMinutes(0), maxSteps(10) {}
+    ~AgentCore() { stop(); }
+
+    void start(const AgentSettings &amp;startSettings)
+    {
+        stop();
+        settings = startSettings;
+        heartbeatMinutes = atoi(value("heartbeat").c_str());
+        maxSteps = atoi(value("maxsteps").c_str());
+        if (maxSteps &lt;= 0) { maxSteps = 10; }
+        history.clear();
+        agentLoadSession(settings, history);
+        stopping = false;
+        worker = std::thread(&amp;AgentCore::workerLoop, this);
+        if (heartbeatMinutes &gt; 0) { heartbeat = std::thread(&amp;AgentCore::heartbeatLoop, this); }
+    }
+
+    void stop()
+    {
+        {
+            std::lock_guard&lt;std::mutex&gt; lock(guard);
+            stopping = true;
+        }
+        wake.notify_all();
+        if (worker.joinable())    { worker.join(); }
+        if (heartbeat.joinable()) { heartbeat.join(); }
+    }
+
+    int send(const std::string &amp;message)
+    {
+        std::lock_guard&lt;std::mutex&gt; lock(guard);
+        return queueTask(message);
+    }
+
+    // 1 when task id has ended within waitMs, 0 while it is still working.
+    int wait(int id, int waitMs)
+    {
+        std::unique_lock&lt;std::mutex&gt; lock(guard);
+        if (waitMs &lt; 0) { waitMs = 0; }
+        return done.wait_for(lock, std::chrono::milliseconds(waitMs), [&amp;] { return ended(id); }) ? 1 : 0;
+    }
+
+    // what: 0 state, 1 reply, 2 error
+    std::string read(int id, int what)
+    {
+        std::lock_guard&lt;std::mutex&gt; lock(guard);
+        std::map&lt;int, AgentTask&gt;::iterator it = tasks.find(id);
+        if (it == tasks.end()) { return what == 0 ? "UNKNOWN" : ""; }
+        return what == 0 ? it-&gt;second.state : (what == 1 ? it-&gt;second.reply : it-&gt;second.error);
+    }
+
+private:
+    std::string value(const char *name) const
+    {
+        AgentSettings::const_iterator it = settings.find(name);
+        return it == settings.end() ? std::string() : it-&gt;second;
+    }
+
+    int queueTask(const std::string &amp;message)      // called with guard held
+    {
+        int id = ++nextId;
+        tasks[id].message = message;
+        tasks[id].state = "QUEUED";
+        queue.push_back(id);
+        wake.notify_all();
+        return id;
+    }
+
+    bool ended(int id)                              // called with guard held
+    {
+        std::map&lt;int, AgentTask&gt;::iterator it = tasks.find(id);
+        return it == tasks.end() || it-&gt;second.state == "DONE" || it-&gt;second.state == "FAILED";
+    }
+
+    void workerLoop()
+    {
+        for (;;)
+        {
+            int id = 0;
+            std::string message;
+            {
+                std::unique_lock&lt;std::mutex&gt; lock(guard);
+                wake.wait(lock, [this] { return stopping || !queue.empty(); });
+                if (stopping) { return; }
+                id = queue.front();
+                queue.pop_front();
+                tasks[id].state = "RUNNING";
+                message = tasks[id].message;
+            }
+            std::string reply, error;
+            bool ok = runLoop(message, reply, error);
+            {
+                std::lock_guard&lt;std::mutex&gt; lock(guard);
+                tasks[id].state = ok ? "DONE" : "FAILED";
+                tasks[id].reply = reply;
+                tasks[id].error = error;
+            }
+            done.notify_all();
+        }
+    }
+
+    // The agent loop: ask, run every tool asked for, hand back the results, ask again.
+    bool runLoop(const std::string &amp;message, std::string &amp;reply, std::string &amp;error)
+    {
+        agentLog(settings, "TASK: " + message);
+        history.push_back(agentUserMessage(message));
+        for (int step = 0; step &lt; maxSteps; step++)
+        {
+            std::string answer = agentCallModel(settings, history, error);
+            if (!error.empty())
+            {
+                history.pop_back();                 // the session keeps only complete turns
+                agentLog(settings, "FAILED: " + error);
+                return false;
+            }
+            history.push_back(answer);
+            std::vector&lt;AgentToolCall&gt; calls = agentToolCalls(answer);
+            if (calls.empty())
+            {
+                reply = agentFinalText(answer);
+                agentLog(settings, "REPLY: " + reply);
+                agentSaveSession(settings, history);
+                return true;
+            }
+            std::vector&lt;std::string&gt; results;
+            for (size_t i = 0; i &lt; calls.size(); i++)
+            {
+                results.push_back(agentRunTool(settings, calls[i]));
+                agentLog(settings, "TOOL " + calls[i].name + " " + calls[i].input + " -&gt; " + results.back());
+            }
+            history.push_back(agentToolResults(calls, results));
+        }
+        error = "step limit reached";
+        agentLog(settings, "FAILED: " + error);
+        agentSaveSession(settings, history);
+        return false;
+    }
+
+    void heartbeatLoop()
+    {
+        std::unique_lock&lt;std::mutex&gt; lock(guard);
+        while (!wake.wait_for(lock, std::chrono::minutes(heartbeatMinutes), [this] { return stopping; }))
+        {
+            if (agentHeartbeatDue(settings))
+            {
+                queueTask("HEARTBEAT: read heartbeat.md in the workspace and do what is due. "
+                          "If nothing is due, answer HEARTBEAT_OK and do nothing else.");
+            }
+        }
+    }
+
+    AgentSettings            settings;      // read only while the threads run
+    std::vector&lt;std::string&gt; history;       // worker thread only, after start
+    std::map&lt;int, AgentTask&gt; tasks;
+    std::deque&lt;int&gt;          queue;
+    std::mutex               guard;
+    std::condition_variable  wake, done;
+    std::thread              worker, heartbeat;
+    bool                     stopping;
+    int                      nextId;
+    int                      heartbeatMinutes;
+    int                      maxSteps;
+};
+
+// ----------------------------------------------------------------------------
+// AIAgentBindable - what the script sees. Runs on the script thread only.
+// ----------------------------------------------------------------------------
+enum { AGENT_NONE, AGENT_SETTING, AGENT_START, AGENT_SEND, AGENT_WAIT,
+       AGENT_STATE, AGENT_REPLY, AGENT_ERROR, AGENT_STOP };
+
+static const char *agentSettingNames[] =
+    { "provider", "key", "model", "host", "port", "path", "timeout", "soul",
+      "workspace", "session", "heartbeat", "maxsteps" };
+
+struct AgentMethod { const char *name; int equ; };
+static const AgentMethod agentMethods[] =
+    { { "start", AGENT_START }, { "send", AGENT_SEND }, { "wait", AGENT_WAIT }, { "state", AGENT_STATE },
+      { "reply", AGENT_REPLY }, { "error", AGENT_ERROR }, { "stop", AGENT_STOP } };
+
+static int agentFindMember(string_t memberName, std::string &amp;settingName)
+{
+    settingName.clear();
+    if (memberName == NULL) { return AGENT_NONE; }
+    for (size_t i = 0; i &lt; sizeof(agentSettingNames) / sizeof(agentSettingNames[0]); i++)
+    {
+        if (_stricmp(memberName, agentSettingNames[i]) == 0) { settingName = agentSettingNames[i]; return AGENT_SETTING; }
+    }
+    for (size_t i = 0; i &lt; sizeof(agentMethods) / sizeof(agentMethods[0]); i++)
+    {
+        if (_stricmp(memberName, agentMethods[i].name) == 0) { return agentMethods[i].equ; }
+    }
+    return AGENT_NONE;
+}
+
+class AIAgentBindable : public ubsbindable
+{
+public:
+    AIAgentBindable() : shareCount(1), memberEqu(AGENT_NONE) {}
+    ~AIAgentBindable() { core.stop(); }
+
+    void CALL_TYPE share()   { shareCount++; }
+    void CALL_TYPE unShare() { shareCount--; if (shareCount &lt;= 0) { delete this; } }
+    ScriptBindable* CALL_TYPE copy() { share(); return this; }
+
+    ScriptBindable* CALL_TYPE selectMember(string_t memberName, integer_t equ, integer_t addressType)
+    {
+        memberEqu = agentFindMember(memberName, settingName);
+        share();                            // the reference returned belongs to the engine
+        return this;
+    }
+    void      CALL_TYPE removeMember(string_t memberName) {}
+    integer_t CALL_TYPE existsMember(string_t memberName) { std::string s; return agentFindMember(memberName, s) != AGENT_NONE; }
+    integer_t CALL_TYPE nextMemberName(string_t *memberName) { return 0; }
+
+    string_t CALL_TYPE getAsString()
+    {
+        answerText.clear();
+        if (memberEqu == AGENT_SETTING &amp;&amp; settingName != "key") { answerText = settings[settingName]; }
+        return answerText.c_str();
+    }
+    integer_t CALL_TYPE getAsInteger() { return atoi(getAsString()); }
+    number_t  CALL_TYPE getAsNumber()  { return (number_t)getAsInteger(); }
+
+    void CALL_TYPE setToString(string_t text)
+    {
+        if (memberEqu == AGENT_SETTING &amp;&amp; text != NULL) { settings[settingName] = text; }
+    }
+    void CALL_TYPE setToInteger(integer_t integer) { setToString(std::to_string(integer).c_str()); }
+    void CALL_TYPE setToNumber(number_t number)    { setToInteger((integer_t)number); }
+    void CALL_TYPE setToBindable(ScriptBindable *b)
+    {
+        if (b == NULL || b == this) { return; }
+        int target = memberEqu;             // reading b must not move the member being set
+        std::string targetName = settingName;
+        string_t t = b-&gt;getAsString();
+        std::string text = (t != NULL) ? t : "";
+        memberEqu = target;
+        settingName = targetName;
+        setToString(text.c_str());
+    }
+
+    integer_t CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        // Read every parameter first.
+        int memberInFocus = memberEqu;
+        std::string settingInFocus = settingName;
+        int paramCount = ifc-&gt;getParamCount();
+        std::string first = paramCount &gt;= 1 ? ifc-&gt;getParamAsString(0) : "";
+        int second = paramCount &gt;= 2 ? (int)ifc-&gt;getParamAsInteger(1) : 0;
+        memberEqu = memberInFocus;
+        settingName = settingInFocus;
+        int id = atoi(first.c_str());
+
+        switch (memberEqu)
+        {
+        case AGENT_START:   core.start(settings); ifc-&gt;setReturnInteger(1); break;
+        case AGENT_SEND:    ifc-&gt;setReturnInteger(core.send(first)); break;
+        case AGENT_WAIT:    ifc-&gt;setReturnInteger(core.wait(id, second)); break;
+        case AGENT_STATE:   answerText = core.read(id, 0); ifc-&gt;setReturnString(answerText.c_str()); break;
+        case AGENT_REPLY:   answerText = core.read(id, 1); ifc-&gt;setReturnString(answerText.c_str()); break;
+        case AGENT_ERROR:   answerText = core.read(id, 2); ifc-&gt;setReturnString(answerText.c_str()); break;
+        case AGENT_STOP:    core.stop(); ifc-&gt;setReturnInteger(1); break;
+        case AGENT_SETTING: if (paramCount &gt;= 1) { settings[settingName] = first; } ifc-&gt;setReturnInteger(1); break;
+        default:            ifc-&gt;setReturnInteger(0); break;
+        }
+        return BINDING_HANDLED;
+    }
+
+    string_t CALL_TYPE getDescription(byte metatype) { return "AIAgentBindable"; }
+    void*    CALL_TYPE getBinding() { return this; }
+
+private:
+    int           shareCount;
+    int           memberEqu;
+    std::string   settingName;
+    std::string   answerText;
+    AgentSettings settings;
+    AgentCore     core;
+};
+
+// newaiagent - the factory the script calls; kept by the engine for the whole run.
+class AIAgentNewBindable : public ubsbindable
+{
+public:
+    integer_t       CALL_TYPE getAsInteger()                        { return 0; }
+    number_t        CALL_TYPE getAsNumber()                         { return 0.0; }
+    string_t        CALL_TYPE getAsString()                         { return ""; }
+    ScriptBindable* CALL_TYPE copy()                                { return NULL; }
+    void            CALL_TYPE setToInteger(integer_t)               {}
+    void            CALL_TYPE setToNumber(number_t)                 {}
+    void            CALL_TYPE setToString(string_t)                 {}
+    void            CALL_TYPE setToBindable(ScriptBindable *)       {}
+    integer_t       CALL_TYPE invoke(ScriptInterface *ifc)
+    {
+        AIAgentBindable *agent = new AIAgentBindable();
+        ifc-&gt;setReturnBindable(agent);
+        agent-&gt;unShare();                   // release the construction reference
+        return BINDING_HANDLED;
+    }
+    ScriptBindable* CALL_TYPE selectMember(string_t, integer_t, integer_t) { return NULL; }
+    void            CALL_TYPE removeMember(string_t)                {}
+    integer_t       CALL_TYPE existsMember(string_t)                { return 0; }
+    integer_t       CALL_TYPE nextMemberName(string_t *memberName)  { *memberName = ""; return 0; }
+    void            CALL_TYPE share()                               {}
+    void            CALL_TYPE unShare()                             {}
+    string_t        CALL_TYPE getDescription(byte)                  { return "bound function"; }
+    void*           CALL_TYPE getBinding()                          { return this; }
+};
+
+// Entry point - addon('aiagent') loads scriptaiagent.dll and calls scriptaiagent.
+extern "C" DLL_EXPORT void __cdecl scriptaiagent(ScriptInterface *ifc)
+{
+    ifc-&gt;bindBindable("newaiagent", new AIAgentNewBindable());
+}<button class="copy" type="button">Copy</button></div></details><details class="full"><summary>Show agentparts.h</summary><div class="code" data-code="// agentparts.h - the parts of the AI Agent UBSBindable that talk to the AI model,
+// run tools and keep sessions. Called only from the agent&#x27;s worker and heartbeat
+// threads: nothing here touches the script&#x27;s ScriptInterface.
+// (c) Copyright Quantum Dynamics Ltd 2026
+// AI-GENERATED: Claude. Architectural direction: Quantum Dynamics Ltd. 6 December 2026.
+// Windows (WinHTTP) and Linux (libcurl).
+
+#ifndef AGENTPARTS_H
+#define AGENTPARTS_H
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+
+typedef std::map&lt;std::string, std::string&gt; AgentSettings;
+
+// One tool the model asked for.
+struct AgentToolCall
+{
+    std::string id;
+    std::string name;
+    std::string input;      // the input object as JSON text
+};
+
+// Sends the conversation to the model named in settings. Answers the assistant
+// message as JSON ({&quot;role&quot;:&quot;assistant&quot;,&quot;content&quot;:[...],&quot;stop_reason&quot;:&quot;...&quot;}),
+// or sets error (&quot;rate limited&quot; for HTTP 429 and 529).
+std::string agentCallModel(const AgentSettings &amp;settings, const std::vector&lt;std::string&gt; &amp;history, std::string &amp;error);
+
+// The tool calls in an assistant message; empty when the model has finished.
+std::vector&lt;AgentToolCall&gt; agentToolCalls(const std::string &amp;answer);
+
+// The text of an assistant message.
+std::string agentFinalText(const std::string &amp;answer);
+
+// A user message holding text, and one holding the results of tool calls.
+std::string agentUserMessage(const std::string &amp;text);
+std::string agentToolResults(const std::vector&lt;AgentToolCall&gt; &amp;calls, const std::vector&lt;std::string&gt; &amp;results);
+
+// Runs one tool: readskill, remember, or workspace\tools\&lt;name&gt;.ubs in an engine of its own.
+std::string agentRunTool(const AgentSettings &amp;settings, const AgentToolCall &amp;call);
+
+// workspace\sessions\&lt;session&gt;.json - no file when session is empty.
+void agentLoadSession(const AgentSettings &amp;settings, std::vector&lt;std::string&gt; &amp;history);
+void agentSaveSession(const AgentSettings &amp;settings, const std::vector&lt;std::string&gt; &amp;history);
+
+// Adds a line to today&#x27;s file in workspace\memory.
+void agentLog(const AgentSettings &amp;settings, const std::string &amp;line);
+
+// 1 when workspace\heartbeat.md holds something to check.
+bool agentHeartbeatDue(const AgentSettings &amp;settings);
+
+#endif // AGENTPARTS_H">// agentparts.h - the parts of the AI Agent UBSBindable that talk to the AI model,
+// run tools and keep sessions. Called only from the agent's worker and heartbeat
+// threads: nothing here touches the script's ScriptInterface.
+// (c) Copyright Quantum Dynamics Ltd 2026
+// AI-GENERATED: Claude. Architectural direction: Quantum Dynamics Ltd. 6 December 2026.
+// Windows (WinHTTP) and Linux (libcurl).
+
+#ifndef AGENTPARTS_H
+#define AGENTPARTS_H
+
+#include &lt;string&gt;
+#include &lt;vector&gt;
+#include &lt;map&gt;
+
+typedef std::map&lt;std::string, std::string&gt; AgentSettings;
+
+// One tool the model asked for.
+struct AgentToolCall
+{
+    std::string id;
+    std::string name;
+    std::string input;      // the input object as JSON text
+};
+
+// Sends the conversation to the model named in settings. Answers the assistant
+// message as JSON ({"role":"assistant","content":[...],"stop_reason":"..."}),
+// or sets error ("rate limited" for HTTP 429 and 529).
+std::string agentCallModel(const AgentSettings &amp;settings, const std::vector&lt;std::string&gt; &amp;history, std::string &amp;error);
+
+// The tool calls in an assistant message; empty when the model has finished.
+std::vector&lt;AgentToolCall&gt; agentToolCalls(const std::string &amp;answer);
+
+// The text of an assistant message.
+std::string agentFinalText(const std::string &amp;answer);
+
+// A user message holding text, and one holding the results of tool calls.
+std::string agentUserMessage(const std::string &amp;text);
+std::string agentToolResults(const std::vector&lt;AgentToolCall&gt; &amp;calls, const std::vector&lt;std::string&gt; &amp;results);
+
+// Runs one tool: readskill, remember, or workspace\tools\&lt;name&gt;.ubs in an engine of its own.
+std::string agentRunTool(const AgentSettings &amp;settings, const AgentToolCall &amp;call);
+
+// workspace\sessions\&lt;session&gt;.json - no file when session is empty.
+void agentLoadSession(const AgentSettings &amp;settings, std::vector&lt;std::string&gt; &amp;history);
+void agentSaveSession(const AgentSettings &amp;settings, const std::vector&lt;std::string&gt; &amp;history);
+
+// Adds a line to today's file in workspace\memory.
+void agentLog(const AgentSettings &amp;settings, const std::string &amp;line);
+
+// 1 when workspace\heartbeat.md holds something to check.
+bool agentHeartbeatDue(const AgentSettings &amp;settings);
+
+#endif // AGENTPARTS_H<button class="copy" type="button">Copy</button></div></details><p class="mean">AgentCore owns the threads and the agent loop; AIAgentBindable is what the script sees and runs only on the script thread. agentparts.cpp holds the model calls (WinHTTP on Windows, libcurl on Linux), the provider formats, the tools, sessions and the day log. Every model answer is checked for tool calls, and all of them are answered before the model is asked again.</p></div>
+<div class="card reveal"><h2>Ask AI to extend it</h2><div class="code" data-code="Extend the AI Agent UBSBindable (aiagent.cpp, agentparts.h and agentparts.cpp attached).
+Add &lt;the new ability&gt;, for example:
+- streaming: give agent.partial(n) the text so far while a task runs;
+- several workers: agent.workers = n, one conversation per session;
+- approval: tools listed in agents.md wait for agent.approve(n) before they run.
+Rules: follow the UBS External Bindable Lifetime Reference; only the script thread touches
+the script&#x27;s ScriptInterface; a tool script runs in an engine of its own; never write the
+key to any file; debug lines only inside #ifdef _DEBUG; one source for Windows and Linux.">Extend the AI Agent UBSBindable (aiagent.cpp, agentparts.h and agentparts.cpp attached).
+Add &lt;the new ability&gt;, for example:
+- streaming: give agent.partial(n) the text so far while a task runs;
+- several workers: agent.workers = n, one conversation per session;
+- approval: tools listed in agents.md wait for agent.approve(n) before they run.
+Rules: follow the UBS External Bindable Lifetime Reference; only the script thread touches
+the script's ScriptInterface; a tool script runs in an engine of its own; never write the
+key to any file; debug lines only inside #ifdef _DEBUG; one source for Windows and Linux.<button class="copy" type="button">Copy</button></div><p class="mean">Attach the three source files, compat.h, scriptinterface.h, scriptbindable.h and the lifetime reference with this request.</p></div>
+<div class="card reveal"><h2>Build it</h2><div class="code" data-code="// Windows, from a Developer Command Prompt (x86 for ubs3win32.dll, x64 for the 64-bit edition)
+cl /LD /EHsc /O2 /I &quot;C:\ubs\include&quot; aiagent.cpp agentparts.cpp winhttp.lib /Fe:scriptaiagent.dll
+
+// Linux
+g++ -shared -fPIC -O2 -std=c++11 -pthread -I /opt/ubs/include aiagent.cpp agentparts.cpp -lcurl -o libscriptaiagent.so">// Windows, from a Developer Command Prompt (x86 for ubs3win32.dll, x64 for the 64-bit edition)
+cl /LD /EHsc /O2 /I "C:\ubs\include" aiagent.cpp agentparts.cpp winhttp.lib /Fe:scriptaiagent.dll
+
+// Linux
+g++ -shared -fPIC -O2 -std=c++11 -pthread -I /opt/ubs/include aiagent.cpp agentparts.cpp -lcurl -o libscriptaiagent.so<button class="copy" type="button">Copy</button></div><p class="mean">One source for Windows and Linux. Build it with the same bitness as the engine that will load it.</p></div>
+<div class="card reveal note"><h2>Keep it safe</h2><ul><li>Only the tools in the workspace exist for the agent; nothing else on the computer is reachable.</li><li>Tools that send, pay or delete ask first: agents.md lists them, and the tool waits for a person's yes.</li><li>The key stays in memory only: never in memory files, sessions or logs.</li><li>maxsteps limits every task, so a confused agent stops instead of running on.</li><li>Every tool call and result is written to the day file, so people can see what the agent did.</li></ul></div>
+<div class="card reveal"><p class="src" style="margin:0">Written with the help of Claude, an AI by Anthropic.</p></div>
+<div class="nav reveal"><a href="script-usage.html"><small>&larr; Previous</small><b>Use it from a script</b></a><a class="nx" href="../../index.html"><small>Back to &rarr;</small><b>All services</b></a></div></main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+</script>
+</body>
+</html>
