@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBS on 64-bit Windows - UBS services guide</title>
+<style>:root{--c1:#4f46e5;--c2:#6366f1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+<a class="back" href="../../index.html">&larr; All services</a>
+<span class="icon">&#128421;</span><h1>UBS on 64-bit Windows</h1><p>The 64-bit edition of UBS, what it includes, and its add-ins</p></section>
+<main>
+<div class="card reveal"><h2>What it is</h2><p class="intro">UBS also comes as a 64-bit edition for modern 64-bit Windows. It is the same Universal Binding Service with the same script language, built so that 64-bit programs, add-ins and Windows services can plug into it. Most new Windows software is 64-bit, and a 64-bit program can use far more memory.</p><p>The 64-bit edition is two parts: the UBS engine (<b>ubs3win64.dll</b>) that 64-bit programs load, and a small program (<b>uniscript64.exe</b>) that runs a UBS script by itself from the command line or a shortcut.</p></div>
+<div class="card reveal"><h2>What is included</h2><ul><li><b>Web and JSON</b> &ndash; talk to web services and read their answers.</li><li><b>AI</b> &ndash; ask AI assistants, including AI models that run on this computer (Foundry Local or Ollama) and hosted ones such as Google Gemini. <b>aiuseraccount</b> keeps the settings of each AI account, without storing the secret key itself.</li><li><b>Memory tables and XML tables</b> &ndash; hold and look up rows of data.</li><li><b>Excel and Word</b> &ndash; through the <a href="../msoffice.html">msoffice</a> service.</li><li><b>Pictures, language settings and forms</b> &ndash; including graphic forms, menus and property lists.</li><li><b>The HTTP job server</b> &ndash; lets other programs hand work to UBS. See <a href="http-job-server.html">the 64-bit HTTP job server</a>.</li></ul></div>
+<div class="card reveal"><h2>64-bit add-ins</h2><ul><li><b>browser</b> &ndash; a visible web browser that UBS drives: open pages, type into them, press buttons, wait for answers and read them. Members: open, navigate, title, url, eval, evaltext, waitfor, close, running, error.</li><li><b>process</b> &ndash; start other programs, wait for them, stop them, read their exit code, and read or set environment values. Its <b>process.http</b> part sends jobs to the HTTP job server.</li><li><b>filesearch</b> and <b>doctext</b> &ndash; find files across a whole drive quickly and read the text inside documents.</li></ul></div>
+<div class="card reveal"><h2>Try it &ndash; step by step</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS line, then what it means in plain words.</p>
+<div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="r = addon(&#x27;browser&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);">r = addon('browser', 'C:\\UBS\\addons\\');<button class="copy" type="button">Copy</button></div><p class="mean">Load the browser add-in. 64-bit add-ins are separate files that UBS loads only when a script asks for them. An empty answer means it loaded.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="ok = browser.open(&#x27;https://www.example.com&#x27;);">ok = browser.open('https://www.example.com');<button class="copy" type="button">Copy</button></div><p class="mean">Open a real browser window (Microsoft Edge WebView2) on a web page. The answer is 1 when the page opened.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="t = browser.title;">t = browser.title;<button class="copy" type="button">Copy</button></div><p class="mean">Read the page's title, just as a person would see it on the browser tab.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="n = browser.evaltext(&#x27;document.querySelectorAll(&quot;a&quot;).length&#x27;);">n = browser.evaltext('document.querySelectorAll("a").length');<button class="copy" type="button">Copy</button></div><p class="mean">Ask the page a question in JavaScript and get the answer back as text. Here: how many links the page has.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="w = browser.waitfor(&#x27;document.readyState == &quot;complete&quot;&#x27;, 15000);">w = browser.waitfor('document.readyState == "complete"', 15000);<button class="copy" type="button">Copy</button></div><p class="mean">Wait, for up to 15 seconds, until something is true on the page. The answer is 1 if it happened in time.</p></div></div>
+<div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="messagebox(&#x27;The page &#x27; .. t .. &#x27; has &#x27; .. n .. &#x27; links.&#x27;, &#x27;UBS 64-bit&#x27;);">messagebox('The page ' .. t .. ' has ' .. n .. ' links.', 'UBS 64-bit');<button class="copy" type="button">Copy</button></div><p class="mean">Show the result to the person running UBS.</p></div></div>
+<div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="browser.close();">browser.close();<button class="copy" type="button">Copy</button></div><p class="mean">Close the browser window.</p></div></div>
+</div>
+<div class="card reveal"><h2>The whole example</h2><details class="full"><summary>Show all the lines together</summary><div class="code" data-code="r = addon(&#x27;browser&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+ok = browser.open(&#x27;https://www.example.com&#x27;);
+t = browser.title;
+n = browser.evaltext(&#x27;document.querySelectorAll(&quot;a&quot;).length&#x27;);
+w = browser.waitfor(&#x27;document.readyState == &quot;complete&quot;&#x27;, 15000);
+messagebox(&#x27;The page &#x27; .. t .. &#x27; has &#x27; .. n .. &#x27; links.&#x27;, &#x27;UBS 64-bit&#x27;);
+browser.close();">r = addon('browser', 'C:\\UBS\\addons\\');
+ok = browser.open('https://www.example.com');
+t = browser.title;
+n = browser.evaltext('document.querySelectorAll("a").length');
+w = browser.waitfor('document.readyState == "complete"', 15000);
+messagebox('The page ' .. t .. ' has ' .. n .. ' links.', 'UBS 64-bit');
+browser.close();<button class="copy" type="button">Copy</button></div></details></div>
+<div class="card reveal"><h2>Running a script with the 64-bit runner</h2><div class="code" data-code="uniscript64.exe C:\UBS\Scripts\MyScript.txt">uniscript64.exe C:\UBS\Scripts\MyScript.txt<button class="copy" type="button">Copy</button></div><p class="mean">Runs one UBS script and ends. Extra words after the script name are handed to the script. This line can go in a Windows shortcut, a batch file or the Windows Task Scheduler.</p></div>
+<div class="card reveal note"><h2>32-bit or 64-bit?</h2><ul><li>Use the <b>32-bit</b> UBS for Clarion programs and for the Qt windows, video, voice, 3D and database (ODBC) services, which are in the 32-bit edition.</li><li>Use the <b>64-bit</b> UBS for 64-bit programs and add-ins, the browser add-in, and the HTTP job server.</li><li>The two work together: a 32-bit program can hand a job to the 64-bit HTTP job server and collect the answer later.</li></ul></div>
+<div class="nav reveal"><a href="../guides/application-events.html"><small>&larr; Previous guide</small><b>Application events</b></a><a class="nx" href="http-job-server.html"><small>Next guide &rarr;</small><b>The 64-bit HTTP job server</b></a></div></main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+</script>
+</body>
+</html>
