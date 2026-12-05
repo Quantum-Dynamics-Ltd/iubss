@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qtgui - UBS services guide</title>
+<style>:root{--c1:#0891b2;--c2:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gal figure{margin:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.14)}
+.gal img{display:block;width:100%;height:190px;object-fit:cover;object-position:top left}
+.gal figcaption{padding:10px 14px;font-size:14.5px;color:#475569}.gal figcaption b{display:block;color:var(--c1);font-size:16px}
+.gal figure.big{grid-column:1/-1}.gal figure.big img{height:auto}
+.lb{position:fixed;inset:0;background:rgba(15,23,42,.9);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;cursor:zoom-out;padding:20px}
+.lb.on{display:flex}.lb img{max-width:96vw;max-height:86vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.lb p{color:#fff;margin:12px 0 0;font-size:16px}
+</style>
+</head>
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+<a class="back" href="../index.html">&larr; All services</a>
+<span class="icon">&#128421;</span><h1>qtgui</h1><p>Build windows and screens</p></section>
+<main>
+<div class="card reveal"><h2>What it is</h2><p class="intro">A complete window builder. Scripts can make windows with buttons, boxes, lists, tables, trees, tabs, menus and toolbars; draw charts and pictures; apply colour themes; show dialogs; print; and react when people click, type or move the mouse.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">Windows and screens</b></p></div>
+<div class="card reveal"><h2>See what it builds</h2><p style="margin-top:0;color:#64748b">Real screens made by UBS scripts with qtgui. Click a picture to see it full size.</p><div class="gal"><figure class="big" data-full="../images/qtgui/market-terminal.png"><img src="../images/qtgui/market-terminal.png" alt="The Market Terminal" loading="lazy"><figcaption><b>The Market Terminal</b>A full trading screen built by a UBS script: docked panels, a live watchlist, a price chart, a moving ticker and coloured world market tiles.</figcaption></figure><figure data-full="../images/qtgui/watchlist-trends.png"><img src="../images/qtgui/watchlist-trends.png" alt="Watchlist with trend lines" loading="lazy"><figcaption><b>Watchlist with trend lines</b>A live table with a small 10-day trend line drawn in each row.</figcaption></figure><figure data-full="../images/qtgui/heatmap.png"><img src="../images/qtgui/heatmap.png" alt="Heatmap" loading="lazy"><figcaption><b>Heatmap</b>Each share is a coloured tile: green when up, red when down.</figcaption></figure><figure data-full="../images/qtgui/sector-donut.png"><img src="../images/qtgui/sector-donut.png" alt="Sector donut chart" loading="lazy"><figcaption><b>Sector donut chart</b>A ring chart of sector weights, with market tiles for Asia below.</figcaption></figure><figure data-full="../images/qtgui/settings-panel.png"><img src="../images/qtgui/settings-panel.png" alt="Settings panel" loading="lazy"><figcaption><b>Settings panel</b>A property list (Property and Value) docked beside the watchlist and chart.</figcaption></figure><figure data-full="../images/qtgui/two-mdi-areas.png"><img src="../images/qtgui/two-mdi-areas.png" alt="Windows inside windows" loading="lazy"><figcaption><b>Windows inside windows</b>Two separate areas, each holding its own child windows.</figcaption></figure><figure data-full="../images/qtgui/menu-toolbar-navigator.png"><img src="../images/qtgui/menu-toolbar-navigator.png" alt="Menu, toolbar and navigator" loading="lazy"><figcaption><b>Menu, toolbar and navigator</b>A drop-down menu, toolbar buttons, a list box and a navigator tree.</figcaption></figure></div></div>
+<div class="card reveal"><h2>Step-by-step Qt guides</h2><p style="margin-top:0;color:#64748b">Each guide shows a real screen and the UBS lines that built it.</p><div class="gal"><a href="qtgui/first-window.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/first-window.png" alt="Build your first window" loading="lazy"><figcaption><b>&#129695; Build your first window</b>A window with a table in the middle, a settings panel on the left and a chart on the right</figcaption></figure></a><a href="qtgui/tables-and-trends.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/watchlist-trends.png" alt="Tables with trend lines" loading="lazy"><figcaption><b>&#128200; Tables with trend lines</b>Fill a table from data and draw a small trend line in each row</figcaption></figure></a><a href="qtgui/charts.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/donut-chart.png" alt="Charts: lines, donuts and candles" loading="lazy"><figcaption><b>&#127849; Charts: lines, donuts and candles</b>Line charts, pie and donut charts, and candlestick charts</figcaption></figure></a><a href="qtgui/docks-and-layout.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/market-terminal.png" alt="Arrange panels: docks, tabs and splits" loading="lazy"><figcaption><b>&#129513; Arrange panels: docks, tabs and splits</b>Place panels around the window, stack them as tabs, and split an area in two</figcaption></figure></a><a href="qtgui/scenes-ticker-heatmap.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/heatmap.png" alt="Free drawing: heatmap tiles and a ticker" loading="lazy"><figcaption><b>&#127912; Free drawing: heatmap tiles and a ticker</b>Draw coloured tiles and text anywhere, and move them</figcaption></figure></a><a href="qtgui/live-updates.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/market-terminal.png" alt="Live updates with a timer" loading="lazy"><figcaption><b>&#9201; Live updates with a timer</b>Change prices, scroll the ticker and add chart points while the window is open</figcaption></figure></a><a href="qtgui/painted-gauge.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/painted-gauge.png" alt="Paint your own picture: a gauge" loading="lazy"><figcaption><b>&#127912; Paint your own picture: a gauge</b>Draw a sentiment gauge pixel by pixel and show it in a panel</figcaption></figure></a><a href="qtgui/menus-text-and-looks.html" style="text-decoration:none"><figure style="cursor:pointer"><img src="../images/qtgui/menus-and-chrome.png" alt="Menus, news text and window looks" loading="lazy"><figcaption><b>&#127775; Menus, news text and window looks</b>A menu bar, a toolbar, a status line, formatted text, and dark, shadowed window styling</figcaption></figure></a></div></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Giving a script its own window for people to use.</li><li>Showing live charts and dashboards.</li><li>Building a styled, themed application screen.</li></ul></div>
+<div class="card reveal"><h2>Everything it can do</h2><div class="tools"><button type="button" onclick="tog(1)">Open all</button><button type="button" onclick="tog(0)">Close all</button></div>
+<details class="grp" open><summary>Windows and controls <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>create, show, hide, dispose</code><span>Make, show, hide and remove windows and controls such as buttons, boxes and labels.</span></div>
+<div class="feat"><code>layout, addto, vbox, hbox, grid, form</code><span>Arrange controls in rows, columns, grids and forms.</span></div>
+<div class="feat"><code>setprop, getprop, text, value, checked</code><span>Change or read what a control shows.</span></div>
+<div class="feat"><code>adddock, splitdock, tabifydock, tabadd</code><span>Panels that can be docked, split and tabbed.</span></div>
+</details>
+<details class="grp"><summary>Lists, tables and trees <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>additem, additems, listinsert, comboinsert</code><span>Fill lists and drop-down boxes.</span></div>
+<div class="feat"><code>tablesetrow, tablesetitem, tablesetcolumnwidths, tablesort, tablespan</code><span>Fill, size, sort and merge table cells.</span></div>
+<div class="feat"><code>treeaddtoplevel, setheaderlabels</code><span>Build tree lists with headings.</span></div>
+<div class="feat"><code>pbadd, pbaddgroup, pbsetvalue ...</code><span>A property panel of named settings, grouped and editable.</span></div>
+</details>
+<details class="grp"><summary>Charts <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>chart, chartview, charttitle, charttheme, chartlegend</code><span>Make a chart and set its title, theme and legend.</span></div>
+<div class="feat"><code>lineseries, splineseries, scatterseries, barseries, pieseries, areaseries, candleseries</code><span>Line, curve, dot, bar, pie, area and stock (candle) charts.</span></div>
+<div class="feat"><code>valueaxis, datetimeaxis, logaxis, axisrange, axistitle</code><span>Chart axes, their ranges and titles.</span></div>
+<div class="feat"><code>seriesappend, seriescsv, seriesclear, seriescolor</code><span>Add points, load them from a CSV file, clear, and colour.</span></div>
+<div class="feat"><code>sparkline</code><span>Small inline charts.</span></div>
+</details>
+<details class="grp"><summary>Drawing and pictures <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>createscene, scenerectangle, sceneellipse, sceneline, scenetext, scenepixmap</code><span>A drawing area with shapes, lines, text and pictures.</span></div>
+<div class="feat"><code>itempos, itemrotation, itemscale, itemopacity, itemvisible</code><span>Move, turn, resize, fade or hide drawn items.</span></div>
+<div class="feat"><code>paintline, paintrect, paintellipse, painttext ...</code><span>Paint directly onto pictures.</span></div>
+<div class="feat"><code>pixload, pixsave, imgload, imgscale, grabfile</code><span>Load, save, resize and capture pictures.</span></div>
+<div class="feat"><code>svgload, svgrenderto</code><span>Show scalable SVG drawings.</span></div>
+<div class="feat"><code>lineargrad, radialgrad, conicalgrad</code><span>Colour gradients.</span></div>
+</details>
+<details class="grp"><summary>Look and feel <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>applytheme, appstylesheet, appfont, savestyle, loadstyle</code><span>Colour themes and styles for the whole application.</span></div>
+<div class="feat"><code>dark, titlebar, backdrop, corners, frameless, bordercolor</code><span>Windows 11 effects: dark mode, coloured title bars, glass backdrops, rounded corners and borderless windows.</span></div>
+<div class="feat"><code>dropshadow, blureffect, colorize, opacityeffect, animate</code><span>Shadows, blur, tints, transparency and animation.</span></div>
+</details>
+<details class="grp"><summary>Dialogs, printing and more <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>messagebox, inputdialog, filedialog, colordialog, fontdialog</code><span>Standard pop-up dialogs.</span></div>
+<div class="feat"><code>printer, printdialog, printpreview, printwidget, printhtml</code><span>Printing, with preview.</span></div>
+<div class="feat"><code>tray, trayicon, traymsg, traymenu</code><span>An icon and menu in the Windows taskbar corner.</span></div>
+<div class="feat"><code>clipboardsettext, clipboardgettext</code><span>Copy and paste.</span></div>
+<div class="feat"><code>createtimer, starttimer, stoptimer</code><span>Timers that run steps at intervals.</span></div>
+<div class="feat"><code>movie, moviestart</code><span>Play animated pictures.</span></div>
+<div class="feat"><code>statusmessage</code><span>A message in the status bar.</span></div>
+</details>
+<details class="grp"><summary>Reacting to people <span class="chev">&#9662;</span></summary>
+<div class="feat"><code>connect, signal</code><span>Run steps when a button is clicked or a value changes.</span></div>
+<div class="feat"><code>mousepress, mousemove, wheel, key, drop</code><span>What the mouse, keyboard or a drag-and-drop did.</span></div>
+<div class="feat"><code>bind, binder, refresh</code><span>Link controls to data so they update together.</span></div>
+</details>
+</div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>This page lists the main groups; qtgui has several hundred commands in all.</li></ul></div>
+<div class="nav reveal"><a href="../index.html"><small>&larr; Back to</small><b>All services</b></a><a class="nx" href="monitors.html"><small>Next in Windows and screens &rarr;</small><b>monitors</b></a></div></main>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+document.querySelectorAll('.gal figure').forEach(function(f){f.addEventListener('click',function(){var l=document.getElementById('lb');l.querySelector('img').src=f.getAttribute('data-full');l.querySelector('p').textContent=f.querySelector('b').textContent;l.classList.add('on');});});document.getElementById('lb').addEventListener('click',function(){this.classList.remove('on');});
+</script>
+</body>
+</html>

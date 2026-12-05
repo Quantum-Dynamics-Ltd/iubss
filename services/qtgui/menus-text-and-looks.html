@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menus, news text and window looks - qtgui - UBS services guide</title>
+<style>:root{--c1:#0891b2;--c2:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.gal figure{margin:0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.14)}
+.gal img{display:block;width:100%;height:190px;object-fit:cover;object-position:top left}
+.gal figcaption{padding:10px 14px;font-size:14.5px;color:#475569}.gal figcaption b{display:block;color:var(--c1);font-size:16px}
+.gal figure.big{grid-column:1/-1}.gal figure.big img{height:auto}
+.lb{position:fixed;inset:0;background:rgba(15,23,42,.9);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50;cursor:zoom-out;padding:20px}
+.lb.on{display:flex}.lb img{max-width:96vw;max-height:86vh;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.5)}.lb p{color:#fff;margin:12px 0 0;font-size:16px}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.shot{margin:0;cursor:zoom-in}.shot img{display:block;width:100%;border-radius:12px;border:1px solid #e2e8f0;box-shadow:0 10px 24px rgba(15,23,42,.12)}.shot figcaption{color:#475569;font-size:15px;margin-top:10px}
+</style>
+</head>
+<body>
+<section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+<a class="back" href="../qtgui.html">&larr; qtgui</a><a class="back back2" href="../../index.html">All services</a>
+<span class="icon">&#127775;</span><h1>Menus, news text and window looks</h1><p>A menu bar, a toolbar, a status line, formatted text, and dark, shadowed window styling</p></section>
+<main>
+<div class="card reveal"><h2>What it builds</h2><p class="intro">The finishing touches: menus and a toolbar that share the same actions, a status line, a panel of formatted news text, and the window's colours, border and shadows.</p><figure class="shot" data-full="../../images/qtgui/menus-and-chrome.png"><img src="../../images/qtgui/menus-and-chrome.png" alt="Menus, news text and window looks"><figcaption>The finished terminal with File, View and Help menus, a toolbar, a status line at the bottom, a dark title bar and shadowed panels. Click to see it full size.</figcaption></figure><p style="margin:12px 0 0;color:#64748b">Part of: <a href="../qtgui.html" style="color:var(--c1);font-weight:700">qtgui</a></p></div>
+<div class="card reveal"><h2>Try it &ndash; step by step</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS line, then what it means in plain words.</p>
+<div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="qtgui.create(&#x27;MBAR&#x27;,&#x27;MENUBAR&#x27;,&#x27;MAIN&#x27;);
+qtgui.create(&#x27;M_FILE&#x27;,&#x27;MENU&#x27;,&#x27;MBAR&#x27;); qtgui.setprop(&#x27;M_FILE&#x27;,&#x27;title&#x27;,&#x27;&amp;File&#x27;);
+qtgui.create(&#x27;M_VIEW&#x27;,&#x27;MENU&#x27;,&#x27;MBAR&#x27;); qtgui.setprop(&#x27;M_VIEW&#x27;,&#x27;title&#x27;,&#x27;&amp;View&#x27;);
+qtgui.create(&#x27;M_HELP&#x27;,&#x27;MENU&#x27;,&#x27;MBAR&#x27;); qtgui.setprop(&#x27;M_HELP&#x27;,&#x27;title&#x27;,&#x27;&amp;Help&#x27;);">qtgui.create('MBAR','MENUBAR','MAIN');
+qtgui.create('M_FILE','MENU','MBAR'); qtgui.setprop('M_FILE','title','&amp;File');
+qtgui.create('M_VIEW','MENU','MBAR'); qtgui.setprop('M_VIEW','title','&amp;View');
+qtgui.create('M_HELP','MENU','MBAR'); qtgui.setprop('M_HELP','title','&amp;Help');<button class="copy" type="button">Copy</button></div><p class="mean">A menu bar with three menus. The &amp; underlines the next letter, so Alt+F opens File.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="qtgui.create(&#x27;A_OPEN&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_OPEN&#x27;,&#x27;text&#x27;,&#x27;&amp;Open Layout&#x27;);
+qtgui.create(&#x27;A_SAVE&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_SAVE&#x27;,&#x27;text&#x27;,&#x27;&amp;Save Layout&#x27;);
+qtgui.create(&#x27;A_EXIT&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_EXIT&#x27;,&#x27;text&#x27;,&#x27;E&amp;xit&#x27;);
+qtgui.addaction(&#x27;M_FILE&#x27;,&#x27;A_OPEN&#x27;); qtgui.addaction(&#x27;M_FILE&#x27;,&#x27;A_SAVE&#x27;); qtgui.addaction(&#x27;M_FILE&#x27;,&#x27;A_EXIT&#x27;);">qtgui.create('A_OPEN','ACTION','MAIN'); qtgui.setprop('A_OPEN','text','&amp;Open Layout');
+qtgui.create('A_SAVE','ACTION','MAIN'); qtgui.setprop('A_SAVE','text','&amp;Save Layout');
+qtgui.create('A_EXIT','ACTION','MAIN'); qtgui.setprop('A_EXIT','text','E&amp;xit');
+qtgui.addaction('M_FILE','A_OPEN'); qtgui.addaction('M_FILE','A_SAVE'); qtgui.addaction('M_FILE','A_EXIT');<button class="copy" type="button">Copy</button></div><p class="mean">Actions are the commands. Each is made once, then added to the File menu.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="qtgui.create(&#x27;TBAR&#x27;,&#x27;TOOLBAR&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;TBAR&#x27;,&#x27;windowTitle&#x27;,&#x27;Main&#x27;);
+qtgui.addaction(&#x27;TBAR&#x27;,&#x27;A_OPEN&#x27;); qtgui.addaction(&#x27;TBAR&#x27;,&#x27;A_SAVE&#x27;); qtgui.addaction(&#x27;TBAR&#x27;,&#x27;A_REFRESH&#x27;);">qtgui.create('TBAR','TOOLBAR','MAIN'); qtgui.setprop('TBAR','windowTitle','Main');
+qtgui.addaction('TBAR','A_OPEN'); qtgui.addaction('TBAR','A_SAVE'); qtgui.addaction('TBAR','A_REFRESH');<button class="copy" type="button">Copy</button></div><p class="mean">A toolbar reusing the same actions, so the menu item and the button do the same thing.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="qtgui.create(&#x27;SBAR&#x27;,&#x27;STATUSBAR&#x27;,&#x27;MAIN&#x27;);
+qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;UBSC3 Market Terminal  -  Live  -  6/24/26 EDT&#x27;,0);">qtgui.create('SBAR','STATUSBAR','MAIN');
+qtgui.statusmessage('SBAR','UBSC3 Market Terminal  -  Live  -  6/24/26 EDT',0);<button class="copy" type="button">Copy</button></div><p class="mean">A status line along the bottom. 0 keeps the message until it is replaced.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="qtgui.create(&#x27;NEWSDOCK&#x27;,&#x27;DOCK&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;NEWSDOCK&#x27;,&#x27;windowTitle&#x27;,&#x27;News&#x27;);
+qtgui.create(&#x27;NEWSVIEW&#x27;,&#x27;HTMLVIEW&#x27;,&#x27;NEWSDOCK&#x27;);
+qtgui.setprop(&#x27;NEWSVIEW&#x27;,&#x27;html&#x27;,&#x27;&lt;h2&gt;Market News&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Fed&lt;/b&gt; holds rates steady; dot-plot unchanged.&lt;/li&gt;&lt;li&gt;&lt;b&gt;NVDA&lt;/b&gt; prints a record high on AI demand.&lt;/li&gt;&lt;/ul&gt;&#x27;);">qtgui.create('NEWSDOCK','DOCK','MAIN'); qtgui.setprop('NEWSDOCK','windowTitle','News');
+qtgui.create('NEWSVIEW','HTMLVIEW','NEWSDOCK');
+qtgui.setprop('NEWSVIEW','html','&lt;h2&gt;Market News&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Fed&lt;/b&gt; holds rates steady; dot-plot unchanged.&lt;/li&gt;&lt;li&gt;&lt;b&gt;NVDA&lt;/b&gt; prints a record high on AI demand.&lt;/li&gt;&lt;/ul&gt;');<button class="copy" type="button">Copy</button></div><p class="mean">A News panel showing formatted text: a heading and a bulleted list with bold words, written as web page text.</p></div></div>
+<div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="qtgui.backdrop(&#x27;MAIN&#x27;,1);
+qtgui.bordercolor(&#x27;MAIN&#x27;,&#x27;#1b2733&#x27;);
+qtgui.dropshadow(&#x27;CHARTDOCK&#x27;,1);
+qtgui.dark(&#x27;MAIN&#x27;,1);">qtgui.backdrop('MAIN',1);
+qtgui.bordercolor('MAIN','#1b2733');
+qtgui.dropshadow('CHARTDOCK',1);
+qtgui.dark('MAIN',1);<button class="copy" type="button">Copy</button></div><p class="mean">The looks: a Windows backdrop material behind the window, a dark blue border, a shadow under the chart panel and a dark title bar.</p></div></div></div>
+<div class="card reveal"><h2>The News panel</h2><figure class="shot" data-full="../../images/qtgui/news-panel.png"><img src="../../images/qtgui/news-panel.png" alt="News panel" loading="lazy"><figcaption>The News panel with its heading and bulleted list, as a tab beside Settings and the other left-hand panels.</figcaption></figure></div>
+<div class="card reveal"><h2>The whole example</h2><details class="full"><summary>Show all the lines together</summary><div class="code" data-code="qtgui.create(&#x27;MBAR&#x27;,&#x27;MENUBAR&#x27;,&#x27;MAIN&#x27;);
+qtgui.create(&#x27;M_FILE&#x27;,&#x27;MENU&#x27;,&#x27;MBAR&#x27;); qtgui.setprop(&#x27;M_FILE&#x27;,&#x27;title&#x27;,&#x27;&amp;File&#x27;);
+qtgui.create(&#x27;M_VIEW&#x27;,&#x27;MENU&#x27;,&#x27;MBAR&#x27;); qtgui.setprop(&#x27;M_VIEW&#x27;,&#x27;title&#x27;,&#x27;&amp;View&#x27;);
+qtgui.create(&#x27;M_HELP&#x27;,&#x27;MENU&#x27;,&#x27;MBAR&#x27;); qtgui.setprop(&#x27;M_HELP&#x27;,&#x27;title&#x27;,&#x27;&amp;Help&#x27;);
+qtgui.create(&#x27;A_OPEN&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_OPEN&#x27;,&#x27;text&#x27;,&#x27;&amp;Open Layout&#x27;);
+qtgui.create(&#x27;A_SAVE&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_SAVE&#x27;,&#x27;text&#x27;,&#x27;&amp;Save Layout&#x27;);
+qtgui.create(&#x27;A_EXIT&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_EXIT&#x27;,&#x27;text&#x27;,&#x27;E&amp;xit&#x27;);
+qtgui.addaction(&#x27;M_FILE&#x27;,&#x27;A_OPEN&#x27;); qtgui.addaction(&#x27;M_FILE&#x27;,&#x27;A_SAVE&#x27;); qtgui.addaction(&#x27;M_FILE&#x27;,&#x27;A_EXIT&#x27;);
+qtgui.create(&#x27;TBAR&#x27;,&#x27;TOOLBAR&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;TBAR&#x27;,&#x27;windowTitle&#x27;,&#x27;Main&#x27;);
+qtgui.addaction(&#x27;TBAR&#x27;,&#x27;A_OPEN&#x27;); qtgui.addaction(&#x27;TBAR&#x27;,&#x27;A_SAVE&#x27;); qtgui.addaction(&#x27;TBAR&#x27;,&#x27;A_REFRESH&#x27;);
+qtgui.create(&#x27;SBAR&#x27;,&#x27;STATUSBAR&#x27;,&#x27;MAIN&#x27;);
+qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;UBSC3 Market Terminal  -  Live  -  6/24/26 EDT&#x27;,0);
+qtgui.create(&#x27;NEWSDOCK&#x27;,&#x27;DOCK&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;NEWSDOCK&#x27;,&#x27;windowTitle&#x27;,&#x27;News&#x27;);
+qtgui.create(&#x27;NEWSVIEW&#x27;,&#x27;HTMLVIEW&#x27;,&#x27;NEWSDOCK&#x27;);
+qtgui.setprop(&#x27;NEWSVIEW&#x27;,&#x27;html&#x27;,&#x27;&lt;h2&gt;Market News&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Fed&lt;/b&gt; holds rates steady; dot-plot unchanged.&lt;/li&gt;&lt;li&gt;&lt;b&gt;NVDA&lt;/b&gt; prints a record high on AI demand.&lt;/li&gt;&lt;/ul&gt;&#x27;);
+qtgui.backdrop(&#x27;MAIN&#x27;,1);
+qtgui.bordercolor(&#x27;MAIN&#x27;,&#x27;#1b2733&#x27;);
+qtgui.dropshadow(&#x27;CHARTDOCK&#x27;,1);
+qtgui.dark(&#x27;MAIN&#x27;,1);">qtgui.create('MBAR','MENUBAR','MAIN');
+qtgui.create('M_FILE','MENU','MBAR'); qtgui.setprop('M_FILE','title','&amp;File');
+qtgui.create('M_VIEW','MENU','MBAR'); qtgui.setprop('M_VIEW','title','&amp;View');
+qtgui.create('M_HELP','MENU','MBAR'); qtgui.setprop('M_HELP','title','&amp;Help');
+qtgui.create('A_OPEN','ACTION','MAIN'); qtgui.setprop('A_OPEN','text','&amp;Open Layout');
+qtgui.create('A_SAVE','ACTION','MAIN'); qtgui.setprop('A_SAVE','text','&amp;Save Layout');
+qtgui.create('A_EXIT','ACTION','MAIN'); qtgui.setprop('A_EXIT','text','E&amp;xit');
+qtgui.addaction('M_FILE','A_OPEN'); qtgui.addaction('M_FILE','A_SAVE'); qtgui.addaction('M_FILE','A_EXIT');
+qtgui.create('TBAR','TOOLBAR','MAIN'); qtgui.setprop('TBAR','windowTitle','Main');
+qtgui.addaction('TBAR','A_OPEN'); qtgui.addaction('TBAR','A_SAVE'); qtgui.addaction('TBAR','A_REFRESH');
+qtgui.create('SBAR','STATUSBAR','MAIN');
+qtgui.statusmessage('SBAR','UBSC3 Market Terminal  -  Live  -  6/24/26 EDT',0);
+qtgui.create('NEWSDOCK','DOCK','MAIN'); qtgui.setprop('NEWSDOCK','windowTitle','News');
+qtgui.create('NEWSVIEW','HTMLVIEW','NEWSDOCK');
+qtgui.setprop('NEWSVIEW','html','&lt;h2&gt;Market News&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;&lt;b&gt;Fed&lt;/b&gt; holds rates steady; dot-plot unchanged.&lt;/li&gt;&lt;li&gt;&lt;b&gt;NVDA&lt;/b&gt; prints a record high on AI demand.&lt;/li&gt;&lt;/ul&gt;');
+qtgui.backdrop('MAIN',1);
+qtgui.bordercolor('MAIN','#1b2733');
+qtgui.dropshadow('CHARTDOCK',1);
+qtgui.dark('MAIN',1);<button class="copy" type="button">Copy</button></div></details><p class="src">Written with the help of Claude, an AI by Anthropic.</p></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>In the tested script the menus, toolbar and status line are created after the building braces close, just before windowdisplay.</li><li>applytheme chooses the overall colours; stylesheet fine-tunes one part, for example a background colour.</li></ul></div>
+<div class="nav reveal"><a href="painted-gauge.html"><small>&larr; Previous Qt guide</small><b>Paint your own picture: a gauge</b></a><a class="nx" href="../qtgui.html"><small>Back to &rarr;</small><b>qtgui</b></a></div></main>
+<div class="lb" id="lb"><img alt=""><p></p></div>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+function tog(o){document.querySelectorAll('details.grp').forEach(function(d){d.open=!!o;});}
+document.querySelectorAll('.shot').forEach(function(f){f.addEventListener('click',function(){var l=document.getElementById('lb');l.querySelector('img').src=f.getAttribute('data-full');l.querySelector('p').textContent=(f.querySelector('figcaption')||f).textContent;l.classList.add('on');});});document.getElementById('lb').addEventListener('click',function(){this.classList.remove('on');});
+</script>
+</body>
+</html>

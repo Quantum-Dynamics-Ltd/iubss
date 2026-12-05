@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBS Services Guide</title>
+<style>:root{--c1:#4f46e5;--c2:#db2777}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc .mn{display:block;margin-top:8px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;color:#94a3b8}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+.exec .ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:6px}.exec .ex div{background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px}.exec .ex b{display:block;color:#4f46e5;font-size:17px;margin-bottom:4px}.exec .ex span{font-size:15px;color:#475569}.exec h2{color:#4f46e5}
+</style>
+</head>
+<body>
+<section class="hero" style="--c1:#4f46e5;--c2:#db2777"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+<span class="icon">&#10024;</span><h1>UBS Services Guide</h1><p>UBS, the Universal Binding Service, is one common connection point that every part of a system plugs into. Each service below is one part that plugs into UBS. Pick a group, then a service, to see what it does and how to use it.</p></section>
+<main>
+<div class="card reveal exec"><h2>What UBS is &ndash; in short</h2>
+<p class="intro">UBS, the <b>Universal Binding Service</b>, is a universal software solution that connects software together and gives a plug and play environment on <b>Windows, Mac, Android and Linux</b>.</p>
+<div class="ex">
+<div><b>&#128279; One connection point</b><span>Every part of a system plugs into UBS the same way, whether it is a program, a screen, a database, an AI service, Excel, Word or an add-in - so information flows from one to the next without retyping.</span></div>
+<div><b>&#128268; Plug and play</b><span>Because everything connects the same way, parts can be added, swapped or combined without rebuilding the software - like plugging an appliance into a socket.</span></div>
+<div><b>&#128221; Scripts and host applications</b><span>Scripts are one way to tell UBS what to connect and in what order. Host applications can also plug their own objects straight in. This guide shows each step in everyday words.</span></div>
+<div><b>&#128187; Any platform</b><span>The same approach works on Windows, Mac, Android and Linux, so a solution is not tied to one kind of computer.</span></div>
+</div>
+<p style="margin:14px 0 0">UBS is a binding service: one common connection point that every part of a system plugs into, whether it is a program, a screen, a database, an AI service, Excel, Word or an add-in. Because everything connects the same way, parts can be added, swapped or combined without rebuilding the software. Scripts are one way to tell UBS what to connect and in what order; host applications can also plug their own objects straight in.</p>
+<p style="margin:14px 0 0;color:#475569">The result: reports, documents, screens and everyday office jobs done automatically, the same way every time.</p></div>
+<div class="slides reveal" id="slides">
+<a class="slide on" href="services/newreport.html" style="background:linear-gradient(120deg,#d97706,#f59e0b)"><span class="big">&#128202;</span><span><h3>Make beautiful reports</h3><p>Turn your figures into PDF statements, Excel sheets or Word documents - all from one script.</p><span class="go">See newreport &rarr;</span></span></a>
+<a class="slide" href="services/ai.html" style="background:linear-gradient(120deg,#4f46e5,#818cf8)"><span class="big">&#129302;</span><span><h3>Ask an AI assistant</h3><p>Summarise reports, draft letters and check text with Claude, OpenAI or an AI on your own computer.</p><span class="go">See ai &rarr;</span></span></a>
+<a class="slide" href="services/mediacentre.html" style="background:linear-gradient(120deg,#dc2626,#fb7185)"><span class="big">&#127916;</span><span><h3>Record videos with a voice</h3><p>Capture windows, add a spoken voice-over and produce MP4 videos automatically.</p><span class="go">See mediacentre &rarr;</span></span></a>
+<a class="slide" href="services/filesearch.html" style="background:linear-gradient(120deg,#0284c7,#06b6d4)"><span class="big">&#128269;</span><span><h3>Find anything in your files</h3><p>Search whole folder trees by name, and find words inside PDF and Word documents.</p><span class="go">See filesearch &rarr;</span></span></a>
+<a class="slide" href="services/newmail.html" style="background:linear-gradient(120deg,#4f46e5,#818cf8)"><span class="big">&#9993;</span><span><h3>Email the results</h3><p>Send finished reports as attachments, and read incoming mail.</p><span class="go">See newmail &rarr;</span></span></a>
+<button class="arrow l" type="button" aria-label="Previous" onclick="go(cur-1)">&#8249;</button><button class="arrow r" type="button" aria-label="Next" onclick="go(cur+1)">&#8250;</button><div class="dots"><button type="button" aria-label="Slide 1" onclick="go(0)" class="on"></button><button type="button" aria-label="Slide 2" onclick="go(1)"></button><button type="button" aria-label="Slide 3" onclick="go(2)"></button><button type="button" aria-label="Slide 4" onclick="go(3)"></button><button type="button" aria-label="Slide 5" onclick="go(4)"></button></div></div>
+<div class="search reveal"><input id="q" type="search" placeholder="What do you want to do? Try: email, PDF, video, folder..." aria-label="Search"><span id="cnt">104 services</span></div>
+<details class="cat reveal" style="--c1:#7c3aed;--c2:#c026d3"><summary><span class="ci">&#128172;</span><span class="ct"><b>Ask and tell people</b><small>Pop-up windows that show a message or ask a question.</small></span><span class="count">9</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/messagebox.html" data-s="messagebox show a message with buttons a small windows window appears with your message and buttons such as ok, yes or no. UBS waits until a button is pressed, and learns which one. ask and tell people"><b>messagebox</b><span>Show a message with buttons</span></a>
+<a class="svc" href="services/inputdialog.html" data-s="inputdialog ask a question and get a typed answer a small window shows a question and a box to type in. whatever the person types comes back to UBS. ask and tell people"><b>inputdialog</b><span>Ask a question and get a typed answer</span></a>
+<a class="svc" href="services/filedialog.html" data-s="filedialog let someone pick a file to open the normal windows &quot;open&quot; window appears so the person can browse to a file and pick it. the full name of the chosen file comes back. ask and tell people"><b>filedialog</b><span>Let someone pick a file to open</span></a>
+<a class="svc" href="services/savefiledialog.html" data-s="savefiledialog let someone choose where to save the normal windows &quot;save as&quot; window appears so the person can choose a folder and a file name. ask and tell people"><b>savefiledialog</b><span>Let someone choose where to save</span></a>
+<a class="svc" href="services/folderdialog.html" data-s="folderdialog let someone pick a folder the windows folder window appears so the person can choose a folder. ask and tell people"><b>folderdialog</b><span>Let someone pick a folder</span></a>
+<a class="svc" href="services/colordialog.html" data-s="colordialog let someone pick a colour the windows colour picker appears so the person can choose a colour. ask and tell people"><b>colordialog</b><span>Let someone pick a colour</span></a>
+<a class="svc" href="services/fontdialog.html" data-s="fontdialog let someone pick a font the windows font window appears so the person can choose a typeface and size. ask and tell people"><b>fontdialog</b><span>Let someone pick a font</span></a>
+<a class="svc" href="services/printdialog.html" data-s="printdialog let someone pick a printer the windows print window appears so the person can choose a printer and print settings. ask and tell people"><b>printdialog</b><span>Let someone pick a printer</span></a>
+<a class="svc" href="services/printsetupdialog.html" data-s="printsetupdialog let someone set up the page the windows print setup window appears, where the paper size and the page direction are chosen. ask and tell people"><b>printsetupdialog</b><span>Let someone set up the page</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#0284c7;--c2:#06b6d4"><summary><span class="ci">&#128193;</span><span class="ct"><b>Files and folders</b><small>Create, copy, move, find and tidy up files and folders.</small></span><span class="count">10</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/makedirectory.html" data-s="makedirectory create a folder creates a folder. any folders above it that do not exist yet are created too. files and folders"><b>makedirectory</b><span>Create a folder</span></a>
+<a class="svc" href="services/direxists.html" data-s="direxists check a folder exists says whether a folder exists: 1 when it does, 0 when it does not. files and folders"><b>direxists</b><span>Check a folder exists</span></a>
+<a class="svc" href="services/fileexists.html" data-s="fileexists check a file exists says whether a file exists: 1 when it does, 0 when it does not. files and folders"><b>fileexists</b><span>Check a file exists</span></a>
+<a class="svc" href="services/deletefile.html" data-s="deletefile delete one file deletes a single file. a deleted file is gone, so use it with care. files and folders"><b>deletefile</b><span>Delete one file</span></a>
+<a class="svc" href="services/deletefiles.html" data-s="deletefiles delete many files at once deletes every file in a folder whose name matches a pattern, and tells you how many were deleted. files and folders"><b>deletefiles</b><span>Delete many files at once</span></a>
+<a class="svc" href="services/copyfile.html" data-s="copyfile copy a file makes a copy of a file under a new name or in another folder. files and folders"><b>copyfile</b><span>Copy a file</span></a>
+<a class="svc" href="services/movefile.html" data-s="movefile move or rename a file moves a file to another place, or gives it a new name. files and folders"><b>movefile</b><span>Move or rename a file</span></a>
+<a class="svc" href="services/filesize.html" data-s="filesize how big is a file? tells you the size of a file in bytes, or -1 when the file does not exist. files and folders"><b>filesize</b><span>How big is a file?</span></a>
+<a class="svc" href="services/filesearch.html" data-s="filesearch find files, and find words inside files a search tool. it finds files by name across a whole folder tree, checks whether two files hold exactly the same content, and looks for words inside files - including pdf and word documents. files and folders"><b>filesearch</b><span>Find files, and find words inside files</span></a>
+<a class="svc" href="services/cWindirreplace.html" data-s="cwindirreplace prepare a folder path for a script inside a script, each backslash ( \ ) in a windows path is written twice. this doubles every backslash in a path so it can be used in a script. files and folders"><b>cWindirreplace</b><span>Prepare a folder path for a script</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#059669;--c2:#10b981"><summary><span class="ci">&#128196;</span><span class="ct"><b>Read data files</b><small>Read lists and tables saved as CSV, text or XML files.</small></span><span class="count">11</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/csvopen.html" data-s="csvopen open a csv file opens a csv file - a simple table saved as text, with commas between the columns. spreadsheet programs such as excel can save and open these files. read data files"><b>csvopen</b><span>Open a CSV file</span></a>
+<a class="svc" href="services/csvreadall.html" data-s="csvreadall read a whole csv file reads every row of the csv file opened with csvopen, ready to be used by UBS. read data files"><b>csvreadall</b><span>Read a whole CSV file</span></a>
+<a class="svc" href="services/csvclose.html" data-s="csvclose close the csv file closes the csv file opened with csvopen. read data files"><b>csvclose</b><span>Close the CSV file</span></a>
+<a class="svc" href="services/asciiopen.html" data-s="asciiopen open a text file opens a plain text file so it can be read line by line. read data files"><b>asciiopen</b><span>Open a text file</span></a>
+<a class="svc" href="services/asciinext.html" data-s="asciinext read the next line reads the next line of the text file opened with asciiopen. it gives 0 when there are no more lines. read data files"><b>asciinext</b><span>Read the next line</span></a>
+<a class="svc" href="services/asciinextappend.html" data-s="asciinextappend read lines and collect them reads the next line of the text file and adds it to the end of a piece of text you already have. it gives 0 at the end of the file. read data files"><b>asciinextappend</b><span>Read lines and collect them</span></a>
+<a class="svc" href="services/asciireadall.html" data-s="asciireadall read a whole text file reads all the lines of the text file opened with asciiopen in one step. read data files"><b>asciireadall</b><span>Read a whole text file</span></a>
+<a class="svc" href="services/asciireadrecord.html" data-s="asciireadrecord read fixed-layout records some older systems export files where each field sits in fixed columns (for example the customer number in columns 1 to 6). this reads such a line into named fields, using a layout you describe, and counts the records. read data files"><b>asciireadrecord</b><span>Read fixed-layout records</span></a>
+<a class="svc" href="services/asciiclose.html" data-s="asciiclose close the text file closes the text file opened with asciiopen. read data files"><b>asciiclose</b><span>Close the text file</span></a>
+<a class="svc" href="services/xmltablereader.html" data-s="xmltablereader read and write tables saved as xml many programs export tables as xml files (for example a trial balance from an accounting system). this reads such a table row by row, and can also build a table and save it as xml. read data files"><b>xmltablereader</b><span>Read and write tables saved as XML</span></a>
+<a class="svc" href="services/newxmltool.html" data-s="newxmltool create, fill in and check xml documents an xml tool for structured documents such as tax returns sent to government services. it can open or create a document, fill in values at named places, save it, check it against its rules, and read values back. read data files"><b>newxmltool</b><span>Create, fill in and check XML documents</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#0d9488;--c2:#22d3ee"><summary><span class="ci">&#128450;</span><span class="ct"><b>Databases and tables</b><small>Work with databases and with tables kept in memory.</small></span><span class="count">4</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/odbc.html" data-s="odbc connect to databases connects to a database - such as sql server, access or mysql - through odbc, the standard way windows reaches databases. you can ask questions (queries), move through the answers row by row, change data, and learn what tables a database holds. databases and tables"><b>odbc</b><span>Connect to databases</span></a>
+<a class="svc" href="services/newmemtablekey.html" data-s="newmemtablekey a table kept in memory makes a table that lives in the computer&#x27;s memory - like a small spreadsheet only UBS can see. it has named columns and rows, can be kept sorted by chosen columns (keys), and can be searched and worked through quickly. databases and tables"><b>newmemtablekey</b><span>A table kept in memory</span></a>
+<a class="svc" href="services/newvector.html" data-s="newvector make a list makes a new, empty list. a list holds several values one after another, like a shopping list. databases and tables"><b>newvector</b><span>Make a list</span></a>
+<a class="svc" href="services/itemcount.html" data-s="itemcount how many items? counts the items in a list, or the characters in a piece of text. databases and tables"><b>itemcount</b><span>How many items?</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#d97706;--c2:#f59e0b"><summary><span class="ci">&#128202;</span><span class="ct"><b>Reports, documents and PDFs</b><small>Produce reports as PDF, Excel, Word or text, and read PDF files.</small></span><span class="count">5</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/newreport.html" data-s="newreport make reports as pdf, excel, word or text builds a report from &quot;paragraphs&quot; - blocks of text and tables. the same report can be written as a pdf file, an excel sheet, a word document, or a plain text file. you add text pieces (fragments) at a row and column, style them, and then generate the report. reports, documents and pdfs"><b>newreport</b><span>Make reports as PDF, Excel, Word or text</span></a>
+<a class="svc" href="services/newpdf.html" data-s="newpdf open and read pdf files opens a pdf file and reads it: how many pages it has, the text on each page, its title and author, where words appear, and pictures of its pages. reports, documents and pdfs"><b>newpdf</b><span>Open and read PDF files</span></a>
+<a class="svc" href="services/msoffice.html" data-s="msoffice start excel or word starts microsoft excel or word so a script can fill in spreadsheets and documents, using office&#x27;s own commands. reports, documents and pdfs"><b>msoffice</b><span>Start Excel or Word</span></a>
+<a class="svc" href="services/picture.html" data-s="picture format numbers, dates and times turns numbers, dates and times into nicely formatted text using a pattern called a &quot;picture&quot; - for example 1234.5 as 1,234.50, or a date as 25/12/2025 - and reads such text back into numbers. reports, documents and pdfs"><b>picture</b><span>Format numbers, dates and times</span></a>
+<a class="svc" href="services/locale.html" data-s="locale country settings for numbers and dates holds the country settings - such as whether a comma or a full stop marks decimals, and the order of day and month - that the picture service uses. reports, documents and pdfs"><b>locale</b><span>Country settings for numbers and dates</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#db2777;--c2:#f472b6"><summary><span class="ci">&#9201;</span><span class="ct"><b>Text, dates and timing</b><small>Join and cut text, get today&#x27;s date, time how long jobs take.</small></span><span class="count">9</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/cat.html" data-s="cat join text together joins pieces of text and numbers into one piece of text, in the order given, with nothing between them. text, dates and timing"><b>cat</b><span>Join text together</span></a>
+<a class="svc" href="services/slice.html" data-s="slice cut a piece out of text takes a piece out of some text (or a list). you say where the piece starts and how long it is. a start below zero counts back from the end. text, dates and timing"><b>slice</b><span>Cut a piece out of text</span></a>
+<a class="svc" href="services/cstrlen.html" data-s="cstrlen count the characters counts the characters in a piece of text. letters from any language count as one character each. text, dates and timing"><b>cstrlen</b><span>Count the characters</span></a>
+<a class="svc" href="services/date.html" data-s="date today&#x27;s date gives today&#x27;s date as text, year-month-day, for example 2026-12-05. text, dates and timing"><b>date</b><span>Today&#x27;s date</span></a>
+<a class="svc" href="services/time.html" data-s="time the time now gives the time now as text, hours:minutes:seconds, for example 14:30:05. text, dates and timing"><b>time</b><span>The time now</span></a>
+<a class="svc" href="services/datetime.html" data-s="datetime date and time together gives the date and time now as text, for example 2026-12-05 14:30:05. text, dates and timing"><b>datetime</b><span>Date and time together</span></a>
+<a class="svc" href="services/timedrun.html" data-s="timedrun a stopwatch tells how many milliseconds (thousandths of a second) have passed since UBS started. timedrun(0) starts the stopwatch again from 0. text, dates and timing"><b>timedrun</b><span>A stopwatch</span></a>
+<a class="svc" href="services/tickcount.html" data-s="tickcount a steady clock gives a count of milliseconds from a steady clock. take it twice and subtract to find how long something took. text, dates and timing"><b>tickcount</b><span>A steady clock</span></a>
+<a class="svc" href="services/delay.html" data-s="delay wait a moment pauses UBS for a number of milliseconds (thousandths of a second). text, dates and timing"><b>delay</b><span>Wait a moment</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#4f46e5;--c2:#818cf8"><summary><span class="ci">&#127760;</span><span class="ct"><b>Web, email and AI</b><small>Talk to web services and AI assistants, and send email.</small></span><span class="count">15</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/ai.html" data-s="ai ask an ai assistant talks to an ai service - such as claude, openai, gemini, or an ai model running on this computer. you choose the service, ask a question, and read the answer. web, email and ai"><b>ai</b><span>Ask an AI assistant</span></a>
+<a class="svc" href="services/aiuseraccount.html" data-s="aiuseraccount keep your ai accounts in one place keeps a list of the ai services you have accounts with - and how each one is reached - and sets up the ai service from any of them with one call. web, email and ai"><b>aiuseraccount</b><span>Keep your AI accounts in one place</span></a>
+<a class="svc" href="services/whttpopen.html" data-s="whttpopen connect to a web service opens a connection to a web address so UBS can talk to a web service. one connection is open at a time. web, email and ai"><b>whttpopen</b><span>Connect to a web service</span></a>
+<a class="svc" href="services/whttpsetheader.html" data-s="whttpsetheader add a label to web requests adds a &quot;header&quot; - a label a web service needs, such as the kind of content or an access key - to the next requests. web, email and ai"><b>whttpsetheader</b><span>Add a label to web requests</span></a>
+<a class="svc" href="services/whttppost.html" data-s="whttppost send a message to a web service sends a message to the web service and gives back its reply. web, email and ai"><b>whttppost</b><span>Send a message to a web service</span></a>
+<a class="svc" href="services/whttpget.html" data-s="whttpget fetch from a web service asks the web service for something and gives back its reply. web, email and ai"><b>whttpget</b><span>Fetch from a web service</span></a>
+<a class="svc" href="services/whttpstatus.html" data-s="whttpstatus did the web request work? gives the status number of the last request. 200 means it worked; numbers such as 401 or 500 mean a problem. web, email and ai"><b>whttpstatus</b><span>Did the web request work?</span></a>
+<a class="svc" href="services/whttpclose.html" data-s="whttpclose close the web connection closes the connection opened with whttpopen. web, email and ai"><b>whttpclose</b><span>Close the web connection</span></a>
+<a class="svc" href="services/whttpsetbody.html" data-s="whttpsetbody prepare a message to send stores the message for the next whttppost, so it can be built first and sent later. web, email and ai"><b>whttpsetbody</b><span>Prepare a message to send</span></a>
+<a class="svc" href="services/whttpgetheader.html" data-s="whttpgetheader read a label from the reply reads one header (label) from the web service&#x27;s last reply. web, email and ai"><b>whttpgetheader</b><span>Read a label from the reply</span></a>
+<a class="svc" href="services/jsonread.html" data-s="jsonread read a value from json json is a text format web services use to send data. this reads one value out of it, following a path with dots between the steps. web, email and ai"><b>jsonread</b><span>Read a value from JSON</span></a>
+<a class="svc" href="services/jsonbuild.html" data-s="jsonbuild build json from names and values builds json text from names and values given in pairs. web, email and ai"><b>jsonbuild</b><span>Build JSON from names and values</span></a>
+<a class="svc" href="services/jsonarray.html" data-s="jsonarray build a json list builds a json list from the items given. web, email and ai"><b>jsonarray</b><span>Build a JSON list</span></a>
+<a class="svc" href="services/jsonescape.html" data-s="jsonescape make text safe for json marks quotes, backslashes and other special characters so the text can be put inside json. web, email and ai"><b>jsonescape</b><span>Make text safe for JSON</span></a>
+<a class="svc" href="services/newmail.html" data-s="newmail send and read email makes a mail object that sends email with attachments, sends text messages through a phone carrier&#x27;s email gateway, and reads incoming email. web, email and ai"><b>newmail</b><span>Send and read email</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#0891b2;--c2:#38bdf8"><summary><span class="ci">&#128421;</span><span class="ct"><b>Windows and screens</b><small>Build windows, find windows, choose screens, take screenshots.</small></span><span class="count">6</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/qtgui.html" data-s="qtgui build windows and screens a complete window builder. scripts can make windows with buttons, boxes, lists, tables, trees, tabs, menus and toolbars; draw charts and pictures; apply colour themes; show dialogs; print; and react when people click, type or move the mouse. windows and screens"><b>qtgui</b><span>Build windows and screens</span></a>
+<a class="svc" href="services/monitors.html" data-s="monitors choose which screen to use lists the screens (monitors) connected to the computer, tells you their size and position, and lets a script choose which screens to use. windows and screens"><b>monitors</b><span>Choose which screen to use</span></a>
+<a class="svc" href="services/findwindow.html" data-s="findwindow find a window by its title finds an open window from part of its title and gives back its &quot;handle&quot; - a number that identifies the window. windows and screens"><b>findwindow</b><span>Find a window by its title</span></a>
+<a class="svc" href="services/windowwidth.html" data-s="windowwidth how wide is a window? gives the width of a window in screen dots (pixels). windows and screens"><b>windowwidth</b><span>How wide is a window?</span></a>
+<a class="svc" href="services/windowheight.html" data-s="windowheight how tall is a window? gives the height of a window in screen dots (pixels). windows and screens"><b>windowheight</b><span>How tall is a window?</span></a>
+<a class="svc" href="services/capture.html" data-s="capture take screenshots takes a picture of a window, the whole screen, or part of the screen, and saves it as a picture file. windows and screens"><b>capture</b><span>Take screenshots</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#dc2626;--c2:#fb7185"><summary><span class="ci">&#127916;</span><span class="ct"><b>Voice, video, animation and 3D</b><small>Speech, video recording, animated presenters and 3D pictures.</small></span><span class="count">10</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/voice.html" data-s="voice turn text into speech turns written text into spoken words and saves the speech as a sound file, or plays it. it works offline - nothing is sent over the internet - using a voice model on this computer. voice, video, animation and 3d"><b>voice</b><span>Turn text into speech</span></a>
+<a class="svc" href="services/videowriter.html" data-s="videowriter make videos from pictures joins a series of pictures (frames), and a sound track if you like, into an mp4 video. it can also record a window directly. voice, video, animation and 3d"><b>videowriter</b><span>Make videos from pictures</span></a>
+<a class="svc" href="services/mediacentre.html" data-s="mediacentre the control room for timed media jobs the media centre runs &quot;cues&quot; - jobs that repeat on a timer - on its own clock. for example: take a picture of a window 30 times a second for a video, and update a &quot;rec&quot; sign every half second, for exactly 21 seconds. it is how ubs records presentations and screens smoothly. voice, video, animation and 3d"><b>mediacentre</b><span>The control room for timed media jobs</span></a>
+<a class="svc" href="services/avatar.html" data-s="avatar animated presenters shows an animated character - made with the rive animation tool - in its own window. it can move, react to triggers, move its mouth in time with speech, and speak using the voice service. voice, video, animation and 3d"><b>avatar</b><span>Animated presenters</span></a>
+<a class="svc" href="services/author.html" data-s="author turn a photo into an animated character takes a photo of a person and turns it into a character that can move: it separates the person from the background, outlines them, builds a mesh of triangles, and fits a skeleton of bones so the figure can be animated. voice, video, animation and 3d"><b>author</b><span>Turn a photo into an animated character</span></a>
+<a class="svc" href="services/rivgen.html" data-s="rivgen create animated character files writes animated character files (.riv) for the rive animation tool, either from a ready-made design (such as a lip-sync character) or built up piece by piece: shapes, colours, bones, animations, and the &quot;state machine&quot; that decides how the character reacts. voice, video, animation and 3d"><b>rivgen</b><span>Create animated character files</span></a>
+<a class="svc" href="services/rivread.html" data-s="rivread look inside a character file opens a .riv animated character file and describes everything inside it as readable text. voice, video, animation and 3d"><b>rivread</b><span>Look inside a character file</span></a>
+<a class="svc" href="services/rivdata.html" data-s="rivdata build a character file from data builds a .riv animated character file from records of data written in a UBS script - the figure, its parts and its labels. voice, video, animation and 3d"><b>rivdata</b><span>Build a character file from data</span></a>
+<a class="svc" href="services/body3d.html" data-s="body3d draw a 3d body figure draws a 3d human body figure from measurements and saves it as a picture. voice, video, animation and 3d"><b>body3d</b><span>Draw a 3D body figure</span></a>
+<a class="svc" href="services/scene3d.html" data-s="scene3d show 3d models shows a 3d model (gltf / .glb files) in a window you can look at, or saves pictures of it from chosen angles. voice, video, animation and 3d"><b>scene3d</b><span>Show 3D models</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#65a30d;--c2:#a3e635"><summary><span class="ci">&#9881;</span><span class="ct"><b>Run other programs</b><small>Start, wait for and stop other programs.</small></span><span class="count">7</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/run.html" data-s="run start another program starts another program and carries on straight away without waiting. it gives back the program&#x27;s process number, used to check on it or stop it later. run other programs"><b>run</b><span>Start another program</span></a>
+<a class="svc" href="services/runwait.html" data-s="runwait run a program and wait starts another program and waits until it finishes, then gives back its exit code (0 usually means success). run other programs"><b>runwait</b><span>Run a program and wait</span></a>
+<a class="svc" href="services/waitprocess.html" data-s="waitprocess wait for a program to finish waits for a program started with run to finish, up to a time limit. run other programs"><b>waitprocess</b><span>Wait for a program to finish</span></a>
+<a class="svc" href="services/processalive.html" data-s="processalive is the program still running? says whether a program is still running: 1 when it is, 0 when it is not. run other programs"><b>processalive</b><span>Is the program still running?</span></a>
+<a class="svc" href="services/killprocess.html" data-s="killprocess stop a program stops a running program, using its process number. run other programs"><b>killprocess</b><span>Stop a program</span></a>
+<a class="svc" href="services/shellopen.html" data-s="shellopen open a file as if double-clicked opens a file with the program windows normally uses for it - a pdf in the pdf viewer, a video in the video player. run other programs"><b>shellopen</b><span>Open a file as if double-clicked</span></a>
+<a class="svc" href="services/scriptgen.html" data-s="scriptgen write and run new scripts writes a text file line by line - often a new ubs script - and can then run it. run other programs"><b>scriptgen</b><span>Write and run new scripts</span></a>
+</div></details>
+<details class="cat reveal" style="--c1:#475569;--c2:#94a3b8"><summary><span class="ci">&#128736;</span><span class="ct"><b>For developers</b><small>Tools used by the people who build UBS applications.</small></span><span class="count">18</span><span class="chev">&#9662;</span></summary><div class="grid">
+<a class="svc" href="services/debug.html" data-s="debug write to the debug log writes a message to the debug log - a hidden record developers read to see what a script did. for developers"><b>Write a note to the log</b><span>Writes a message to the debug log - a hidden record developers read to see what a script did.</span><span class="mn">Service: debug</span></a>
+<a class="svc" href="services/debuglog.html" data-s="debuglog choose what the debug log records chooses which parts of ubs write to the debug log. for developers"><b>Choose what the log records</b><span>Chooses which parts of UBS write to the debug log.</span><span class="mn">Service: debuglog</span></a>
+<a class="svc" href="services/logpush.html" data-s="logpush start a separate debug log starts a new debug log file for the messages from this point. for developers"><b>Start a new log file</b><span>Starts a new debug log file for the messages from this point.</span><span class="mn">Service: logpush</span></a>
+<a class="svc" href="services/logpop.html" data-s="logpop end the separate debug log ends the debug log started by logpush. for developers"><b>Finish the log file</b><span>Ends the debug log started by logpush.</span><span class="mn">Service: logpop</span></a>
+<a class="svc" href="services/runlistmode.html" data-s="runlistmode engine tuning reads or changes an internal setting of the UBS engine. it is for testing ubs itself. for developers"><b>Engine test setting</b><span>Reads or changes an internal setting of the UBS engine. It is for testing UBS itself.</span><span class="mn">Service: runlistmode</span></a>
+<a class="svc" href="services/objectevents.html" data-s="objectevents pass values to an object copies a list of values into a named object in one step. for developers"><b>Fill an object with values</b><span>Copies a list of values into a named object in one step.</span><span class="mn">Service: objectevents</span></a>
+<a class="svc" href="services/newobjectmember.html" data-s="newobjectmember a test object makes a test object that records every use of it in the debug log. it does no work of its own. for developers"><b>A test object that records its use</b><span>Makes a test object that records every use of it in the debug log. It does no work of its own.</span><span class="mn">Service: newobjectmember</span></a>
+<a class="svc" href="services/guievents.html" data-s="guievents send a command to the application sends a command to a named part of the ubs application, such as a window. for developers"><b>Send a command to part of the application</b><span>Sends a command to a named part of the UBS application, such as a window.</span><span class="mn">Service: guievents</span></a>
+<a class="svc" href="services/appevents.html" data-s="appevents send a command to the application sends a command to a named part of the ubs application. for developers"><b>Send a command to the application</b><span>Sends a command to a named part of the UBS application.</span><span class="mn">Service: appevents</span></a>
+<a class="svc" href="services/taskevents.html" data-s="taskevents send a command to the application the same as appevents. for developers"><b>Set up a timed task</b><span>Tells the application to do something after a number of seconds, such as close a window or end the run. Works the same way as appevents.</span><span class="mn">Service: taskevents</span></a>
+<a class="svc" href="services/wguievents.html" data-s="wguievents send a command to a window part sends a command to a named window part of the ubs application. it is also how timed cues are set up for the media centre. for developers"><b>Open or command an application window</b><span>Sends a command to a named window part of the UBS application. It is also how timed cues are set up for the media centre.</span><span class="mn">Service: wguievents</span></a>
+<a class="svc" href="services/dacsevents.html" data-s="dacsevents send a command to a window part the same as wguievents. for developers"><b>Command an application window</b><span>Opens a window of the application or sends it a command. Works the same way as wguievents.</span><span class="mn">Service: dacsevents</span></a>
+<a class="svc" href="services/registerbindable.html" data-s="registerbindable share an application object with scripts lets the host application make one of its own objects available to scripts under a chosen name. for developers"><b>Share a program object with scripts</b><span>Lets the host application make one of its own objects available to scripts under a chosen name.</span><span class="mn">Service: registerbindable</span></a>
+<a class="svc" href="services/registerunicalcbindable.html" data-s="registerunicalcbindable share an application object with scripts like registerbindable, also saying what type of object it is. for developers"><b>Share a program object, with its type</b><span>Lets the host program make one of its own objects available to scripts under a chosen name, and says what kind of object it is.</span><span class="mn">Service: registerunicalcbindable</span></a>
+<a class="svc" href="services/newpropresolver.html" data-s="newpropresolver translate excel formatting reads excel and word formatting instructions (borders, fill colours, column widths) and turns them into a neutral form the pdf output can use. the report classes use it so an excel report looks the same as a pdf. for developers"><b>Translate Excel and Word formatting</b><span>Reads Excel and Word formatting instructions (borders, fill colours, column widths) and turns them into a neutral form the PDF output can use. The report classes use it so an Excel report looks the same as a PDF.</span><span class="mn">Service: newpropresolver</span></a>
+<a class="svc" href="services/newpropwriter.html" data-s="newpropwriter write translated formatting writes the neutral formatting from newpropresolver as instructions for an output such as pdf. for developers"><b>Write the formatting for PDF</b><span>Writes the neutral formatting from newpropresolver as instructions for an output such as PDF.</span><span class="mn">Service: newpropwriter</span></a>
+<a class="svc off" href="services/metaregistry.html" data-s="metaregistry not working this service does not work at present. for developers"><b>Not working at present</b><span>Planned for reading the application&#x27;s data dictionary. It does not work at present.</span><span class="mn">Service: metaregistry</span></a>
+<a class="svc off" href="services/metabase.html" data-s="metabase not working this service does not work at present. for developers"><b>Not working at present</b><span>Planned for reading the application&#x27;s data dictionary. It does not work at present.</span><span class="mn">Service: metabase</span></a>
+</div></details>
+</main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(el,i){el.style.transitionDelay=(Math.min(i,6)*70)+'ms';io.observe(el);});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+
+var cur=0,sl=document.querySelectorAll('.slide'),dt=document.querySelectorAll('.dots button'),tm;
+function go(n){cur=(n+sl.length)%sl.length;sl.forEach(function(s,i){s.classList.toggle('on',i==cur)});dt.forEach(function(d,i){d.classList.toggle('on',i==cur)});clearInterval(tm);tm=setInterval(function(){go(cur+1)},6000);}
+tm=setInterval(function(){go(cur+1)},6000);
+var q=document.getElementById('q'),cnt=document.getElementById('cnt');
+q.addEventListener('input',function(){var t=q.value.toLowerCase().trim(),n=0;
+document.querySelectorAll('details.cat').forEach(function(d){var any=0;d.querySelectorAll('.svc').forEach(function(a){var ok=!t||a.getAttribute('data-s').indexOf(t)>=0;a.style.display=ok?'':'none';if(ok){any++;n++;}});
+d.style.display=any?'':'none';d.open=!!t&&any>0;d.classList.add('visible');});cnt.textContent=n+' services';});
+</script>
+</body>
+</html>
