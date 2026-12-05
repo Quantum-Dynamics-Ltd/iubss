@@ -1,0 +1,31 @@
+/* brand.css - Quantum Dynamics colours for the UBS services guide, matched to the Wix site.
+   Loaded after each page's own styles, so it overrides them. Change the look of every page here. */
+:root{--navy:#06183a;--navy2:#0d2f66;--steel:#6f9fd8;--red:#c8102e;--cream:#f2ebe1}
+body{background:var(--cream);color:#1b2536}
+/* banner: the navy to steel-blue sheen of the Wix header, still, no bubbles */
+.hero{background:linear-gradient(100deg,#030c1f 0%,var(--navy2) 30%,var(--steel) 55%,var(--navy2) 78%,#030c1f 100%)!important;animation:none!important;border-bottom:4px solid var(--red)}
+.bubble{display:none}
+.hero .icon{display:none}
+.hero::before{content:"QUANTUM  DYNAMICS";display:block;white-space:pre;font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:.45em;font-size:15px;color:#dfe9f8;margin-bottom:14px}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:.02em;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.back{background:var(--red)}.back:hover{background:#a50d26}
+/* headings and links in the Wix red */
+.card h2{color:var(--red)}
+.card h3{color:var(--navy2)}
+.card p a,.card li a,.uses a{color:var(--red)}
+.nav b{color:var(--red)}
+.svc b{color:var(--navy2)}
+.svc{border-left-color:var(--red)}
+.num,.chips li{background:var(--navy2)}
+.copy:hover{background:var(--red)}
+.search span{background:var(--red)}
+.tools button{background:#e8eef8;color:var(--navy2)}
+.note{border-left-color:var(--navy2);background:#f7f3ec}
+.exec .ex b{color:var(--navy2)}
+/* calm: no fade-in or float on scroll */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+/* category bars keep their own colour, in deeper shades */
+details.cat>summary{box-shadow:inset 0 0 0 2000px rgba(3,12,31,.38)}
+.slide{box-shadow:inset 0 0 0 2000px rgba(3,12,31,.30)}
+footer{color:#5b6475}
+.uses a{background:#f8eaea}
