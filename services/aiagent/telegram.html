@@ -175,9 +175,10 @@ if (ok $= &#x27;1&#x27;) {
       text = &#x27;&#x27; .. jsonread(m, &#x27;text&#x27;);
       tg.typing(chat);
       id = agent.send(text);
-      loop(600) { if (agent.wait(id, 1000) == 1) { break; } if (key % 4 == 3) { tg.typing(chat); } }
+      done = 0;
+      loop(150) { if (done == 0) { if (agent.wait(id, 4000) == 1) { done = 1;  else tg.typing(chat); } } }
       a = &#x27;&#x27; .. agent.reply(id);
-      if (cstrlen(a) &gt; 0) { tg.send(chat, a); } else { tg.send(chat, &#x27;Sorry: &#x27; .. agent.error(id)); }
+      if (cstrlen(a) &gt; 0) { tg.send(chat, a);  else tg.send(chat, &#x27;Sorry: &#x27; .. agent.error(id)); }
     }
   }
   agent.stop();
@@ -204,14 +205,15 @@ if (ok $= '1') {
       text = '' .. jsonread(m, 'text');
       tg.typing(chat);
       id = agent.send(text);
-      loop(600) { if (agent.wait(id, 1000) == 1) { break; } if (key % 4 == 3) { tg.typing(chat); } }
+      done = 0;
+      loop(150) { if (done == 0) { if (agent.wait(id, 4000) == 1) { done = 1;  else tg.typing(chat); } } }
       a = '' .. agent.reply(id);
-      if (cstrlen(a) &gt; 0) { tg.send(chat, a); } else { tg.send(chat, 'Sorry: ' .. agent.error(id)); }
+      if (cstrlen(a) &gt; 0) { tg.send(chat, a);  else tg.send(chat, 'Sorry: ' .. agent.error(id)); }
     }
   }
   agent.stop();
 }
-tg.stop();<button class="copy" type="button">Copy</button></div><p class="mean">Each message becomes an agent task; Telegram shows typing... while the agent works, then the reply arrives. Here the model runs on the computer itself through Foundry Local, so nothing leaves it except the Telegram messages.</p></div>
+tg.stop();<button class="copy" type="button">Copy</button></div><p class="mean">Each message becomes an agent task; Telegram shows typing... while the agent works, then the reply arrives. The wait uses a done flag rather than break: inside another loop, break also ends the outer loop. Here the model runs on the computer itself through Foundry Local, so nothing leaves it except the Telegram messages.</p></div>
 <div class="card reveal"><h2>Run it in the 64-bit HTTP job server</h2><p>In the <a href="http-server.html">64-bit HTTP job server</a> the same work is split into two jobs. The <b>telegram</b> job holds the bot connection; each allowed message becomes an <b>agent</b> job in a lane for that chat, so one conversation never runs two turns at once, and each chat keeps its own session.</p><div class="code" data-code="curl -X POST --data &quot;{\&quot;minutes\&quot;:60,\&quot;port\&quot;:\&quot;FOUNDRY-PORT\&quot;,\&quot;model\&quot;:\&quot;qwen2.5-1.5b-instruct-generic-cpu:4\&quot;}&quot; http://127.0.0.1:18110/job/telegram">curl -X POST --data "{\"minutes\":60,\"port\":\"FOUNDRY-PORT\",\"model\":\"qwen2.5-1.5b-instruct-generic-cpu:4\"}" http://127.0.0.1:18110/job/telegram<button class="copy" type="button">Copy</button></div><p class="mean">Starts the Telegram channel for an hour. Give the server one worker more than the agents need, because the telegram job holds one.</p></div>
 <div class="card reveal"><h2>Members</h2><details class="grp" open><summary>Members<span class="chev">&#9662;</span></summary><div class="feat"><code>token</code><span>the bot token; never read back or written anywhere</span></div><div class="feat"><code>tokenfile</code><span>a file whose first line is the token - keeps it out of scripts</span></div><div class="feat"><code>allow</code><span>chat or user ids, comma separated; '*' = anyone; empty = nobody</span></div><div class="feat"><code>poll</code><span>seconds Telegram holds each request open (default 10)</span></div><div class="feat"><code>start()</code><span>checks the token with Telegram and starts the receive thread; 1 connected, 0 failed</span></div><div class="feat"><code>next(ms)</code><span>the next allowed message as JSON, or '' when none came within ms</span></div><div class="feat"><code>send(chat, text)</code><span>sends text; long text goes in several messages</span></div><div class="feat"><code>typing(chat)</code><span>shows typing... for about 5 seconds</span></div><div class="feat"><code>stop()</code><span>ends the receive thread</span></div><div class="feat"><code>bot</code><span>the bot's user name (read)</span></div><div class="feat"><code>error</code><span>the last problem, for example HTTP 401 for a wrong token (read)</span></div><div class="feat"><code>lastrejected</code><span>who was last refused, with their chat id (read)</span></div><div class="feat"><code>received, rejected, waiting, running</code><span>counts and state (read)</span></div></details></div>
 <div class="card reveal note"><h2>Good to know</h2><ul><li>Read every member as text in its own statement before comparing it: ok = '' .. tg.start(); then if (ok $= '1').</li><li>Test for a message with if (cstrlen(m) > 0) { ... }.</li><li>Ids are text: Telegram ids can be larger than a 32-bit number.</li><li>Only one program may read a bot's messages at a time; a second one gets HTTP 409.</li><li>Messages wait at Telegram for up to 24 hours while nothing is reading them.</li></ul></div>

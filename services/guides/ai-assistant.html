@@ -110,9 +110,9 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="ai.ask(&#x27;Summarise this report: &#x27; .. reporttext);">ai.ask('Summarise this report: ' .. reporttext);<button class="copy" type="button">Copy</button></div><p class="mean">Ask the question, with the report's text added to it.</p></div></div>
 <div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="answer = &#x27;&#x27; .. ai.response;">answer = '' .. ai.response;<button class="copy" type="button">Copy</button></div><p class="mean">Read the answer as text.</p></div></div>
 <div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="err = &#x27;&#x27; .. ai.error;">err = '' .. ai.error;<button class="copy" type="button">Copy</button></div><p class="mean">Read any problem, as text, in its own line.</p></div></div>
-<div class="step"><div class="num">8</div><div class="sb"><div class="code" data-code="if (err $= &#x27;&#x27;) { messagebox(answer, &#x27;AI summary&#x27;); }
-else { messagebox(&#x27;The AI service said: &#x27; .. err, &#x27;AI&#x27;); }">if (err $= '') { messagebox(answer, 'AI summary'); }
-else { messagebox('The AI service said: ' .. err, 'AI'); }<button class="copy" type="button">Copy</button></div><p class="mean">Show the answer, or the problem. <b>$=</b> compares text.</p></div></div>
+<div class="step"><div class="num">8</div><div class="sb"><div class="code" data-code="if (err $= &#x27;&#x27;) { messagebox(answer, &#x27;AI summary&#x27;); 
+else messagebox(&#x27;The AI service said: &#x27; .. err, &#x27;AI&#x27;); }">if (err $= '') { messagebox(answer, 'AI summary'); 
+else messagebox('The AI service said: ' .. err, 'AI'); }<button class="copy" type="button">Copy</button></div><p class="mean">Show the answer, or the problem. <b>$=</b> compares text.</p></div></div>
 </div>
 <div class="card reveal"><h2>The whole example</h2><details class="full"><summary>Show all the lines together</summary><div class="code" data-code="ai.provider(&#x27;claude&#x27;);
 ai.key(mykey);
@@ -121,16 +121,16 @@ ai.system(&#x27;You are an accountant. Answer in plain English, in no more than 
 ai.ask(&#x27;Summarise this report: &#x27; .. reporttext);
 answer = &#x27;&#x27; .. ai.response;
 err = &#x27;&#x27; .. ai.error;
-if (err $= &#x27;&#x27;) { messagebox(answer, &#x27;AI summary&#x27;); }
-else { messagebox(&#x27;The AI service said: &#x27; .. err, &#x27;AI&#x27;); }">ai.provider('claude');
+if (err $= &#x27;&#x27;) { messagebox(answer, &#x27;AI summary&#x27;); 
+else messagebox(&#x27;The AI service said: &#x27; .. err, &#x27;AI&#x27;); }">ai.provider('claude');
 ai.key(mykey);
 ai.model('claude-sonnet-5-5');
 ai.system('You are an accountant. Answer in plain English, in no more than five lines.');
 ai.ask('Summarise this report: ' .. reporttext);
 answer = '' .. ai.response;
 err = '' .. ai.error;
-if (err $= '') { messagebox(answer, 'AI summary'); }
-else { messagebox('The AI service said: ' .. err, 'AI'); }<button class="copy" type="button">Copy</button></div></details></div>
+if (err $= '') { messagebox(answer, 'AI summary'); 
+else messagebox('The AI service said: ' .. err, 'AI'); }<button class="copy" type="button">Copy</button></div></details></div>
 <div class="card reveal"><h2>Summarise a PDF</h2><div class="code" data-code="addon(&#x27;pdf&#x27;, &#x27;C:\\uniscriptdlls\\&#x27;);
 p = newpdf();
 p.open(&#x27;C:\\UBS\\Documents\\statement.pdf&#x27;);

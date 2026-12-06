@@ -117,8 +117,8 @@ agent.workspace = 'C:\\ubsagent\\';
 agent.soul = 'You are the office assistant. Use the tools; never guess a figure.';
 agent.heartbeat = 30;
 agent.maxsteps = 12;<button class="copy" type="button">Copy</button></div><p class="mean">Make an agent and give it its settings. mykey is a variable the script filled from its own safe place.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="agent.start();">agent.start();<button class="copy" type="button">Copy</button></div><p class="mean">Start its threads. From here it also wakes every 30 minutes for the heartbeat.</p></div></div><div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="id = agent.send(&#x27;Make the November sales report as a PDF and tell me the total.&#x27;);">id = agent.send('Make the November sales report as a PDF and tell me the total.');<button class="copy" type="button">Copy</button></div><p class="mean">Hand over a task. The answer is the task number; the script does not wait.</p></div></div><div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="loop(600) { if (agent.wait(id, 1000) == 1) { break; } }">loop(600) { if (agent.wait(id, 1000) == 1) { break; } }<button class="copy" type="button">Copy</button></div><p class="mean">Check once a second, for up to 10 minutes, whether the task has ended; break stops checking as soon as it has.</p></div></div><div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="s = &#x27;&#x27; .. agent.state(id);
-if (s $= &#x27;DONE&#x27;) { print(&#x27;&#x27; .. agent.reply(id)); } else { print(&#x27;&#x27; .. agent.error(id)); }">s = '' .. agent.state(id);
-if (s $= 'DONE') { print('' .. agent.reply(id)); } else { print('' .. agent.error(id)); }<button class="copy" type="button">Copy</button></div><p class="mean">Read the state, then the reply or the reason it failed.</p></div></div><div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="agent.stop();">agent.stop();<button class="copy" type="button">Copy</button></div><p class="mean">Stop the agent's threads.</p></div></div></div>
+if (s $= &#x27;DONE&#x27;) { print(&#x27;&#x27; .. agent.reply(id));  else print(&#x27;&#x27; .. agent.error(id)); }">s = '' .. agent.state(id);
+if (s $= 'DONE') { print('' .. agent.reply(id));  else print('' .. agent.error(id)); }<button class="copy" type="button">Copy</button></div><p class="mean">Read the state, then the reply or the reason it failed.</p></div></div><div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="agent.stop();">agent.stop();<button class="copy" type="button">Copy</button></div><p class="mean">Stop the agent's threads.</p></div></div></div>
 <div class="card reveal"><h2>The whole example</h2><details class="full"><summary>Show all the lines together</summary><div class="code" data-code="addon(&#x27;aiagent&#x27;, &#x27;C:\\uniscriptdlls\\&#x27;);
 agent = newaiagent();
 agent.provider = &#x27;claude&#x27;;
@@ -132,7 +132,7 @@ agent.start();
 id = agent.send(&#x27;Make the November sales report as a PDF and tell me the total.&#x27;);
 loop(600) { if (agent.wait(id, 1000) == 1) { break; } }
 s = &#x27;&#x27; .. agent.state(id);
-if (s $= &#x27;DONE&#x27;) { print(&#x27;&#x27; .. agent.reply(id)); } else { print(&#x27;&#x27; .. agent.error(id)); }
+if (s $= &#x27;DONE&#x27;) { print(&#x27;&#x27; .. agent.reply(id));  else print(&#x27;&#x27; .. agent.error(id)); }
 agent.stop();">addon('aiagent', 'C:\\uniscriptdlls\\');
 agent = newaiagent();
 agent.provider = 'claude';
@@ -146,7 +146,7 @@ agent.start();
 id = agent.send('Make the November sales report as a PDF and tell me the total.');
 loop(600) { if (agent.wait(id, 1000) == 1) { break; } }
 s = '' .. agent.state(id);
-if (s $= 'DONE') { print('' .. agent.reply(id)); } else { print('' .. agent.error(id)); }
+if (s $= 'DONE') { print('' .. agent.reply(id));  else print('' .. agent.error(id)); }
 agent.stop();<button class="copy" type="button">Copy</button></div></details></div>
 <div class="card reveal"><p class="src" style="margin:0">Written with the help of Claude, an AI by Anthropic.</p></div>
 <div class="nav reveal"><a href="telegram.html"><small>&larr; Previous</small><b>Connect it to Telegram</b></a><a class="nx" href="build-with-ai.html"><small>Next &rarr;</small><b>Build it with AI</b></a></div></main>
