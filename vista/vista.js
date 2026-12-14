@@ -21,7 +21,8 @@
       var name = (d.querySelector('summary b') || {}).textContent || 'Services';
       var icon = (d.querySelector('summary .ci') || {}).textContent || '';
       var blurb = (d.querySelector('summary small') || {}).textContent || '';
-      var g = { id: gi, name: name.trim(), icon: icon.trim(), blurb: blurb.trim(), c1: c1, c2: c2, svcs: [] };
+      icon = icon.trim(); if (icon && icon.indexOf('\uFE0F') < 0) icon += '\uFE0F';   // drawn as colour emoji, not a dark text glyph
+      var g = { id: gi, name: name.trim(), icon: icon, blurb: blurb.trim(), c1: c1, c2: c2, svcs: [] };
       d.querySelectorAll('a.svc').forEach(function (a) {
         var href = a.getAttribute('href');
         if (!href || seen[href]) return;

@@ -94,6 +94,9 @@
 /* the directory that follows keeps its look; it is now introduced as the full list */
 .vx-listhead{text-align:center;margin:0 0 18px}
 
+@media (max-width:1280px){
+  .vx-chain{top:auto;right:auto;left:clamp(14px,3vw,40px);bottom:150px;width:270px}
+}
 @media (max-width:820px){
   .vx-track{height:260vh}
   .vx-cap{width:auto;right:16px;top:74px}

@@ -97,7 +97,8 @@ details.grp[open] .feat{animation:fadein .45s ease}
 .ubsb b{display:block;color:var(--c1);font-size:17px}.ubsb span{font-size:14.5px;color:#475569}
 </style>
 <link rel="stylesheet" href="css/brand.css?v=3">
-<link rel="stylesheet" href="vista/vista.css?v=1">
+<link rel="stylesheet" href="vista/vista.css?v=2">
+<link rel="stylesheet" href="vista/directory.css?v=1">
 <link rel="icon" type="image/png" href="images/brand/qd-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Quantum Dynamics","legalName":"Quantum Dynamics Ltd","url":"https://www.qdsexs.com/","logo":"https://quantum-dynamics-ltd.github.io/iubss/images/brand/quantum-dynamics-logo.png","sameAs":["https://quantum-dynamics-ltd.github.io/iubss/","https://github.com/Quantum-Dynamics-Ltd"]}
@@ -126,7 +127,8 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="slide" href="services/filesearch.html" style="background:linear-gradient(120deg,#0284c7,#06b6d4)"><span class="big">&#128269;</span><span><h3>Find anything in your files</h3><p>Search whole folder trees by name, and find words inside PDF and Word documents.</p><span class="go">See filesearch &rarr;</span></span></a>
 <a class="slide" href="services/newmail.html" style="background:linear-gradient(120deg,#4f46e5,#818cf8)"><span class="big">&#9993;</span><span><h3>Email the results</h3><p>Send finished reports as attachments, and read incoming mail.</p><span class="go">See newmail &rarr;</span></span></a>
 <button class="arrow l" type="button" aria-label="Previous" onclick="go(cur-1)">&#8249;</button><button class="arrow r" type="button" aria-label="Next" onclick="go(cur+1)">&#8250;</button><div class="dots"><button type="button" aria-label="Slide 1" onclick="go(0)" class="on"></button><button type="button" aria-label="Slide 2" onclick="go(1)"></button><button type="button" aria-label="Slide 3" onclick="go(2)"></button><button type="button" aria-label="Slide 4" onclick="go(3)"></button><button type="button" aria-label="Slide 5" onclick="go(4)"></button><button type="button" aria-label="Slide 6" onclick="go(5)"></button></div></div>
-<div class="search reveal" id="services"><input id="q" type="search" placeholder="What do you want to do? Try: email, PDF, video, folder..." aria-label="Search"><span id="cnt">104 services</span></div>
+<div class="dir-head reveal"><span>Every service</span><h2>Plug into any of them</h2><p>Search, or open a family. Each service is one socket on the machine above.</p></div>
+<div class="search reveal" id="services"><input id="q" type="search" placeholder="What do you want to do? Try: email, PDF, video, folder..." aria-label="Search"><span id="cnt">105 services</span></div>
 <details class="cat reveal" style="--c1:#15803d;--c2:#2563eb"><summary><span class="ci">&#128209;</span><span class="ct"><b>Microsoft Office: Excel and Word</b><small>Fill in Excel spreadsheets and Word documents, with step-by-step guides. PDF at the end.</small></span><span class="count">12</span><span class="chev">&#9662;</span></summary><div class="grid">
 <a class="svc" href="services/msoffice.html" data-s="msoffice start excel or word starts microsoft excel or word so a script can fill in spreadsheets and documents, using office&#x27;s own commands. microsoft office excel word reports pdfs"><b>msoffice</b><span>Start Excel or Word</span></a>
 <a class="svc" href="services/msoffice/excel-fill-sheet.html" data-s="fill an excel spreadsheet write headings, numbers and formulas into cells, then read the results back microsoft office excel word guide"><b>Fill an Excel spreadsheet</b><span>Write headings, numbers and formulas into cells, then read the results back</span></a>
@@ -141,8 +143,9 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="svc" href="services/locale.html" data-s="locale country settings for numbers and dates holds the country settings - such as whether a comma or a full stop marks decimals, and the order of day and month - that the picture service uses. microsoft office excel word reports pdfs"><b>locale</b><span>Country settings for numbers and dates</span></a>
 <a class="svc" href="services/newpdf.html" data-s="newpdf open and read pdf files opens a pdf file and reads it: how many pages it has, the text on each page, its title and author, where words appear, and pictures of its pages. microsoft office excel word reports pdfs"><b>newpdf</b><span>Open and read PDF files</span></a>
 </div></details>
-<details class="cat reveal" style="--c1:#7c3aed;--c2:#c026d3"><summary><span class="ci">&#128172;</span><span class="ct"><b>Ask and tell people</b><small>Pop-up windows that show a message or ask a question.</small></span><span class="count">9</span><span class="chev">&#9662;</span></summary><div class="grid">
+<details class="cat reveal" style="--c1:#7c3aed;--c2:#c026d3"><summary><span class="ci">&#128172;</span><span class="ct"><b>Ask and tell people</b><small>Pop-up windows and notifications that show a message or ask a question.</small></span><span class="count">10</span><span class="chev">&#9662;</span></summary><div class="grid">
 <a class="svc" href="services/messagebox.html" data-s="messagebox show a message with buttons a small windows window appears with your message and buttons such as ok, yes or no. UBS waits until a button is pressed, and learns which one. ask and tell people"><b>messagebox</b><span>Show a message with buttons</span></a>
+<a class="svc" href="services/notifications.html" data-s="notifications tell someone without stopping the job a windows notification slides in from the notification area by the clock with a title and a message. the script does not wait, so a job running on its own is never held up. information warning error tray toast alert notice ask and tell people"><b>notifications</b><span>Tell someone without stopping the job</span></a>
 <a class="svc" href="services/inputdialog.html" data-s="inputdialog ask a question and get a typed answer a small window shows a question and a box to type in. whatever the person types comes back to UBS. ask and tell people"><b>inputdialog</b><span>Ask a question and get a typed answer</span></a>
 <a class="svc" href="services/filedialog.html" data-s="filedialog let someone pick a file to open the normal windows &quot;open&quot; window appears so the person can browse to a file and pick it. the full name of the chosen file comes back. ask and tell people"><b>filedialog</b><span>Let someone pick a file to open</span></a>
 <a class="svc" href="services/savefiledialog.html" data-s="savefiledialog let someone choose where to save the normal windows &quot;save as&quot; window appears so the person can choose a folder and a file name. ask and tell people"><b>savefiledialog</b><span>Let someone choose where to save</span></a>
@@ -297,6 +300,6 @@ d.style.display=any?'':'none';d.open=!!t&&any>0;d.classList.add('visible');});cn
 <script src="vista/vendor/react.production.min.js"></script>
 <script src="vista/vendor/react-dom.production.min.js"></script>
 <script src="vista/vendor/htm.umd.js"></script>
-<script src="vista/vista.js?v=1"></script>
+<script src="vista/vista.js?v=2"></script>
 </body>
 </html>
