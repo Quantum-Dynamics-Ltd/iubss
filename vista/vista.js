@@ -14,13 +14,13 @@
   /* ---------- data: the directory's groups and services ---------- */
   function readData() {
     var seen = {}, groups = [];
-    document.querySelectorAll('details.cat').forEach(function (d, gi) {
+    document.querySelectorAll('section.fam, details.cat').forEach(function (d, gi) {
       var st = d.getAttribute('style') || '';
       var c1 = (st.match(/--c1:\s*(#[0-9a-f]{3,6})/i) || [])[1] || '#6f9fd8';
       var c2 = (st.match(/--c2:\s*(#[0-9a-f]{3,6})/i) || [])[1] || c1;
-      var name = (d.querySelector('summary b') || {}).textContent || 'Services';
-      var icon = (d.querySelector('summary .ci') || {}).textContent || '';
-      var blurb = (d.querySelector('summary small') || {}).textContent || '';
+      var name = d.getAttribute('data-name') || (d.querySelector('summary b') || {}).textContent || 'Services';
+      var icon = d.getAttribute('data-icon') || (d.querySelector('summary .ci') || {}).textContent || '';
+      var blurb = d.getAttribute('data-blurb') || (d.querySelector('summary small') || {}).textContent || '';
       icon = icon.trim(); if (icon && icon.indexOf('\uFE0F') < 0) icon += '\uFE0F';   // drawn as colour emoji, not a dark text glyph
       var g = { id: gi, name: name.trim(), icon: icon, blurb: blurb.trim(), c1: c1, c2: c2, svcs: [] };
       d.querySelectorAll('a.svc').forEach(function (a) {

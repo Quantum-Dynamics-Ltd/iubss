@@ -1,77 +1,90 @@
-/* directory.css - the front page below the vista, in the vista's deep-space style: the intro, the slides, the
-   search and every service family. Loaded only by the front page, after brand.css. (c) Quantum Dynamics Ltd 2026 */
+/* directory.css - the front page below the vista: the intro and slides in dark glass, then every service family
+   as a full-width section of cards, in the style of the product sites. Loaded only by the front page, after
+   brand.css. (c) Quantum Dynamics Ltd 2026 */
 body{background:#020611;color:#dbe6fb}
-main{max-width:1160px;margin:0 auto;padding:10px 20px 70px;position:relative}
-main::before{content:"";position:absolute;inset:-40px 0 auto;height:420px;pointer-events:none;
-  background:radial-gradient(700px 260px at 50% 0,rgba(111,159,216,.12),transparent 70%)}
+main{max-width:1160px;margin:0 auto;padding:10px 20px 0;position:relative}
 
-/* the cards: dark glass with a fine light edge */
+/* intro card and its four tiles */
 .card{background:linear-gradient(160deg,rgba(13,47,102,.55),rgba(4,12,34,.82));border:1px solid rgba(143,184,255,.18);
-  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);color:#cfdcf5;border-radius:22px;backdrop-filter:blur(6px)}
-.card h2{color:#ff8fa0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px}
-.card .intro{color:#eef4ff}
-.card b{color:#fff}
+  box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);color:#cfdcf5;border-radius:22px}
+.card h2,.exec h2{color:#ff8fa0;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:26px}
+.card .intro{color:#eef4ff}.card b{color:#fff}.card a{color:#9cc6ff}
 .card p[style*="#475569"]{color:#9fb2d6!important}
-.card a{color:#9cc6ff}
-.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
-.ex>div{position:relative;padding:18px;border-radius:16px;background:rgba(2,6,17,.55);border:1px solid rgba(143,184,255,.14);overflow:hidden}
-.ex>div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#9cc6ff,#ff6b81)}
-.ex>div b{display:block;color:#fff;margin-bottom:6px}
-.ex>div span{color:#aebfe0;font-size:14.5px}
-
-/* the slides keep their pictures, framed like a screen in the machine */
+.exec .ex div{background:rgba(2,6,17,.55);border:1px solid rgba(143,184,255,.14);border-radius:16px;padding:18px}
+.exec .ex b{color:#fff}.exec .ex span{color:#aebfe0}
 .slides{border:1px solid rgba(143,184,255,.22);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px rgba(13,47,102,.35)}
 
-/* the section heading for the list */
-.dir-head{text-align:center;margin:56px 0 22px}
-.dir-head span{display:inline-flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8fb8ff;font-weight:700}
-.dir-head span::before,.dir-head span::after{content:"";width:28px;height:1px;background:linear-gradient(90deg,transparent,#c8102e)}
-.dir-head h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,4vw,44px);color:#fff;margin:12px 0 8px}
-.dir-head p{margin:0;color:#9fb2d6}
+/* the directory breaks out of main to the full width */
+.dir{width:100vw;margin-left:calc(50% - 50vw);margin-top:40px}
+.dir-in{max-width:1180px;margin:0 auto;padding:0 24px}
+.dir-top{padding:70px 0 34px;background:radial-gradient(800px 300px at 50% 0,rgba(111,159,216,.14),transparent 70%)}
+.dir-head{text-align:center;margin-bottom:28px}
+.dir-head span{display:inline-flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#c6ff3d;font-weight:800}
+.dir-head span::before{content:"";width:26px;height:2px;background:#c6ff3d}
+.dir-head h2{font-size:clamp(32px,5vw,58px);font-weight:900;letter-spacing:-.02em;margin:14px 0 10px;color:#fff;
+  font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.dir-head p{margin:0;color:#9aa8bd;font-size:18px}
+.search{display:flex;align-items:center;gap:14px;max-width:880px;margin:0 auto;padding:10px 12px 10px 22px;border-radius:999px;
+  background:#121924;border:1px solid #243146;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.search svg{width:20px;height:20px;color:#c6ff3d;flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;color:#fff;font-size:18px;padding:8px 0;font-family:inherit}
+.search input::placeholder{color:#6c7a90}
+.search:focus-within{border-color:#c6ff3d;box-shadow:0 0 0 4px rgba(198,255,61,.14),0 20px 60px rgba(0,0,0,.5)}
+#cnt{flex:none;background:#c6ff3d!important;color:#07090d;font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px}
 
-/* the search: a glowing console line */
-.search{background:rgba(4,14,36,.85);border:1px solid rgba(143,184,255,.3);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 20px 50px rgba(0,0,0,.45),inset 0 0 30px rgba(111,159,216,.08)}
-.search input{color:#fff;font-family:inherit}
-.search input::placeholder{color:#7f93ba}
-.search:focus-within{border-color:#9cc6ff;box-shadow:0 0 0 4px rgba(156,198,255,.15),0 20px 50px rgba(0,0,0,.45)}
-#cnt{background:#c8102e!important}
+/* the sticky family bar */
+.fam-bar{position:sticky;top:0;z-index:40;background:rgba(2,6,17,.88);backdrop-filter:blur(10px);border-top:1px solid #243146;border-bottom:1px solid #243146}
+.fam-bar .dir-in{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.fam-bar .dir-in::-webkit-scrollbar{display:none}
+.fam-bar a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:13px;color:#9aa8bd;text-decoration:none;
+  border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
+.fam-bar a i{width:8px;height:8px;border-radius:50%;background:var(--c2);box-shadow:0 0 10px var(--c2)}
+.fam-bar a b{font-size:11px;color:#6c7a90;font-weight:700}
+.fam-bar a:hover{color:#fff;background:#121924}
+.fam-bar a.on{color:#07090d;background:#c6ff3d;font-weight:700}
+.fam-bar a.on b{color:#07090d}.fam-bar a.on i{background:#07090d;box-shadow:none}
+.fam-bar a.off{opacity:.3}
 
-/* each family: a dark panel lit from its own colours */
-details.cat{position:relative;background:rgba(6,16,40,.9);border:1px solid rgba(143,184,255,.14);border-radius:20px;
-  box-shadow:0 18px 50px rgba(0,0,0,.4);overflow:hidden;margin-bottom:16px}
-details.cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--c1),var(--c2))}
-details.cat>summary{background:linear-gradient(100deg,color-mix(in srgb,var(--c1) 34%,#061430) 0%,#061430 62%);color:#fff;padding:18px 24px 18px 28px;gap:18px}
-details.cat>summary:hover{filter:none;background:linear-gradient(100deg,color-mix(in srgb,var(--c1) 50%,#061430) 0%,#0a1c44 70%)}
-details.cat .ci{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:rgba(2,6,17,.55);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 60%,transparent),0 0 24px color-mix(in srgb,var(--c2) 45%,transparent)}
-details.cat .ct b{font-size:20px;letter-spacing:.01em}
-details.cat .ct small{color:#b9c8e6;opacity:1}
-details.cat .count{background:color-mix(in srgb,var(--c2) 30%,transparent);border:1px solid color-mix(in srgb,var(--c2) 60%,transparent);color:#fff}
-details.cat .chev{color:#9cc6ff}
-details.cat[open]{border-color:color-mix(in srgb,var(--c2) 45%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 25%,transparent),0 24px 70px rgba(0,0,0,.5),0 0 60px color-mix(in srgb,var(--c2) 18%,transparent)}
-details.cat .grid{background:radial-gradient(600px 200px at 0 0,color-mix(in srgb,var(--c1) 14%,transparent),transparent 70%)}
+/* each family: a full-width section */
+.fam{padding:78px 0;scroll-margin-top:60px;position:relative;background:#07090d}
+.fam.alt{background:#0d1219;border-top:1px solid #243146;border-bottom:1px solid #243146}
+.fam::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 300px at 8% 0,color-mix(in srgb,var(--c1) 22%,transparent),transparent 70%)}
+.fam-head{position:relative;display:flex;gap:24px;align-items:flex-start;margin-bottom:34px;max-width:860px}
+.fam-ico{flex:none;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-size:38px;
+  background:color-mix(in srgb,var(--c1) 22%,#121924);box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 55%,transparent),0 0 40px color-mix(in srgb,var(--c2) 30%,transparent)}
+.fam-step{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:color-mix(in srgb,var(--c2) 70%,#fff)}
+.fam-step::before{content:"";width:22px;height:2px;background:var(--c2)}
+.fam-head h2{margin:10px 0 10px;font-size:clamp(28px,3.6vw,44px);font-weight:900;letter-spacing:-.01em;color:#fff;line-height:1.1}
+.fam-head p{margin:0;color:#9aa8bd;font-size:18px}
 
-/* each service: a socket that lights up */
-.svc{position:relative;background:rgba(2,6,17,.6);border:1px solid rgba(143,184,255,.14);border-left:0;border-radius:14px;padding:16px 18px 16px 22px;overflow:hidden;
-  transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
-.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--c1),var(--c2))}
-.svc::after{content:"";position:absolute;right:14px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--c2);box-shadow:0 0 0 3px color-mix(in srgb,var(--c2) 25%,transparent),0 0 14px var(--c2);opacity:.55;transition:opacity .25s,transform .25s}
-.svc b{color:color-mix(in srgb,var(--c2) 55%,#ffffff);font-size:16.5px;padding-right:18px}
-.svc span{color:#aebfe0}
-.svc:hover,.svc:focus-visible{transform:translateY(-3px);background:rgba(13,30,66,.85);border-color:color-mix(in srgb,var(--c2) 60%,transparent);
-  box-shadow:0 16px 34px rgba(0,0,0,.45),0 0 28px color-mix(in srgb,var(--c2) 25%,transparent);outline:none}
-.svc:hover::after,.svc:focus-visible::after{opacity:1;transform:scale(1.25)}
+/* the services: cards that light up */
+.fam-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.svc{position:relative;display:flex;flex-direction:column;min-height:150px;padding:22px 22px 18px;border-radius:16px;text-decoration:none;
+  background:#121924;border:1px solid #243146;color:#e8eef7;overflow:hidden;
+  opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s}
+.fam.in .svc{opacity:1;transform:none}
+.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));opacity:.8}
+.svc::after{content:"";position:absolute;right:16px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--c2);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--c2) 20%,transparent),0 0 16px var(--c2);opacity:.6;transition:opacity .2s,transform .2s}
+.svc b{font-family:Consolas,"Cascadia Mono",monospace;font-size:17px;font-weight:700;color:color-mix(in srgb,var(--c2) 45%,#fff);padding-right:22px;margin-bottom:8px;display:block}
+.svc span{color:#9aa8bd;font-size:14.5px;line-height:1.5;flex:1}
+.svc em{font-style:normal;font-weight:700;font-size:13px;color:#c6ff3d;margin-top:14px;opacity:.75;transition:opacity .2s}
+.svc:hover,.svc:focus-visible{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c2) 65%,transparent);outline:none;
+  box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 30px color-mix(in srgb,var(--c2) 22%,transparent)}
+.svc:hover::after,.svc:focus-visible::after{opacity:1;transform:scale(1.3)}
+.svc:hover em{opacity:1}
+.svc.guide b{font-family:"Segoe UI",system-ui,Arial,sans-serif;font-size:17px;letter-spacing:0}
+.svc.guide em::before{content:"Guide \00b7  ";color:#9aa8bd;font-weight:600}
 .svc.off::before{background:#dc2626}
+.svc[hidden],.fam[hidden]{display:none}
+.dir-none{text-align:center;color:#9aa8bd;padding:60px 20px;font-size:18px}
+.dir-none b{color:#c6ff3d}
 
-/* the add-ins card and the footer */
-.ubsb a{background:rgba(2,6,17,.6)!important;border:1px solid rgba(143,184,255,.18)!important;color:#dbe6fb!important}
-.ubsb a b{color:#fff!important}
-footer{background:#020611;color:#6f84ab;border-top:1px solid rgba(143,184,255,.12)}
-@media (max-width:700px){details.cat .ci{width:44px;height:44px;font-size:22px}}
-.ubsb a{border-left:3px solid #ff6b81!important}
-.ubsb span{color:#aebfe0!important}
-/* the intro's four tiles (their own rules are .exec .ex div) */
-.exec .ex div{background:rgba(2,6,17,.55);border:1px solid rgba(143,184,255,.14);border-radius:16px;padding:18px}
-.exec .ex b{color:#fff}
-.exec .ex span{color:#aebfe0}
-.exec h2{color:#ff8fa0}
+/* the add-ins card that follows, and the footer */
+.dir+.card{margin:70px auto 60px;border-left:4px solid #c6ff3d}
+.ubsb a{background:#121924!important;border:1px solid #243146!important;border-left:3px solid #c6ff3d!important;color:#e8eef7!important}
+.ubsb a b{color:#fff!important}.ubsb span{color:#9aa8bd!important}
+footer{background:#0d1219;color:#6c7a90;border-top:1px solid #243146}
+@media (max-width:700px){.fam{padding:54px 0}.fam-head{gap:16px}.fam-ico{width:56px;height:56px;font-size:28px;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.svc{opacity:1;transform:none;transition:none}}
