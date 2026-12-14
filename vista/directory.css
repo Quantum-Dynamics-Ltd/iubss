@@ -32,34 +32,43 @@ main{max-width:1160px;margin:0 auto;padding:10px 20px 0;position:relative}
 .search:focus-within{border-color:#c6ff3d;box-shadow:0 0 0 4px rgba(198,255,61,.14),0 20px 60px rgba(0,0,0,.5)}
 #cnt{flex:none;background:#c6ff3d!important;color:#07090d;font-weight:800;border-radius:999px;padding:7px 14px;font-size:14px}
 
-/* the sticky family bar */
-.fam-bar{position:sticky;top:0;z-index:40;background:rgba(2,6,17,.88);backdrop-filter:blur(10px);border-top:1px solid #243146;border-bottom:1px solid #243146}
-.fam-bar .dir-in{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-.fam-bar .dir-in::-webkit-scrollbar{display:none}
-.fam-bar a{flex:none;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;font-size:13px;color:#9aa8bd;text-decoration:none;
-  border:1px solid transparent;transition:background .2s,color .2s,border-color .2s}
-.fam-bar a i{width:8px;height:8px;border-radius:50%;background:var(--c2);box-shadow:0 0 10px var(--c2)}
-.fam-bar a b{font-size:11px;color:#6c7a90;font-weight:700}
-.fam-bar a:hover{color:#fff;background:#121924}
-.fam-bar a.on{color:#07090d;background:#c6ff3d;font-weight:700}
-.fam-bar a.on b{color:#07090d}.fam-bar a.on i{background:#07090d;box-shadow:none}
+/* the families: listed on the left, the chosen one shown on the right */
+.dir-body{max-width:1240px;margin:0 auto;padding:40px 24px 30px;display:grid;grid-template-columns:290px 1fr;gap:34px;align-items:start}
+.fam-bar{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:20px;background:#0d1219;border:1px solid #243146;
+  max-height:calc(100vh - 32px);overflow-y:auto;scrollbar-width:thin}
+.fb-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#6c7a90;font-weight:800;padding:4px 10px 10px}
+.fam-bar a{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#c3cfe2;text-decoration:none;font-size:14.5px;
+  transition:background .2s,color .2s}
+.fam-bar a .fi{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;
+  background:color-mix(in srgb,var(--c1) 22%,#121924);box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 40%,transparent)}
+.fam-bar a .fn{flex:1;line-height:1.25}
+.fam-bar a b{flex:none;font-size:12px;font-weight:800;color:#6c7a90;min-width:26px;text-align:center;padding:2px 7px;border-radius:999px;background:#121924}
+.fam-bar a:hover{background:#121924;color:#fff}
+.fam-bar a.on{background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 30%,#121924),#121924);color:#fff;font-weight:700}
+.fam-bar a.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--c2);box-shadow:0 0 12px var(--c2)}
+.fam-bar a.on b{background:#c6ff3d;color:#07090d}
 .fam-bar a.off{opacity:.3}
 
-/* each family: a full-width section */
-.fam{padding:78px 0;scroll-margin-top:60px;position:relative;background:#07090d}
-.fam.alt{background:#0d1219;border-top:1px solid #243146;border-bottom:1px solid #243146}
+/* each family: a panel on the right */
+.fam-stage{min-width:0}
+.fam{position:relative;scroll-margin-top:20px;padding:36px;border-radius:24px;background:#0d1219;border:1px solid #243146;margin-bottom:22px;overflow:hidden}
 .fam::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(700px 300px at 8% 0,color-mix(in srgb,var(--c1) 22%,transparent),transparent 70%)}
-.fam-head{position:relative;display:flex;gap:24px;align-items:flex-start;margin-bottom:34px;max-width:860px}
-.fam-ico{flex:none;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;font-size:38px;
+  background:radial-gradient(600px 260px at 0 0,color-mix(in srgb,var(--c1) 26%,transparent),transparent 70%)}
+.dir-js .fam{display:none}
+.dir-js .fam.shown{display:block;animation:famin .45s ease}
+.dir-js .fam-stage.searching .fam{display:none}
+.dir-js .fam-stage.searching .fam.hit{display:block}
+@keyframes famin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fam-head{position:relative;display:flex;gap:22px;align-items:flex-start;margin-bottom:28px}
+.fam-ico{flex:none;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font-size:36px;
   background:color-mix(in srgb,var(--c1) 22%,#121924);box-shadow:0 0 0 1px color-mix(in srgb,var(--c2) 55%,transparent),0 0 40px color-mix(in srgb,var(--c2) 30%,transparent)}
 .fam-step{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:color-mix(in srgb,var(--c2) 70%,#fff)}
 .fam-step::before{content:"";width:22px;height:2px;background:var(--c2)}
-.fam-head h2{margin:10px 0 10px;font-size:clamp(28px,3.6vw,44px);font-weight:900;letter-spacing:-.01em;color:#fff;line-height:1.1}
-.fam-head p{margin:0;color:#9aa8bd;font-size:18px}
+.fam-head h2{margin:10px 0 8px;font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.01em;color:#fff;line-height:1.1}
+.fam-head p{margin:0;color:#9aa8bd;font-size:17px}
 
 /* the services: cards that light up */
-.fam-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.fam-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .svc{position:relative;display:flex;flex-direction:column;min-height:150px;padding:22px 22px 18px;border-radius:16px;text-decoration:none;
   background:#121924;border:1px solid #243146;color:#e8eef7;overflow:hidden;
   opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .2s,box-shadow .2s}
@@ -86,5 +95,13 @@ main{max-width:1160px;margin:0 auto;padding:10px 20px 0;position:relative}
 .ubsb a{background:#121924!important;border:1px solid #243146!important;border-left:3px solid #c6ff3d!important;color:#e8eef7!important}
 .ubsb a b{color:#fff!important}.ubsb span{color:#9aa8bd!important}
 footer{background:#0d1219;color:#6c7a90;border-top:1px solid #243146}
-@media (max-width:700px){.fam{padding:54px 0}.fam-head{gap:16px}.fam-ico{width:56px;height:56px;font-size:28px;border-radius:16px}}
+@media (max-width:900px){
+  .dir-body{grid-template-columns:1fr;padding-top:20px}
+  .fam-bar{position:sticky;top:0;z-index:40;flex-direction:row;overflow-x:auto;max-height:none;border-radius:0;margin:0 -24px;padding:10px 16px;scrollbar-width:none}
+  .fb-title{display:none}
+  .fam-bar a{flex:none}
+  .fam-bar a .fi{width:26px;height:26px;font-size:14px}
+  .fam{padding:24px}
+  .fam-head{gap:16px}.fam-ico{width:56px;height:56px;font-size:28px;border-radius:16px}
+}
 @media (prefers-reduced-motion:reduce){.svc{opacity:1;transform:none;transition:none}}
