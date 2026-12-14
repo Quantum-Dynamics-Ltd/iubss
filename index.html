@@ -97,6 +97,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 .ubsb b{display:block;color:var(--c1);font-size:17px}.ubsb span{font-size:14.5px;color:#475569}
 </style>
 <link rel="stylesheet" href="css/brand.css?v=3">
+<link rel="stylesheet" href="vista/vista.css?v=1">
 <link rel="icon" type="image/png" href="images/brand/qd-icon.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Quantum Dynamics","legalName":"Quantum Dynamics Ltd","url":"https://www.qdsexs.com/","logo":"https://quantum-dynamics-ltd.github.io/iubss/images/brand/quantum-dynamics-logo.png","sameAs":["https://quantum-dynamics-ltd.github.io/iubss/","https://github.com/Quantum-Dynamics-Ltd"]}
@@ -105,6 +106,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <body>
 <section class="hero" style="--c1:#4f46e5;--c2:#db2777"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
 <span class="icon">&#10024;</span><h1>UBS Services Guide</h1><p>UBS, the Universal Binding Service, is one common connection point that every part of a system plugs into. Each service below is one part that plugs into UBS. Pick a group, then a service, to see what it does and how to use it.</p></section>
+<section class="vista" id="vista" aria-label="The UBS connection machine"><div id="vista-root"></div><noscript><p style="text-align:center;padding:30px;color:#cfe0ff">The interactive map needs JavaScript. Every service is listed below.</p></noscript></section>
 <main>
 <div class="card reveal exec"><h2>What UBS is &ndash; in short</h2>
 <p class="intro">UBS, the <b>Universal Binding Service</b>, is a universal software solution that connects software together and gives a plug and play environment on <b>Windows, Mac, Android and Linux</b>.</p>
@@ -124,7 +126,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="slide" href="services/filesearch.html" style="background:linear-gradient(120deg,#0284c7,#06b6d4)"><span class="big">&#128269;</span><span><h3>Find anything in your files</h3><p>Search whole folder trees by name, and find words inside PDF and Word documents.</p><span class="go">See filesearch &rarr;</span></span></a>
 <a class="slide" href="services/newmail.html" style="background:linear-gradient(120deg,#4f46e5,#818cf8)"><span class="big">&#9993;</span><span><h3>Email the results</h3><p>Send finished reports as attachments, and read incoming mail.</p><span class="go">See newmail &rarr;</span></span></a>
 <button class="arrow l" type="button" aria-label="Previous" onclick="go(cur-1)">&#8249;</button><button class="arrow r" type="button" aria-label="Next" onclick="go(cur+1)">&#8250;</button><div class="dots"><button type="button" aria-label="Slide 1" onclick="go(0)" class="on"></button><button type="button" aria-label="Slide 2" onclick="go(1)"></button><button type="button" aria-label="Slide 3" onclick="go(2)"></button><button type="button" aria-label="Slide 4" onclick="go(3)"></button><button type="button" aria-label="Slide 5" onclick="go(4)"></button><button type="button" aria-label="Slide 6" onclick="go(5)"></button></div></div>
-<div class="search reveal"><input id="q" type="search" placeholder="What do you want to do? Try: email, PDF, video, folder..." aria-label="Search"><span id="cnt">104 services</span></div>
+<div class="search reveal" id="services"><input id="q" type="search" placeholder="What do you want to do? Try: email, PDF, video, folder..." aria-label="Search"><span id="cnt">104 services</span></div>
 <details class="cat reveal" style="--c1:#15803d;--c2:#2563eb"><summary><span class="ci">&#128209;</span><span class="ct"><b>Microsoft Office: Excel and Word</b><small>Fill in Excel spreadsheets and Word documents, with step-by-step guides. PDF at the end.</small></span><span class="count">12</span><span class="chev">&#9662;</span></summary><div class="grid">
 <a class="svc" href="services/msoffice.html" data-s="msoffice start excel or word starts microsoft excel or word so a script can fill in spreadsheets and documents, using office&#x27;s own commands. microsoft office excel word reports pdfs"><b>msoffice</b><span>Start Excel or Word</span></a>
 <a class="svc" href="services/msoffice/excel-fill-sheet.html" data-s="fill an excel spreadsheet write headings, numbers and formulas into cells, then read the results back microsoft office excel word guide"><b>Fill an Excel spreadsheet</b><span>Write headings, numbers and formulas into cells, then read the results back</span></a>
@@ -292,5 +294,9 @@ q.addEventListener('input',function(){var t=q.value.toLowerCase().trim(),n=0;
 document.querySelectorAll('details.cat').forEach(function(d){var any=0;d.querySelectorAll('.svc').forEach(function(a){var ok=!t||a.getAttribute('data-s').indexOf(t)>=0;a.style.display=ok?'':'none';if(ok){any++;n++;}});
 d.style.display=any?'':'none';d.open=!!t&&any>0;d.classList.add('visible');});cnt.textContent=n+' services';});
 </script>
+<script src="vista/vendor/react.production.min.js"></script>
+<script src="vista/vendor/react-dom.production.min.js"></script>
+<script src="vista/vendor/htm.umd.js"></script>
+<script src="vista/vista.js?v=1"></script>
 </body>
 </html>
