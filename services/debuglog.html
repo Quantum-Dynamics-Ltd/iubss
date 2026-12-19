@@ -102,7 +102,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <div class="card reveal"><h2>Try it &ndash; step by step</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS line, then what it means in plain words.</p>
 <div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="debuglog(DBG_SCRIPT);">debuglog(DBG_SCRIPT);<button class="copy" type="button">Copy</button></div><p class="mean">Record messages from the scripting part of UBS.</p></div></div>
 </div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>A <a href="ubsworker.html">ubsworker</a> block must not contain another wgui, autotask or ubsworker statement (nor guipopup, program, module or dacs): those register as soon as they are read. Loops are safe inside it.</li><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use debuglog together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/logging.html"><b>&#128221; Keep a record of what a script did</b><span>Write messages to a log file to see what happened, step by step</span></a></div></div>
 <div class="nav reveal"><a href="debug.html"><small>&larr; Previous in For developers</small><b>debug</b></a><a class="nx" href="logpush.html"><small>Next in For developers &rarr;</small><b>logpush</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>

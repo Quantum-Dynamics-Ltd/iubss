@@ -99,7 +99,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <main>
 <div class="card reveal"><h2>What it is</h2><p class="intro">Lets the host application make one of its own objects available to scripts under a chosen name.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
 <div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Used by application programmers.</li></ul></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>A <a href="ubsworker.html">ubsworker</a> block must not contain another wgui, autotask or ubsworker statement (nor guipopup, program, module or dacs): those register as soon as they are read. Loops are safe inside it.</li><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use registerbindable together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
 <div class="nav reveal"><a href="dacsevents.html"><small>&larr; Previous in For developers</small><b>dacsevents</b></a><a class="nx" href="registerunicalcbindable.html"><small>Next in For developers &rarr;</small><b>registerunicalcbindable</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>

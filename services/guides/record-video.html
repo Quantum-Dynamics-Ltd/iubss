@@ -108,8 +108,8 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="global.h = h;">global.h = h;<button class="copy" type="button">Copy</button></div><p class="mean">Keep it where the recording cue can see it.</p></div></div>
 <div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="voice.speak(&#x27;This is the sales dashboard for March.&#x27;, &#x27;C:\\UBS\\Video\\voice.wav&#x27;);">voice.speak('This is the sales dashboard for March.', 'C:\\UBS\\Video\\voice.wav');<button class="copy" type="button">Copy</button></div><p class="mean">Make the spoken commentary (the voice must be chosen first, see <a href="voice-avatar.html">Speak and present</a>).</p></div></div>
 <div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="videowriter.open(&#x27;C:\\UBS\\Video\\dashboard.mp4&#x27;, 1280, 720, 30, &#x27;C:\\UBS\\Video\\voice.wav&#x27;);">videowriter.open('C:\\UBS\\Video\\dashboard.mp4', 1280, 720, 30, 'C:\\UBS\\Video\\voice.wav');<button class="copy" type="button">Copy</button></div><p class="mean">Start a 1280 by 720 MP4 video, 30 pictures a second, with the commentary as its sound.</p></div></div>
-<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;MEDIACENTRE&#x27;,&#x27;CUES&#x27;,&#x27;CAPTURE&#x27;,&#x27;TIMEOUT&#x27;,&#x27;33&#x27;)) { videowriter.grabwindow(global.h); } end;">wgui(wguievents('MEDIACENTRE','CUES','CAPTURE','TIMEOUT','33')) { videowriter.grabwindow(global.h); } end;<button class="copy" type="button">Copy</button></div><p class="mean">Set up a cue called CAPTURE: every 33 milliseconds, add a picture of the window to the video.</p></div></div>
-<div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="mediacentre.run(10000);">mediacentre.run(10000);<button class="copy" type="button">Copy</button></div><p class="mean">Run the cues for 10 seconds. The media centre keeps steady time, so the video plays smoothly.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;MEDIACENTRE&#x27;,&#x27;CUES&#x27;,&#x27;CAPTURE&#x27;,&#x27;TIMEOUT&#x27;,&#x27;33&#x27;)) { videowriter.grabwindow(global.h); };">wgui(wguievents('MEDIACENTRE','CUES','CAPTURE','TIMEOUT','33')) { videowriter.grabwindow(global.h); };<button class="copy" type="button">Copy</button></div><p class="mean">Set up a cue called CAPTURE: every 33 milliseconds, add a picture of the window to the video.</p></div></div>
+<div class="step"><div class="num">6</div><div class="sb"><div class="code" data-code="mediacentre.playout(10000);">mediacentre.playout(10000);<button class="copy" type="button">Copy</button></div><p class="mean">Run the cues for 10 seconds. The media centre keeps steady time, so the video plays smoothly.</p></div></div>
 <div class="step"><div class="num">7</div><div class="sb"><div class="code" data-code="f = videowriter.frames;">f = videowriter.frames;<button class="copy" type="button">Copy</button></div><p class="mean">How many pictures were recorded (about 300 for 10 seconds).</p></div></div>
 <div class="step"><div class="num">8</div><div class="sb"><div class="code" data-code="videowriter.close();">videowriter.close();<button class="copy" type="button">Copy</button></div><p class="mean">Finish the video and add the sound.</p></div></div>
 </div>
@@ -117,18 +117,18 @@ details.grp[open] .feat{animation:fadein .45s ease}
 global.h = h;
 voice.speak(&#x27;This is the sales dashboard for March.&#x27;, &#x27;C:\\UBS\\Video\\voice.wav&#x27;);
 videowriter.open(&#x27;C:\\UBS\\Video\\dashboard.mp4&#x27;, 1280, 720, 30, &#x27;C:\\UBS\\Video\\voice.wav&#x27;);
-wgui(wguievents(&#x27;MEDIACENTRE&#x27;,&#x27;CUES&#x27;,&#x27;CAPTURE&#x27;,&#x27;TIMEOUT&#x27;,&#x27;33&#x27;)) { videowriter.grabwindow(global.h); } end;
-mediacentre.run(10000);
+wgui(wguievents(&#x27;MEDIACENTRE&#x27;,&#x27;CUES&#x27;,&#x27;CAPTURE&#x27;,&#x27;TIMEOUT&#x27;,&#x27;33&#x27;)) { videowriter.grabwindow(global.h); };
+mediacentre.playout(10000);
 f = videowriter.frames;
 videowriter.close();">h = capture.find('Sales Dashboard');
 global.h = h;
 voice.speak('This is the sales dashboard for March.', 'C:\\UBS\\Video\\voice.wav');
 videowriter.open('C:\\UBS\\Video\\dashboard.mp4', 1280, 720, 30, 'C:\\UBS\\Video\\voice.wav');
-wgui(wguievents('MEDIACENTRE','CUES','CAPTURE','TIMEOUT','33')) { videowriter.grabwindow(global.h); } end;
-mediacentre.run(10000);
+wgui(wguievents('MEDIACENTRE','CUES','CAPTURE','TIMEOUT','33')) { videowriter.grabwindow(global.h); };
+mediacentre.playout(10000);
 f = videowriter.frames;
 videowriter.close();<button class="copy" type="button">Copy</button></div></details></div>
-<div class="card reveal"><h2>A second cue while recording</h2><div class="code" data-code="wgui(wguievents(&#x27;MEDIACENTRE&#x27;,&#x27;CUES&#x27;,&#x27;STATUS&#x27;,&#x27;TIMEOUT&#x27;,&#x27;500&#x27;)) { qtgui.guistripcell(&#x27;TEXT&#x27;,&#x27;REC&#x27;,16711680,0,0); } end;">wgui(wguievents('MEDIACENTRE','CUES','STATUS','TIMEOUT','500')) { qtgui.guistripcell('TEXT','REC',16711680,0,0); } end;<button class="copy" type="button">Copy</button></div><p class="mean">Cues run side by side: this one shows a red REC sign every half second while the CAPTURE cue records.</p></div>
+<div class="card reveal"><h2>A second cue while recording</h2><div class="code" data-code="wgui(wguievents(&#x27;MEDIACENTRE&#x27;,&#x27;CUES&#x27;,&#x27;STATUS&#x27;,&#x27;TIMEOUT&#x27;,&#x27;500&#x27;)) { qtgui.guistripcell(&#x27;TEXT&#x27;,&#x27;REC&#x27;,16711680,0,0); };">wgui(wguievents('MEDIACENTRE','CUES','STATUS','TIMEOUT','500')) { qtgui.guistripcell('TEXT','REC',16711680,0,0); };<button class="copy" type="button">Copy</button></div><p class="mean">Cues run side by side: this one shows a red REC sign every half second while the CAPTURE cue records.</p></div>
 <div class="card reveal"><h2>Just a picture</h2><div class="code" data-code="capture.grab(h, &#x27;C:\\UBS\\Shots\\dashboard.bmp&#x27;);
 capture.screen(&#x27;C:\\UBS\\Shots\\screen.bmp&#x27;);
 capture.screen(&#x27;C:\\UBS\\Shots\\part.bmp&#x27;, 0, 0, 800, 600);">capture.grab(h, 'C:\\UBS\\Shots\\dashboard.bmp');
@@ -141,7 +141,7 @@ videowriter.close();">videowriter.open('C:\\UBS\\Video\\slides.mp4', 1280, 720, 
 videowriter.frame('C:\\UBS\\Slides\\slide1.bmp');
 videowriter.frame('C:\\UBS\\Slides\\slide2.bmp');
 videowriter.close();<button class="copy" type="button">Copy</button></div><p class="mean">At one picture a second, each saved picture becomes one second of video.</p></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>mediacentre.stop ends a recording early; mediacentre.onair is 1 while it runs.</li><li>Size the window to match the video for the sharpest result.</li></ul></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>A <a href="../ubsworker.html">ubsworker</a> block must not contain another wgui, autotask or ubsworker statement (nor guipopup, program, module or dacs): those register as soon as they are read. Loops are safe inside it.</li><li>mediacentre.stop ends a recording early; mediacentre.onair is 1 while it runs.</li><li>Size the window to match the video for the sharpest result.</li></ul></div>
 <div class="nav reveal"><a href="voice-avatar.html"><small>&larr; Previous guide</small><b>Speak and present</b></a><a class="nx" href="pictures-3d.html"><small>Next guide &rarr;</small><b>3D pictures</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>
