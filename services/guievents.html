@@ -140,45 +140,85 @@ qtgui.starttimer(&#x27;MKT&#x27;);">qtgui.windowdisplay('MAIN');
 qtgui.starttimer('MKT');<button class="copy" type="button">Copy</button></div><p class="mean">Show the window and start the timer.</p></div></div>
 <p style="margin-bottom:0">More of this terminal: <a href="qtgui/live-updates.html">live updates</a>, <a href="qtgui/tables-and-trends.html">tables and trends</a> and <a href="qtgui/charts.html">charts</a>.</p></div>
 <div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Running script when a menu item is chosen</li><li>Designing a menu from script</li><li>Preparing a menu just before it opens</li></ul></div>
-<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,3,&#x27;&#x27;))
-{ debug(&#x27;The menu is about to open&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',3,''))
-{ debug('The menu is about to open'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 3 comes just before the menu opens. It belongs to the whole menu, so the item is left empty.</p></div></div>
-<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,4,&#x27;SCRIPTCUSTOM&#x27;))
-{ debug(&#x27;The item was chosen&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',4,'SCRIPTCUSTOM'))
-{ debug('The item was chosen'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 4 comes when the item is chosen.</p></div></div>
-<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,5,&#x27;SCRIPTCUSTOM&#x27;))
-{ debug(&#x27;The item has been carried out&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',5,'SCRIPTCUSTOM'))
-{ debug('The item has been carried out'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 5 comes when the work of the item is done.</p></div></div>
-<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;Macros&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,56,0,&#x27;Design the popup menu from script at 6 seconds&#x27;,6));
-{{
-   LiveMacro.MENU.RESET();
-   LiveMacro.MENU.ADDITEM(&#x27;SCRIPTOPEN&#x27;,&#x27;Open From Script&#x27;,&#x27;TAGMENU&#x27;);
-   LiveMacro.MENU.ADDSEPARATOR();
-   LiveMacro.MENU.ADDITEM(&#x27;SCRIPTFILTER&#x27;,&#x27;Filter From Script&#x27;,&#x27;NEWUSEFILTERLIST&#x27;);
-   LiveMacro.MENU.ADDITEM(&#x27;SCRIPTCUSTOM&#x27;,&#x27;Custom Script Item&#x27;,&#x27;&#x27;);
-   LiveMacro.MENU.ENABLEITEM(&#x27;SCRIPTFILTER&#x27;,0);
-   LiveMacro.MENU.CHECKITEM(&#x27;SCRIPTOPEN&#x27;,1);
-};">autotask(taskevents('GUICLA','GuiClaWindow','Macros','AUTOTASK','','','',56,0,'Design the popup menu from script at 6 seconds',6));
-{{
-   LiveMacro.MENU.RESET();
-   LiveMacro.MENU.ADDITEM('SCRIPTOPEN','Open From Script','TAGMENU');
-   LiveMacro.MENU.ADDSEPARATOR();
-   LiveMacro.MENU.ADDITEM('SCRIPTFILTER','Filter From Script','NEWUSEFILTERLIST');
-   LiveMacro.MENU.ADDITEM('SCRIPTCUSTOM','Custom Script Item','');
-   LiveMacro.MENU.ENABLEITEM('SCRIPTFILTER',0);
-   LiveMacro.MENU.CHECKITEM('SCRIPTOPEN',1);
-};<button class="copy" type="button">Copy</button></div><p class="mean">Design the menu. LiveMacro is a list on the window, and <b>MENU</b> is its pop-up menu. The old items go, a separator line and three new items are added, one item is greyed out and one is ticked. It is done in a <a href="taskevents.html">timed task</a>, because the window and its list must be there first.</p></div></div>
-<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="c = LiveMacro.MENU.ITEMCOUNT();
-n1 = LiveMacro.MENU.ITEMNAME(1);
-v1 = LiveMacro.MENU.ITEMVERB(&#x27;SCRIPTOPEN&#x27;);
-k = LiveMacro.MENU.ISCHECKED(&#x27;SCRIPTOPEN&#x27;);">c = LiveMacro.MENU.ITEMCOUNT();
-n1 = LiveMacro.MENU.ITEMNAME(1);
-v1 = LiveMacro.MENU.ITEMVERB('SCRIPTOPEN');
-k = LiveMacro.MENU.ISCHECKED('SCRIPTOPEN');<button class="copy" type="button">Copy</button></div><p class="mean">Read the menu back, inside the same task: how many items, the name of the first, the action of an item, and whether it is ticked.</p></div></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;MAIN&#x27;,&#x27;WINDOW&#x27;,&#x27;TITLE&#x27;,&#x27;Popup Menu&#x27;));
+{
+   qtgui.create(&#x27;PANEL&#x27;,&#x27;LABEL&#x27;,&#x27;MAIN&#x27;);
+   qtgui.setprop(&#x27;PANEL&#x27;,&#x27;text&#x27;,&#x27;Right click here&#x27;);
+   qtgui.setprop(&#x27;PANEL&#x27;,&#x27;geometry&#x27;,&#x27;20,20,560,260&#x27;);
+   qtgui.show(&#x27;PANEL&#x27;);
+   qtgui.create(&#x27;SBAR&#x27;,&#x27;STATUSBAR&#x27;,&#x27;MAIN&#x27;);
+   qtgui.create(&#x27;A_OPEN&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;);    qtgui.setprop(&#x27;A_OPEN&#x27;,&#x27;text&#x27;,&#x27;&amp;Open Layout&#x27;);
+   qtgui.create(&#x27;A_SAVE&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;);    qtgui.setprop(&#x27;A_SAVE&#x27;,&#x27;text&#x27;,&#x27;&amp;Save Layout&#x27;);
+   qtgui.create(&#x27;A_REFRESH&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;); qtgui.setprop(&#x27;A_REFRESH&#x27;,&#x27;text&#x27;,&#x27;&amp;Refresh&#x27;);
+   qtgui.create(&#x27;A_LIVE&#x27;,&#x27;ACTION&#x27;,&#x27;MAIN&#x27;);    qtgui.setprop(&#x27;A_LIVE&#x27;,&#x27;text&#x27;,&#x27;&amp;Live Prices&#x27;);
+   qtgui.create(&#x27;POP&#x27;,&#x27;MENU&#x27;,&#x27;PANEL&#x27;);
+   qtgui.addaction(&#x27;POP&#x27;,&#x27;A_OPEN&#x27;); qtgui.addaction(&#x27;POP&#x27;,&#x27;A_SAVE&#x27;);
+   qtgui.addaction(&#x27;POP&#x27;,&#x27;A_REFRESH&#x27;); qtgui.addaction(&#x27;POP&#x27;,&#x27;A_LIVE&#x27;);
+   qtgui.setprop(&#x27;A_SAVE&#x27;,&#x27;enabled&#x27;,0);
+   qtgui.setprop(&#x27;A_LIVE&#x27;,&#x27;checkable&#x27;,1);
+   qtgui.setprop(&#x27;A_LIVE&#x27;,&#x27;checked&#x27;,1);
+   qtgui.hide(&#x27;POP&#x27;);
+};">wgui(wguievents('GUIQT','QTWINDOWS','MAIN','WINDOW','TITLE','Popup Menu'));
+{
+   qtgui.create('PANEL','LABEL','MAIN');
+   qtgui.setprop('PANEL','text','Right click here');
+   qtgui.setprop('PANEL','geometry','20,20,560,260');
+   qtgui.show('PANEL');
+   qtgui.create('SBAR','STATUSBAR','MAIN');
+   qtgui.create('A_OPEN','ACTION','MAIN');    qtgui.setprop('A_OPEN','text','&amp;Open Layout');
+   qtgui.create('A_SAVE','ACTION','MAIN');    qtgui.setprop('A_SAVE','text','&amp;Save Layout');
+   qtgui.create('A_REFRESH','ACTION','MAIN'); qtgui.setprop('A_REFRESH','text','&amp;Refresh');
+   qtgui.create('A_LIVE','ACTION','MAIN');    qtgui.setprop('A_LIVE','text','&amp;Live Prices');
+   qtgui.create('POP','MENU','PANEL');
+   qtgui.addaction('POP','A_OPEN'); qtgui.addaction('POP','A_SAVE');
+   qtgui.addaction('POP','A_REFRESH'); qtgui.addaction('POP','A_LIVE');
+   qtgui.setprop('A_SAVE','enabled',0);
+   qtgui.setprop('A_LIVE','checkable',1);
+   qtgui.setprop('A_LIVE','checked',1);
+   qtgui.hide('POP');
+};<button class="copy" type="button">Copy</button></div><p class="mean">Design the menu in Qt. Each thing the menu can do is an <b>ACTION</b>, and <b>addaction</b> puts it on the menu. Save Layout is switched off for now, and Live Prices has a tick. The last line keeps the menu out of sight until it is asked for.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;PANEL&#x27;,&#x27;MOUSERELEASE&#x27;));
+{
+   ce = qtgui.MAIN.PANEL.controlevents();
+   btn = ce.button;
+   at = ce.gx .. &#x27;,&#x27; .. ce.gy;
+   if (btn == 2)
+      qtgui.setprop(&#x27;POP&#x27;,&#x27;pos&#x27;, at);
+      qtgui.invoke(&#x27;POP&#x27;,&#x27;show&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;QUEUED&#x27;);
+   end
+};">wgui(wguievents('GUIQT','QTWINDOWS','PANEL','MOUSERELEASE'));
+{
+   ce = qtgui.MAIN.PANEL.controlevents();
+   btn = ce.button;
+   at = ce.gx .. ',' .. ce.gy;
+   if (btn == 2)
+      qtgui.setprop('POP','pos', at);
+      qtgui.invoke('POP','show','','','QUEUED');
+   end
+};<button class="copy" type="button">Copy</button></div><p class="mean">Open it with the right mouse button. Button 2 is the right one, and <b>gx</b> and <b>gy</b> are where the mouse is on the screen, so the menu opens there.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;A_REFRESH&#x27;,&#x27;TRIGGERED&#x27;));
+{
+   qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;Quotes refreshed&#x27;,0);
+};">wgui(wguievents('GUIQT','QTWINDOWS','A_REFRESH','TRIGGERED'));
+{
+   qtgui.statusmessage('SBAR','Quotes refreshed',0);
+};<button class="copy" type="button">Copy</button></div><p class="mean">Run lines when an item is chosen. <b>TRIGGERED</b> is the event of an action.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;A_LIVE&#x27;,&#x27;TRIGGERED&#x27;));
+{
+   ison = qtgui.getprop(&#x27;A_LIVE&#x27;,&#x27;checked&#x27;);
+   qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;Live prices: &#x27; .. ison,0);
+};">wgui(wguievents('GUIQT','QTWINDOWS','A_LIVE','TRIGGERED'));
+{
+   ison = qtgui.getprop('A_LIVE','checked');
+   qtgui.statusmessage('SBAR','Live prices: ' .. ison,0);
+};<button class="copy" type="button">Copy</button></div><p class="mean">An item with a tick turns itself on and off. Here the script reads which it is now.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="qtgui.geometry(&#x27;MAIN&#x27;,200,200,600,360);
+qtgui.windowdisplay(&#x27;MAIN&#x27;);">qtgui.geometry('MAIN',200,200,600,360);
+qtgui.windowdisplay('MAIN');<button class="copy" type="button">Copy</button></div><p class="mean">Show the window. The same actions can also go on a menu bar or a toolbar with <b>addaction</b>, and the same lines answer them there.</p></div></div>
 </div>
 <div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the service</code><div>The group the part belongs to, here <b>GUICLA</b>.</div></div><div class="feat"><code>2  the part</code><div>The menu, by the name it was registered under.</div></div><div class="feat"><code>3  the event</code><div>1 before an item is added, 2 after it is added, 3 before the menu opens, 4 item chosen, 5 item carried out, 6 menu closed with nothing chosen, 7 the tag sub menu opened or left.</div></div><div class="feat"><code>4  the item</code><div>The name of the menu item, or empty for the whole menu.</div></div></div>
-<div class="card reveal"><h2>What a menu can be told</h2><div class="feat"><code>ADDITEM(name, text, action)</code><div>Adds an item. The action is one the list knows, such as <b>TAGMENU</b>. Left empty, the item belongs to the script, and event 4 is its action.</div></div><div class="feat"><code>ADDSEPARATOR()</code><div>Adds a line between items.</div></div><div class="feat"><code>REMOVEITEM, SETTEXT, SETICON</code><div>Take an item away, or change its text or its picture.</div></div><div class="feat"><code>ENABLEITEM(name, 0 or 1)</code><div>Greys an item out, or allows it again.</div></div><div class="feat"><code>CHECKITEM(name, 0 or 1)</code><div>Takes the tick off an item, or puts it on.</div></div><div class="feat"><code>ISCHECKED(name)</code><div>Whether the item is ticked.</div></div><div class="feat"><code>ITEMCOUNT(), ITEMNAME(n), ITEMVERB(name)</code><div>How many items there are, the name of one, and its action.</div></div><div class="feat"><code>RESET()</code><div>Empties the menu, ready to be designed.</div></div></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>The lines in braces are kept, not run, when the statement is read. They run each time the event comes.</li><li>The part must be registered by the application first. If it is not there, nothing is joined and no error is shown.</li><li>For windows and their controls, and for everything made with Qt, use <a href="wguievents.html">wguievents</a>.</li></ul></div>
+<div class="card reveal"><h2>What a Qt menu can be told</h2><div class="feat"><code>create(name, &#x27;MENU&#x27;, parent)</code><div>Makes a menu. With a panel or button as parent it is a pop-up menu, with a MENUBAR as parent it is a menu on the bar.</div></div><div class="feat"><code>create(name, &#x27;ACTION&#x27;, window)</code><div>Makes one thing a menu can do.</div></div><div class="feat"><code>addaction(menu, action)</code><div>Puts the action on a menu, a menu bar or a toolbar. One action can be on several.</div></div><div class="feat"><code>setprop(action, &#x27;text&#x27;, words)</code><div>The words of the item. The letter after <b>&amp;</b> is its key.</div></div><div class="feat"><code>setprop(action, &#x27;enabled&#x27;, 0 or 1)</code><div>Whether it can be chosen.</div></div><div class="feat"><code>setprop(action, &#x27;checkable&#x27;, 1)</code><div>Lets the item have a tick. <b>checked</b> sets or reads the tick.</div></div><div class="feat"><code>setprop(menu, &#x27;pos&#x27;, &#x27;x,y&#x27;)</code><div>Where on the screen the menu opens.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>The lines in braces are kept, not run, when the statement is read. They run each time the event comes.</li><li>The part must be registered by the application first. If it is not there, nothing is joined and no error is shown.</li><li>The full example is a Qt menu, so its events are joined with <a href="wguievents.html">wguievents</a>. guievents itself is for the menus of the Clarion window services, as in the short example. For windows and their controls, and for everything made with Qt, use <a href="wguievents.html">wguievents</a>.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use guievents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
 <div class="nav reveal"><a href="objectevents.html"><small>&larr; Previous in For developers</small><b>objectevents</b></a><a class="nx" href="appevents.html"><small>Next in For developers &rarr;</small><b>appevents</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
