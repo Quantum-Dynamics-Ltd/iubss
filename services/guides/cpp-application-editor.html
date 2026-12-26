@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://quantum-dynamics-ltd.github.io/iubss/services/guides/cpp-application-editor.html">
+<meta name="description" content="A one-minute spoken video of a C++ code editor built from small UBS services that are joined together by script.">
+<title>Demo: a code editor in C++ and UBS - UBS services guide</title>
+<style>:root{--c1:#2563eb;--c2:#3b82f6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:#1e293b;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 100%);line-height:1.6}
+a{color:inherit}
+.hero{position:relative;overflow:hidden;color:#fff;padding:56px 24px 64px;text-align:center;background:linear-gradient(120deg,var(--c1),var(--c2),var(--c1));background-size:300% 300%;animation:shift 14s ease infinite}
+.hero h1{margin:0 0 10px;font-size:44px;letter-spacing:.5px;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{margin:0 auto;max-width:760px;font-size:19px;opacity:.95}
+.hero .icon{font-size:56px;display:block;margin-bottom:6px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.14);filter:blur(2px);animation:float 18s ease-in-out infinite}
+.b1{width:220px;height:220px;left:-60px;top:-40px}.b2{width:160px;height:160px;right:8%;top:30px;animation-delay:-6s}.b3{width:110px;height:110px;left:30%;bottom:-40px;animation-delay:-12s}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.08)}}
+main{max-width:1100px;margin:-34px auto 0;padding:0 20px 50px;position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+.card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:24px 28px;margin-bottom:22px}
+.card h2{margin:0 0 12px;font-size:22px;color:var(--c1)}
+footer{text-align:center;font-size:13px;color:#64748b;padding:26px}
+.back{position:absolute;left:24px;top:18px;color:#fff;text-decoration:none;font-weight:600;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;transition:background .3s}
+.back:hover{background:rgba(255,255,255,.32)}
+/* slideshow */
+.slides{position:relative;height:250px;border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(15,23,42,.18);margin-bottom:28px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;gap:28px;padding:34px 48px;color:#fff;opacity:0;transform:scale(1.03);transition:opacity 1s ease,transform 1.2s ease;text-decoration:none}
+.slide.on{opacity:1;transform:none;z-index:1}
+.slide .big{font-size:84px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.25))}
+.slide h3{margin:0 0 8px;font-size:30px}.slide p{margin:0;font-size:18px;max-width:640px;opacity:.95}
+.slide .go{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;font-weight:600}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:2}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;margin:0 5px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .3s}
+.dots button.on{background:#fff;width:30px;border-radius:6px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer;transition:background .3s}
+.arrow:hover{background:rgba(255,255,255,.4)}.arrow.l{left:14px}.arrow.r{right:14px}
+/* search */
+.search{display:flex;gap:12px;align-items:center;background:#fff;border-radius:999px;padding:8px 10px 8px 22px;box-shadow:0 10px 30px rgba(15,23,42,.10);margin-bottom:26px}
+.search input{flex:1;border:0;outline:0;font-size:18px;padding:8px 0;background:transparent}
+.search span{background:linear-gradient(120deg,#6366f1,#ec4899);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+/* category panels */
+details.cat{border-radius:20px;margin-bottom:18px;background:#fff;box-shadow:0 10px 28px rgba(15,23,42,.08);overflow:hidden}
+details.cat>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(120deg,var(--c1),var(--c2));transition:filter .3s}
+details.cat>summary::-webkit-details-marker{display:none}
+details.cat>summary:hover{filter:brightness(1.08)}
+.cat .ci{font-size:38px}.cat .ct{flex:1}.cat .ct b{display:block;font-size:22px}.cat .ct small{font-size:15px;opacity:.95}
+.count{background:rgba(255,255,255,.25);border-radius:999px;padding:4px 12px;font-weight:600}
+.chev{font-size:22px;transition:transform .35s}
+details[open]>summary .chev{transform:rotate(180deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding:22px}
+details[open] .grid{animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.svc{display:block;text-decoration:none;border-radius:14px;padding:16px 18px;background:linear-gradient(180deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-left:6px solid var(--c1);transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(15,23,42,.12)}
+.svc b{display:block;color:var(--c1);font-size:17px}.svc span{font-size:14.5px;color:#475569}
+.svc.off{border-left-color:#dc2626}.svc.off b{color:#dc2626}
+/* service page */
+.intro{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;padding:8px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 14px rgba(15,23,42,.12)}
+.step{display:flex;gap:16px;margin:14px 0}
+.num{flex:0 0 38px;height:38px;border-radius:50%;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(15,23,42,.18)}
+.sb{flex:1;min-width:0}
+.code{position:relative;background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 70px 12px 16px;font-family:Consolas,"Courier New",monospace;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.copy{position:absolute;right:8px;top:8px;border:0;border-radius:8px;background:#334155;color:#e2e8f0;font-size:12px;padding:4px 10px;cursor:pointer;transition:background .3s}
+.copy:hover{background:var(--c1)}
+.mean{margin:6px 0 0;color:#334155}
+.tools{text-align:right;margin:-4px 0 10px}
+.tools button{border:0;background:#eef2ff;color:var(--c1);border-radius:999px;padding:6px 14px;margin-left:6px;cursor:pointer;font-weight:600}
+details.grp{border:1px solid #e2e8f0;border-radius:14px;margin-bottom:12px;overflow:hidden;background:#fff}
+details.grp>summary{list-style:none;cursor:pointer;padding:14px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 14%,#fff),#fff);border-left:5px solid var(--c1);transition:background .3s}
+details.grp>summary::-webkit-details-marker{display:none}
+details.grp>summary:hover{background:color-mix(in srgb,var(--c2) 22%,#fff)}
+details.grp[open]>summary .chev{transform:rotate(180deg)}
+details.grp[open] .feat{animation:fadein .45s ease}
+.feat{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;padding:10px 18px;border-top:1px solid #f1f5f9}
+.feat code{font-family:Consolas,"Courier New",monospace;color:var(--c1);font-weight:700;font-size:14px;word-break:break-word}
+.note{border-left:6px solid var(--c1);background:color-mix(in srgb,var(--c2) 12%,#fff)}
+.note li{margin:4px 0}
+.warn{background:#fef2f2;border-left:6px solid #dc2626;color:#991b1b;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:14px}
+.nav a{flex:1;text-decoration:none;background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 8px 20px rgba(15,23,42,.08);transition:transform .25s}
+.nav a:hover{transform:translateY(-3px)}
+.nav small{display:block;color:#64748b}.nav b{color:var(--c1)}
+.nav .nx{text-align:right}
+@media(max-width:700px){.hero h1{font-size:32px}.slide{padding:24px}.slide .big{display:none}.feat{grid-template-columns:1fr}}
+
+.full summary{cursor:pointer;font-weight:700;color:var(--c1);font-size:17px;margin-bottom:10px}
+.src{color:#64748b;font-size:14px;margin:8px 0 0}
+.back2{left:auto;right:24px}
+.uses a{display:inline-block;margin:4px 6px 4px 0;padding:4px 12px;border-radius:999px;background:#eef2ff;color:var(--c1);font-weight:700;text-decoration:none}
+
+/* the stage: the video, and the jobs beside it */
+.stage{background:#0b1220;color:#dbe6f7;border-radius:18px;padding:22px;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(250px,1fr);gap:20px;box-shadow:0 16px 40px rgba(6,24,58,.35)}
+.stage video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#121415}
+.stage p{margin:12px 2px 0;font-size:15px;color:#a9bad6}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.jobs button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:left;border:0;border-left:3px solid #26364f;background:transparent;color:#c6d4ea;font:inherit;font-size:15.5px;line-height:1.35;padding:7px 10px;cursor:pointer;border-radius:0 8px 8px 0}
+.jobs button:hover{background:#15213a}
+.jobs button:focus-visible{outline:2px solid #6f9fd8;outline-offset:1px}
+.jobs button.on{border-left-color:#4fc3f7;background:#15213a;color:#fff}
+.jobs time{flex:0 0 34px;font-size:13px;color:#8aa2c8;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.stage{grid-template-columns:1fr;padding:14px}}
+</style>
+<link rel="stylesheet" href="../../css/brand.css?v=3">
+<link rel="icon" type="image/png" href="../../images/brand/qd-icon.png">
+<body>
+<section class="hero"><img class="qdlogo" src="../../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
+<a class="back" href="../../index.html">&larr; All services</a>
+<h1>One Editor, Many Jobs</h1><p>Demo: a code editor written in C++, put together with UBS</p></section>
+<main>
+<div class="stage"><div><video id="demo" controls playsinline preload="metadata" poster="../../images/videos/one-editor-many-jobs.jpg" src="../../videos/one-editor-many-jobs.mp4"><a href="../../videos/one-editor-many-jobs.mp4">Watch the video</a></video>
+<p>One minute, with speech. Choose a job in the list to go straight to it.</p></div>
+<ol class="jobs" aria-label="The jobs shown in the video">
+<li><button type="button" data-t="2.9"><time>0:02</time><span>The language is known, each word coloured</span></button></li>
+<li><button type="button" data-t="8.9"><time>0:08</time><span>Suggestions while you type</span></button></li>
+<li><button type="button" data-t="12.3"><time>0:12</time><span>Enter takes the word</span></button></li>
+<li><button type="button" data-t="16.0"><time>0:16</time><span>F2 gives a name a better one</span></button></li>
+<li><button type="button" data-t="21.0"><time>0:21</time><span>Every use of the name changes</span></button></li>
+<li><button type="button" data-t="24.4"><time>0:24</time><span>Parts are folded away</span></button></li>
+<li><button type="button" data-t="27.1"><time>0:27</time><span>A build with the real compiler</span></button></li>
+<li><button type="button" data-t="32.8"><time>0:32</time><span>F8 goes to the mistake</span></button></li>
+<li><button type="button" data-t="37.3"><time>0:37</time><span>Corrected, and built again</span></button></li>
+<li><button type="button" data-t="40.5"><time>0:40</time><span>Every command in one list</span></button></li>
+<li><button type="button" data-t="46.0"><time>0:46</time><span>The whole file as a small picture</span></button></li>
+<li><button type="button" data-t="49.8"><time>0:49</time><span>Only the code</span></button></li>
+<li><button type="button" data-t="53.2"><time>0:53</time><span>How it is put together</span></button></li>
+</ol></div>
+<div class="card"><h2>What you are looking at</h2><p class="intro">A Windows document editor written in C++. UBS is inside it, and the editor is made of small services: one draws the text, one knows the language, one folds, one runs the compiler, one draws the minimap.</p>
+<p style="margin-bottom:0">No service knows about another. Each one has members that can be set, verbs that can be called with parameters, and events it can hear. A UBS script joins them, and a joined group is what a person calls a feature.</p></div>
+<div class="card"><h2>A feature is a few lines of script</h2><p style="margin-top:0">This line is the heart of the minimap in the video:</p>
+<div class="code" data-code="r = features.setting(&#x27;MINIMAP&#x27;, &#x27;width&#x27;, &#x27;96&#x27;);">r = features.setting('MINIMAP', 'width', '96');<button class="copy" type="button">Copy</button></div>
+<p>The features below are written this way in the editor.</p>
+<div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="r = features.add(&#x27;minimap&#x27;);
+features.title = &#x27;Minimap&#x27;;
+features.note = &#x27;A small picture of the whole document at the right of the text.&#x27;;
+r = features.setting(&#x27;MINIMAP&#x27;, &#x27;width&#x27;, &#x27;96&#x27;);
+r = features.setting(&#x27;EDITORLAYOUT&#x27;, &#x27;rightroom&#x27;, &#x27;130&#x27;);">r = features.add('minimap');
+features.title = 'Minimap';
+features.note = 'A small picture of the whole document at the right of the text.';
+r = features.setting('MINIMAP', 'width', '96');
+r = features.setting('EDITORLAYOUT', 'rightroom', '130');<button class="copy" type="button">Copy</button></div><p class="mean"><b>Two services are set.</b> The minimap gets its width, and the page layout leaves room for it. Switched off, both go back to what they were.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="r = features.add(&#x27;simpleview&#x27;);
+features.title = &#x27;Simple view&#x27;;
+r = features.setting(&#x27;DOCUMENTTABS&#x27;, &#x27;visible&#x27;, &#x27;0&#x27;);
+r = features.setting(&#x27;STATUSLINE&#x27;, &#x27;visible&#x27;, &#x27;0&#x27;);
+r = features.setting(&#x27;INDENTGUIDES&#x27;, &#x27;visible&#x27;, &#x27;0&#x27;);">r = features.add('simpleview');
+features.title = 'Simple view';
+r = features.setting('DOCUMENTTABS', 'visible', '0');
+r = features.setting('STATUSLINE', 'visible', '0');
+r = features.setting('INDENTGUIDES', 'visible', '0');<button class="copy" type="button">Copy</button></div><p class="mean"><b>One switch for three services.</b> The tabs, the status line and the indent guides go, and only the code is left.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="r = features.add(&#x27;sameword&#x27;);
+features.title = &#x27;Mark the same word&#x27;;
+r = features.part(&#x27;WORDMATCH&#x27;, &#x27;SYNTAXACTIONS&#x27;, &#x27;add&#x27;, &#x27;remove&#x27;);">r = features.add('sameword');
+features.title = 'Mark the same word';
+r = features.part('WORDMATCH', 'SYNTAXACTIONS', 'add', 'remove');<button class="copy" type="button">Copy</button></div><p class="mean"><b>A service is plugged in.</b> The service that marks the word at the cursor is added to those that colour the text, and taken out again when the feature is switched off.</p></div></div></div>
+<div class="card"><h2>Why build an application this way</h2><ul class="chips"><li>Services stay small</li><li>Features are script</li><li>AI can drive it</li><li>No rebuild for a new combination</li></ul>
+<p style="margin-bottom:0">The C++ does the fast work and the script decides how it is used. A new combination needs no new build of the program. Because everything the editor does can be reached from a script, an AI can work it the way a person does with the keyboard.</p></div>
+<div class="card note"><h2>The video was made by script too</h2><p style="margin-bottom:0">A UBS script typed into the editor, pressed its keys and ran its build, a picture was taken at each step, and a voice read each sentence. The pictures and the speech were then joined into the MP4 file you see here. For the same kind of work, see <a href="../videowriter.html">videowriter</a>, <a href="../voice.html">voice</a> and <a href="../mediacentre.html">mediacentre</a>.</p>
+<p class="src">Written with the help of Claude, an AI by Anthropic.</p></div>
+<div class="nav"><a href="creating-a-ubsbindable.html"><small>Make your own</small><b>Create a UBSBindable</b></a><a class="nx" href="application-events.html"><small>Read next &rarr;</small><b>Application events</b></a></div></main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
+<script>
+(function(){
+var v=document.getElementById('demo'),b=Array.prototype.slice.call(document.querySelectorAll('.jobs button'));
+b.forEach(function(x){x.addEventListener('click',function(){v.currentTime=+x.getAttribute('data-t')+.05;v.play();});});
+v.addEventListener('timeupdate',function(){var on=-1;b.forEach(function(x,i){if(v.currentTime>=+x.getAttribute('data-t'))on=i;});b.forEach(function(x,i){x.classList.toggle('on',i===on);if(i===on)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current');});});
+document.querySelectorAll('.copy').forEach(function(c){c.addEventListener('click',function(){if(navigator.clipboard){navigator.clipboard.writeText(c.parentNode.getAttribute('data-code'));}c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1400);});});
+})();
+</script>
+</body>
+</html>
