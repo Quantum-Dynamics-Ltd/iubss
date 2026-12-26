@@ -95,13 +95,20 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <body>
 <section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
 <a class="back" href="../index.html">&larr; All services</a>
-<span class="icon">&#128736;</span><h1>dacsevents</h1><p>Send a command to a window part</p></section>
+<span class="icon">&#128736;</span><h1>dacsevents</h1><p>Speak to an object of a business application</p></section>
 <main>
-<div class="card reveal"><h2>What it is</h2><p class="intro">The same as wguievents.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Asking the application to do something from a script.</li></ul></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>A <a href="ubsworker.html">ubsworker</a> block must not contain another wgui, autotask or ubsworker statement (nor guipopup, program, module or dacs): those register as soon as they are read. Loops are safe inside it.</li><li>For the people who build UBS applications; not needed in everyday scripts.</li><li>The commands available depend on the application.</li></ul></div>
+<div class="card reveal"><h2>What it is</h2><p class="intro">Speaks to a registered object of a business application, such as DACS. It does the same work as wguievents, under a name that reads well inside a dacs block.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
+<div class="card reveal"><h2>In short</h2><div class="code" data-code="dacs(dacsevents(&#x27;&lt;object&gt;&#x27;,&#x27;&lt;instance&gt;&#x27;)) { body };">dacs(dacsevents('&lt;object&gt;','&lt;instance&gt;')) { body };<button class="copy" type="button">Copy</button></div><p class="mean">The form: name the object and its instance, then write the lines it is to keep.</p></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Joining script to an object of the application</li><li>Opening its windows</li></ul></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="dacs(dacsevents(&#x27;&lt;object&gt;&#x27;,&#x27;&lt;instance&gt;&#x27;)) { body };">dacs(dacsevents('&lt;object&gt;','&lt;instance&gt;')) { body };<button class="copy" type="button">Copy</button></div><p class="mean">Put in the two names the application registered. The object keeps the lines in braces and runs them at its event.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;CLIENTS&#x27;,&#x27;MULTIWINDOW&#x27;,&#x27;ADDRESSES&#x27;,&#x27;FRANCE&#x27;,&#x27;DEMOGRAPHIC&#x27;))
+{ debug(&#x27;The CLIENTS window has an event&#x27;); };">wgui(wguievents('GUICLA','GuiClaWindow','CLIENTS','MULTIWINDOW','ADDRESSES','FRANCE','DEMOGRAPHIC'))
+{ debug('The CLIENTS window has an event'); };<button class="copy" type="button">Copy</button></div><p class="mean">The same service by its other name, <a href="wguievents.html">wguievents</a>: open the CLIENTS window and join a line to its events.</p></div></div>
+</div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the object</code><div>The name the application registered the object under.</div></div><div class="feat"><code>2  the instance</code><div>Which one of them.</div></div><div class="feat"><code>3 onwards</code><div>The command and its values, as that object expects them.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>Everything written on the page of <a href="wguievents.html">wguievents</a> holds here too.</li><li>If the object is not registered, nothing happens and no error is shown.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use dacsevents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
-<div class="nav reveal"><a href="wguievents.html"><small>&larr; Previous in For developers</small><b>wguievents</b></a><a class="nx" href="registerbindable.html"><small>Next in For developers &rarr;</small><b>registerbindable</b></a></div></main>
+<div class="nav reveal"><a href="ubsworker.html"><small>&larr; Previous in For developers</small><b>ubsworker</b></a><a class="nx" href="registerbindable.html"><small>Next in For developers &rarr;</small><b>registerbindable</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>
 

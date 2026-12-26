@@ -97,11 +97,29 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="back" href="../index.html">&larr; All services</a>
 <span class="icon">&#128736;</span><h1>objectevents</h1><p>Pass values to an object</p></section>
 <main>
-<div class="card reveal"><h2>What it is</h2><p class="intro">Copies a list of values into a named object in one step.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Passing several values to another part of UBS at once.</li></ul></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>A <a href="ubsworker.html">ubsworker</a> block must not contain another wgui, autotask or ubsworker statement (nor guipopup, program, module or dacs): those register as soon as they are read. Loops are safe inside it.</li><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
+<div class="card reveal"><h2>What it is</h2><p class="intro">Hands a list of values to a named object in one line. The values are kept in the object as param1, param2, param3 and so on, in the order they were written.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
+<div class="card reveal"><h2>In short</h2><div class="code" data-code="objectevents(&#x27;customer&#x27;, &#x27;Ada&#x27;, &#x27;London&#x27;, &#x27;42&#x27;);">objectevents('customer', 'Ada', 'London', '42');<button class="copy" type="button">Copy</button></div><p class="mean">The object <b>customer</b> now holds three values.</p></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Passing several values at once</li><li>Handing the details of an event to an object</li></ul></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="objectevents(&#x27;customer&#x27;, &#x27;Ada&#x27;, &#x27;London&#x27;, &#x27;42&#x27;);">objectevents('customer', 'Ada', 'London', '42');<button class="copy" type="button">Copy</button></div><p class="mean">Name the object first, then the values. An object that is not there yet is made.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="print(&#x27;Name: &#x27; .. global.customer.param1 .. &#x27;\n&#x27;);
+print(&#x27;Town: &#x27; .. global.customer.param2 .. &#x27;\n&#x27;);
+print(&#x27;Age:  &#x27; .. global.customer.param3 .. &#x27;\n&#x27;);">print('Name: ' .. global.customer.param1 .. '\n');
+print('Town: ' .. global.customer.param2 .. '\n');
+print('Age:  ' .. global.customer.param3 .. '\n');<button class="copy" type="button">Copy</button></div><p class="mean">Read them back. The first value after the name is <b>param1</b>.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="objectevents(&#x27;order&#x27;, &#x27;INV-1001&#x27;, &#x27;Paid&#x27;);
+print(order.param1 .. &#x27; is &#x27; .. order.param2 .. &#x27;\n&#x27;);">objectevents('order', 'INV-1001', 'Paid');
+print(order.param1 .. ' is ' .. order.param2 .. '\n');<button class="copy" type="button">Copy</button></div><p class="mean">A second object keeps its own values. It can also be read by its name alone.</p></div></div>
+<p style="margin-bottom:6px"><b>What it answers</b></p><div class="code" data-code="Name: Ada
+Town: London
+Age:  42
+INV-1001 is Paid">Name: Ada
+Town: London
+Age:  42
+INV-1001 is Paid<button class="copy" type="button">Copy</button></div></div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the object</code><div>The name of the object, as text.</div></div><div class="feat"><code>2 onwards</code><div>The values. Each one is kept as text.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>The object is global: every part of the script can read it.</li><li>Calling it again with the same name writes over param1, param2 and the rest.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use objectevents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
-<div class="nav reveal"><a href="runlistmode.html"><small>&larr; Previous in For developers</small><b>runlistmode</b></a><a class="nx" href="newobjectmember.html"><small>Next in For developers &rarr;</small><b>newobjectmember</b></a></div></main>
+<div class="nav reveal"><a class="nx" href="guievents.html"><small>Next in For developers &rarr;</small><b>guievents</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>
 

@@ -97,9 +97,47 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="back" href="../index.html">&larr; All services</a>
 <span class="icon">&#128736;</span><h1>newpropresolver</h1><p>Translate Excel formatting</p></section>
 <main>
-<div class="card reveal"><h2>What it is</h2><p class="intro">Reads Excel and Word formatting instructions (borders, fill colours, column widths) and turns them into a neutral form the PDF output can use. The report classes use it so an Excel report looks the same as a PDF.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Used inside the report classes.</li></ul></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>An add-in, loaded with addon(&#x27;paraprops&#x27;).</li><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
+<div class="card reveal"><h2>What it is</h2><p class="intro">Reads formatting written the Excel way, such as a fill colour or a border, and turns it into plain facts: what kind it is, which cells it covers and its value. A report can then draw the same formatting in a PDF.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
+<div class="card reveal"><h2>In short</h2><div class="code" data-code="r = newpropresolver();
+n = r.resolve(&#x27;EXCEL&#x27;, &#x27;Borders(8).LineStyle&#x27;, &#x27;-4119&#x27;);
+k = r.kind(1);">r = newpropresolver();
+n = r.resolve('EXCEL', 'Borders(8).LineStyle', '-4119');
+k = r.kind(1);<button class="copy" type="button">Copy</button></div><p class="mean"><b>k</b> is RULE: a line. Borders(8) is the top edge, and -4119 is Excel's number for a double line.</p></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>One set of formatting for Excel and PDF</li><li>Finding out what a formatting line means</li></ul></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="addon(&#x27;paraprops&#x27;);
+r = newpropresolver();">addon('paraprops');
+r = newpropresolver();<button class="copy" type="button">Copy</button></div><p class="mean">Load the add-in and make a resolver.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="f = r.fragment(&#x27;NOTES&#x27;, 3);
+f.Offset(0,-1).Resize(1,4).Interior.Color = 15773696;
+f.Borders(8).LineStyle = -4119;
+f.Font.Name = &#x27;Arial&#x27;;
+f.HorizontalAlignment = -4152;">f = r.fragment('NOTES', 3);
+f.Offset(0,-1).Resize(1,4).Interior.Color = 15773696;
+f.Borders(8).LineStyle = -4119;
+f.Font.Name = 'Arial';
+f.HorizontalAlignment = -4152;<button class="copy" type="button">Copy</button></div><p class="mean">Write the formatting as you would for Excel. Nothing is sent to Excel: each line is recorded against fragment 3 of the paragraph NOTES.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="i = 1;
+while(i &lt;= r.rows) {
+   p = r.rowpath(i); v = r.rowvalue(i);
+   n = r.resolve(r.rowtarget(i), p, v);
+   print(p .. &#x27; -&gt; &#x27; .. r.kind(1) .. &#x27; at &#x27; .. r.rect(1) .. &#x27; [&#x27; .. r.value(1, 1) .. &#x27;] [&#x27; .. r.value(1, 2) .. &#x27;]\n&#x27;);
+   i = i + 1;
+}">i = 1;
+while(i &lt;= r.rows) {
+   p = r.rowpath(i); v = r.rowvalue(i);
+   n = r.resolve(r.rowtarget(i), p, v);
+   print(p .. ' -&gt; ' .. r.kind(1) .. ' at ' .. r.rect(1) .. ' [' .. r.value(1, 1) .. '] [' .. r.value(1, 2) .. ']\n');
+   i = i + 1;
+}<button class="copy" type="button">Copy</button></div><p class="mean">Go through the recorded lines and ask what each one means.</p></div></div>
+<p style="margin-bottom:6px"><b>What it answers</b></p><div class="code" data-code="Offset(0,-1).Resize(1,4).Interior.Color -&gt; FILL at 0,-1,1,4 [15773696] []
+Borders(8).LineStyle -&gt; RULE at 0,0,1,1 [TOP] [DOUBLE]
+Font.Name -&gt; FONT at 0,0,1,1 [NAME] [Arial]
+HorizontalAlignment -&gt; ALIGN at 0,0,1,1 [RIGHT] []">Offset(0,-1).Resize(1,4).Interior.Color -&gt; FILL at 0,-1,1,4 [15773696] []
+Borders(8).LineStyle -&gt; RULE at 0,0,1,1 [TOP] [DOUBLE]
+Font.Name -&gt; FONT at 0,0,1,1 [NAME] [Arial]
+HorizontalAlignment -&gt; ALIGN at 0,0,1,1 [RIGHT] []<button class="copy" type="button">Copy</button></div></div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>resolve(target, path, value)</code><div>Works out one line of formatting. Answers how many facts it gave.</div></div><div class="feat"><code>kind(n)</code><div>FILL, RULE, FONT, NUMBERFORMAT, ALIGN, WRAP, or RAW for one it does not know.</div></div><div class="feat"><code>rect(n)</code><div>The cells it covers, from the cell of the fragment: row, column, rows, columns.</div></div><div class="feat"><code>value(n, m)</code><div>Value m of fact n, such as TOP or DOUBLE.</div></div><div class="feat"><code>fragment(paragraph, n)</code><div>A recorder for the formatting of one fragment.</div></div><div class="feat"><code>rows, rowpath(i), rowvalue(i)</code><div>The recorded lines.</div></div><div class="feat"><code>errortext</code><div>What could not be worked out.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>An add-in, loaded with <b>addon('paraprops')</b>.</li><li>Methods need their brackets: write <b>f.Merge();</b> and not f.Merge;</li><li>Excel's own names work too: Borders(xlEdgeTop) and xlDouble.</li><li>To turn the facts into PDF drawing lines, hand the resolver to <a href="newpropwriter.html">newpropwriter</a>.</li></ul></div>
 <div class="nav reveal"><a href="registerunicalcbindable.html"><small>&larr; Previous in For developers</small><b>registerunicalcbindable</b></a><a class="nx" href="newpropwriter.html"><small>Next in For developers &rarr;</small><b>newpropwriter</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>

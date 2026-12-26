@@ -97,10 +97,48 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="back" href="../index.html">&larr; All services</a>
 <span class="icon">&#128736;</span><h1>newpropwriter</h1><p>Write translated formatting</p></section>
 <main>
-<div class="card reveal"><h2>What it is</h2><p class="intro">Writes the neutral formatting from newpropresolver as instructions for an output such as PDF.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Used inside the report classes.</li></ul></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>An add-in, loaded with addon(&#x27;paraprops&#x27;).</li><li>For the people who build UBS applications; not needed in everyday scripts.</li></ul></div>
-<div class="nav reveal"><a href="newpropresolver.html"><small>&larr; Previous in For developers</small><b>newpropresolver</b></a><a class="nx" href="metaregistry.html"><small>Next in For developers &rarr;</small><b>metaregistry</b></a></div></main>
+<div class="card reveal"><h2>What it is</h2><p class="intro">Takes the plain facts of newpropresolver and writes them as drawing lines for an output such as PDF. Together they let one set of Excel formatting serve the spreadsheet and the PDF.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
+<div class="card reveal"><h2>In short</h2><div class="code" data-code="w = newpropwriter(&#x27;PDF&#x27;);
+m = w.writeall(r);
+print(w.rowname(1) .. &#x27; &#x27; .. w.rowvalue(1) .. &#x27;\n&#x27;);">w = newpropwriter('PDF');
+m = w.writeall(r);
+print(w.rowname(1) .. ' ' .. w.rowvalue(1) .. '\n');<button class="copy" type="button">Copy</button></div><p class="mean"><b>r</b> is a <a href="newpropresolver.html">newpropresolver</a> that has just worked out a line of formatting.</p></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>PDF reports that look like the spreadsheet</li></ul></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="addon(&#x27;paraprops&#x27;);
+r = newpropresolver();
+w = newpropwriter(&#x27;PDF&#x27;);">addon('paraprops');
+r = newpropresolver();
+w = newpropwriter('PDF');<button class="copy" type="button">Copy</button></div><p class="mean">Load the add-in, then make the resolver and a writer for PDF.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="f = r.fragment(&#x27;NOTES&#x27;, 3);
+f.Offset(0,-1).Resize(1,4).Interior.Color = 15773696;
+f.Borders(8).LineStyle = -4119;
+f.Font.Name = &#x27;Arial&#x27;;">f = r.fragment('NOTES', 3);
+f.Offset(0,-1).Resize(1,4).Interior.Color = 15773696;
+f.Borders(8).LineStyle = -4119;
+f.Font.Name = 'Arial';<button class="copy" type="button">Copy</button></div><p class="mean">Write the formatting the Excel way.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="i = 1;
+while(i &lt;= r.rows) {
+   n = r.resolve(r.rowtarget(i), r.rowpath(i), r.rowvalue(i));
+   m = w.writeall(r);
+   j = 1;
+   while(j &lt;= m) { print(w.rowname(j) .. &#x27; &#x27; .. w.rowvalue(j) .. &#x27;\n&#x27;); j = j + 1; }
+   i = i + 1;
+}">i = 1;
+while(i &lt;= r.rows) {
+   n = r.resolve(r.rowtarget(i), r.rowpath(i), r.rowvalue(i));
+   m = w.writeall(r);
+   j = 1;
+   while(j &lt;= m) { print(w.rowname(j) .. ' ' .. w.rowvalue(j) .. '\n'); j = j + 1; }
+   i = i + 1;
+}<button class="copy" type="button">Copy</button></div><p class="mean">For each line, work it out and then write it for PDF.</p></div></div>
+<p style="margin-bottom:6px"><b>What it answers</b></p><div class="code" data-code="FILL REL,0,-1,1,4,15773696
+RULE REL,0,0,1,1,TOP,DOUBLE,,
+FONT REL,0,0,1,1,NAME,Arial">FILL REL,0,-1,1,4,15773696
+RULE REL,0,0,1,1,TOP,DOUBLE,,
+FONT REL,0,0,1,1,NAME,Arial<button class="copy" type="button">Copy</button></div></div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>newpropwriter(output)</code><div>Makes a writer for the output named, such as <b>PDF</b>.</div></div><div class="feat"><code>write(r, n)</code><div>Writes fact n of the resolver r.</div></div><div class="feat"><code>writeall(r)</code><div>Writes every fact of the last line r worked out. Answers how many rows it wrote.</div></div><div class="feat"><code>rowname(j), rowvalue(j)</code><div>The rows written: FILL, RULE, FONT and so on, and their values.</div></div><div class="feat"><code>errortext</code><div>What went wrong, if anything.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>An add-in, loaded with <b>addon('paraprops')</b>.</li><li><b>REL</b> means the cells are counted from the cell of the fragment, and <b>ABS</b> that they are a place on the sheet.</li><li>Formatting that PDF has no match for is written as UNMAPPED, and a near match as APPROXIMATE, so nothing is lost without a word.</li></ul></div>
+<div class="nav reveal"><a href="newpropresolver.html"><small>&larr; Previous in For developers</small><b>newpropresolver</b></a><a class="nx" href="debug.html"><small>Next in For developers &rarr;</small><b>debug</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>
 

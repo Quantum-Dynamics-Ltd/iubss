@@ -95,13 +95,32 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <body>
 <section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
 <a class="back" href="../index.html">&larr; All services</a>
-<span class="icon">&#128736;</span><h1>guievents</h1><p>Send a command to the application</p></section>
+<span class="icon">&#128736;</span><h1>guievents</h1><p>Run script when a menu item is chosen</p></section>
 <main>
-<div class="card reveal"><h2>What it is</h2><p class="intro">Sends a command to a named part of the UBS application, such as a window.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Asking the application to do something from a script.</li></ul></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>A <a href="ubsworker.html">ubsworker</a> block must not contain another wgui, autotask or ubsworker statement (nor guipopup, program, module or dacs): those register as soon as they are read. Loops are safe inside it.</li><li>For the people who build UBS applications; not needed in everyday scripts.</li><li>The commands available depend on the application.</li></ul></div>
+<div class="card reveal"><h2>What it is</h2><p class="intro">Joins lines of script to an event of a part of the application, such as a pop-up menu. When the event happens, the lines run.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
+<div class="card reveal"><h2>In short</h2><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,4,&#x27;SCRIPTCUSTOM&#x27;))
+{ debug(&#x27;The item was chosen&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',4,'SCRIPTCUSTOM'))
+{ debug('The item was chosen'); };<button class="copy" type="button">Copy</button></div><p class="mean">When the item SCRIPTCUSTOM is chosen in this menu, the line in braces runs.</p></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Running script when a menu item is chosen</li><li>Preparing a menu just before it opens</li></ul></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,3,&#x27;&#x27;))
+{ debug(&#x27;The menu is about to open&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',3,''))
+{ debug('The menu is about to open'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 3 comes just before the menu opens. It belongs to the whole menu, so the item is left empty.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,4,&#x27;SCRIPTCUSTOM&#x27;))
+{ debug(&#x27;The item was chosen&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',4,'SCRIPTCUSTOM'))
+{ debug('The item was chosen'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 4 comes when the item is chosen.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,5,&#x27;SCRIPTCUSTOM&#x27;))
+{ debug(&#x27;The item has been carried out&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',5,'SCRIPTCUSTOM'))
+{ debug('The item has been carried out'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 5 comes when the work of the item is done.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="LiveMacro.MENU.RESET();
+LiveMacro.MENU.ADDITEM(&#x27;SCRIPTCUSTOM&#x27;,&#x27;Custom Script Item&#x27;,&#x27;&#x27;);
+c = LiveMacro.MENU.ITEMCOUNT();">LiveMacro.MENU.RESET();
+LiveMacro.MENU.ADDITEM('SCRIPTCUSTOM','Custom Script Item','');
+c = LiveMacro.MENU.ITEMCOUNT();<button class="copy" type="button">Copy</button></div><p class="mean">The menu is emptied and the item is added. The item has no action of its own: the script above is its action.</p></div></div>
+</div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the service</code><div>The group the part belongs to, here <b>GUICLA</b>.</div></div><div class="feat"><code>2  the part</code><div>The menu, by the name it was registered under.</div></div><div class="feat"><code>3  the event</code><div>1 before an item is added, 2 after it is added, 3 before the menu opens, 4 item chosen, 5 item carried out.</div></div><div class="feat"><code>4  the item</code><div>The name of the menu item, or empty for the whole menu.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>The lines in braces are kept, not run, when the statement is read. They run each time the event comes.</li><li>The part must be registered by the application first. If it is not there, nothing is joined and no error is shown.</li><li>For windows and their controls use <a href="wguievents.html">wguievents</a>.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use guievents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
-<div class="nav reveal"><a href="newobjectmember.html"><small>&larr; Previous in For developers</small><b>newobjectmember</b></a><a class="nx" href="appevents.html"><small>Next in For developers &rarr;</small><b>appevents</b></a></div></main>
+<div class="nav reveal"><a href="objectevents.html"><small>&larr; Previous in For developers</small><b>objectevents</b></a><a class="nx" href="appevents.html"><small>Next in For developers &rarr;</small><b>appevents</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>
 

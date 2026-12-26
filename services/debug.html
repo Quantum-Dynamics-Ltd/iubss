@@ -97,14 +97,24 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <a class="back" href="../index.html">&larr; All services</a>
 <span class="icon">&#128736;</span><h1>debug</h1><p>Write to the debug log</p></section>
 <main>
-<div class="card reveal"><h2>What it is</h2><p class="intro">Writes a message to the debug log - a hidden record developers read to see what a script did.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Leaving notes while a script is being written.</li></ul></div>
-<div class="card reveal"><h2>Try it &ndash; step by step</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS line, then what it means in plain words.</p>
-<div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="debug(&#x27;Report started&#x27;);">debug(&#x27;Report started&#x27;);<button class="copy" type="button">Copy</button></div><p class="mean">Write the message to the debug log.</p></div></div>
-</div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>Works only in the developer (Debug) version of UBS.</li></ul></div>
+<div class="card reveal"><h2>What it is</h2><p class="intro">Writes a message of your own into the log, so that you can see afterwards how far a script came and what the values were.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
+<div class="card reveal"><h2>In short</h2><div class="code" data-code="debug(&#x27;Total is [&#x27; .. total .. &#x27;]&#x27;);">debug('Total is [' .. total .. ']');<button class="copy" type="button">Copy</button></div><p class="mean">The message and the value are written into the log.</p></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Finding where a script stopped</li><li>Seeing the value of a variable</li></ul></div>
+<div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="logpush(&#x27;C:\\UBS\\Logs\\report_run.txt&#x27;);
+debuglog(1073741824);">logpush('C:\\UBS\\Logs\\report_run.txt');
+debuglog(1073741824);<button class="copy" type="button">Copy</button></div><p class="mean">Start a log file for this script, and switch on your own messages. The number is explained under <a href="debuglog.html">debuglog</a>.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="debug(&#x27;Report started&#x27;);">debug('Report started');<button class="copy" type="button">Copy</button></div><p class="mean">Write a message.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="total = 40 + 2;
+debug(&#x27;Total is [&#x27; .. total .. &#x27;]&#x27;);">total = 40 + 2;
+debug('Total is [' .. total .. ']');<button class="copy" type="button">Copy</button></div><p class="mean">Write a value. The square brackets show where it starts and ends, so an empty value or a space can be seen.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="logpop();">logpop();<button class="copy" type="button">Copy</button></div><p class="mean">Finish the log file.</p></div></div>
+<p style="margin-bottom:6px"><b>What it answers</b></p><div class="code" data-code="SCRIPT: Report started
+SCRIPT: Total is [42]">SCRIPT: Report started
+SCRIPT: Total is [42]<button class="copy" type="button">Copy</button></div></div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the message</code><div>The text to write. Join values to it with two dots.</div></div></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>The log is silent until <a href="debuglog.html">debuglog</a> switches it on.</li><li>The log is written by the developer (Debug) version of UBS. In the ordinary version these lines do nothing, so they can stay in a script.</li><li>In the log each message begins with <b>SCRIPT:</b>, so your own lines are easy to find.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use debug together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/dates-and-timing.html"><b>&#9201; Dates, times and timing</b><span>Stamp work with the date and time, pause, and measure how long things take</span></a><a class="svc" href="guides/logging.html"><b>&#128221; Keep a record of what a script did</b><span>Write messages to a log file to see what happened, step by step</span></a></div></div>
-<div class="nav reveal"><a href="../index.html"><small>&larr; Back to</small><b>All services</b></a><a class="nx" href="debuglog.html"><small>Next in For developers &rarr;</small><b>debuglog</b></a></div></main>
+<div class="nav reveal"><a href="newpropwriter.html"><small>&larr; Previous in For developers</small><b>newpropwriter</b></a><a class="nx" href="debuglog.html"><small>Next in For developers &rarr;</small><b>debuglog</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
 <script>
 
