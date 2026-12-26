@@ -114,6 +114,55 @@ l = FILTERBUILDER.createcontrol(&#x27;LISTQDK&#x27;,&#x27;LIST&#x27;,10,32,200,8
 l = FILTERBUILDER.createcontrol('LISTQDK','LIST',10,32,200,80,'','');<button class="copy" type="button">Copy</button></div><p class="mean">An open window is an object under its own name. Here a button and a list are put on it. Do this from a <a href="taskevents.html">timed task</a>, when the window is up.</p></div></div>
 <div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;FILTERWIN&#x27;,&#x27;WINDOW&#x27;,&#x27;TITLE&#x27;,&#x27;Queue Filter Builder&#x27;));">wgui(wguievents('GUIQT','QTWINDOWS','FILTERWIN','WINDOW','TITLE','Queue Filter Builder'));<button class="copy" type="button">Copy</button></div><p class="mean">The same service opens a Qt window. See <a href="qtgui.html">qtgui</a>.</p></div></div>
 </div>
+<div class="card reveal"><h2>Answering Qt controls</h2><p style="margin-top:0">Each control has its own events. Inside the braces, <b>controlevents()</b> gives what the control holds now.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;MAIN&#x27;,&#x27;WINDOW&#x27;,&#x27;TITLE&#x27;,&#x27;Control Events&#x27;));
+{
+   qtgui.create(&#x27;CHK1&#x27;,&#x27;CHECKBOX&#x27;,&#x27;MAIN&#x27;);
+   qtgui.setprop(&#x27;CHK1&#x27;,&#x27;text&#x27;,&#x27;Enable feed&#x27;);
+   qtgui.create(&#x27;CBO1&#x27;,&#x27;COMBOBOX&#x27;,&#x27;MAIN&#x27;);
+   qtgui.invoke(&#x27;CBO1&#x27;,&#x27;addItem&#x27;,&#x27;AAPL&#x27;);
+   qtgui.invoke(&#x27;CBO1&#x27;,&#x27;addItem&#x27;,&#x27;NVDA&#x27;);
+   qtgui.create(&#x27;EDT1&#x27;,&#x27;LINEEDIT&#x27;,&#x27;MAIN&#x27;);
+   qtgui.create(&#x27;SBAR&#x27;,&#x27;STATUSBAR&#x27;,&#x27;MAIN&#x27;);
+};">wgui(wguievents('GUIQT','QTWINDOWS','MAIN','WINDOW','TITLE','Control Events'));
+{
+   qtgui.create('CHK1','CHECKBOX','MAIN');
+   qtgui.setprop('CHK1','text','Enable feed');
+   qtgui.create('CBO1','COMBOBOX','MAIN');
+   qtgui.invoke('CBO1','addItem','AAPL');
+   qtgui.invoke('CBO1','addItem','NVDA');
+   qtgui.create('EDT1','LINEEDIT','MAIN');
+   qtgui.create('SBAR','STATUSBAR','MAIN');
+};<button class="copy" type="button">Copy</button></div><p class="mean">A window with a check box, a list to choose from, a line to type in and a status bar.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;CHK1&#x27;,&#x27;CLICKED&#x27;));
+{
+   ce = qtgui.MAIN.CHK1.controlevents();
+   qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;Feed on: &#x27; .. ce.checked,0);
+};">wgui(wguievents('GUIQT','QTWINDOWS','CHK1','CLICKED'));
+{
+   ce = qtgui.MAIN.CHK1.controlevents();
+   qtgui.statusmessage('SBAR','Feed on: ' .. ce.checked,0);
+};<button class="copy" type="button">Copy</button></div><p class="mean">When the check box is clicked, say whether it is on.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;CBO1&#x27;,&#x27;CURRENTCHANGED&#x27;));
+{
+   ce = qtgui.MAIN.CBO1.controlevents();
+   qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;Share: &#x27; .. ce.currenttext,0);
+};">wgui(wguievents('GUIQT','QTWINDOWS','CBO1','CURRENTCHANGED'));
+{
+   ce = qtgui.MAIN.CBO1.controlevents();
+   qtgui.statusmessage('SBAR','Share: ' .. ce.currenttext,0);
+};<button class="copy" type="button">Copy</button></div><p class="mean">When another share is chosen, show its name. <b>ce.index</b> is its place in the list.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;EDT1&#x27;,&#x27;TEXTCHANGED&#x27;));
+{
+   ce = qtgui.MAIN.EDT1.controlevents();
+   qtgui.statusmessage(&#x27;SBAR&#x27;,&#x27;Typed: &#x27; .. ce.text,0);
+};">wgui(wguievents('GUIQT','QTWINDOWS','EDT1','TEXTCHANGED'));
+{
+   ce = qtgui.MAIN.EDT1.controlevents();
+   qtgui.statusmessage('SBAR','Typed: ' .. ce.text,0);
+};<button class="copy" type="button">Copy</button></div><p class="mean">At each letter typed, show the text so far.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="qtgui.windowdisplay(&#x27;MAIN&#x27;);">qtgui.windowdisplay('MAIN');<button class="copy" type="button">Copy</button></div><p class="mean">Show the window.</p></div></div>
+</div>
+<div class="card reveal"><h2>Qt events you can use</h2><div class="feat"><code>CLICKED, PRESSED, RELEASED</code><div>Buttons and check boxes</div></div><div class="feat"><code>TOGGLED, STATECHANGED</code><div>A check box or button going on or off</div></div><div class="feat"><code>CURRENTCHANGED</code><div>A choice in a combo box or list</div></div><div class="feat"><code>TEXTCHANGED, RETURNPRESSED</code><div>Typing in a line, and pressing Return in it</div></div><div class="feat"><code>VALUECHANGED, SLIDERMOVED</code><div>Number boxes and sliders</div></div><div class="feat"><code>TABCHANGED</code><div>Another tab of a tab control</div></div><div class="feat"><code>TRIGGERED</code><div>A menu item or toolbar button</div></div><div class="feat"><code>TIMEOUT</code><div>A timer made with createtimer</div></div><div class="feat"><code>CLOSE</code><div>The window is closing</div></div></div>
 <div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the service</code><div>The group the part belongs to: <b>GUICLA</b> for the windows of the application, <b>GUIQT</b> for Qt windows, <b>MEDIACENTRE</b> for timed media jobs, <b>THREADS</b> for background workers.</div></div><div class="feat"><code>2  the part</code><div>The part of that group: <b>GuiClaWindow</b>, <b>QTWINDOWS</b>, <b>CUES</b>, <b>THREADMANAGER</b>.</div></div><div class="feat"><code>3  the name</code><div>The window, control, cue or worker the command is for.</div></div><div class="feat"><code>4 onwards</code><div>The command and its values. For a window: <b>WINDOW</b>, <b>MULTIWINDOW</b>, <b>CONTROL</b>, <b>APPFRAME</b>, then <b>EVENT</b> and the name of the event.</div></div></div>
 <div class="card reveal note"><h2>Good to know</h2><ul><li>It is written inside <b>wgui( )</b>, which keeps the lines in braces and runs them at the event.</li><li>The names are those the application registered. If a name is not there, nothing happens and no error is shown.</li><li>A window that is open is used by its name: <b>CLIENTS.maximize();</b> <b>CLIENTS.close();</b></li><li>Cues for video and pictures are shown under <a href="mediacentre.html">mediacentre</a>, and workers under <a href="ubsworker.html">ubsworker</a>.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use wguievents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>

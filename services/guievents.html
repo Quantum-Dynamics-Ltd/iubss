@@ -101,6 +101,44 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <div class="card reveal"><h2>In short</h2><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,4,&#x27;SCRIPTCUSTOM&#x27;))
 { debug(&#x27;The item was chosen&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',4,'SCRIPTCUSTOM'))
 { debug('The item was chosen'); };<button class="copy" type="button">Copy</button></div><p class="mean">When the item SCRIPTCUSTOM is chosen in this menu, the line in braces runs.</p></div>
+<div class="card reveal"><h2>Seen at work: a live market terminal in Qt</h2><p style="margin-top:0">The same idea drives a whole Qt screen. In this market terminal a timer event changes the prices and the chart several times a second. For Qt the word is <a href="wguievents.html"><b>wguievents</b></a>, and the way of writing it is the same: name the event, then the lines to run.</p><img src="../images/qtgui/market-terminal-live.png" alt="Market terminal window made by a UBS script: a live watchlist beside a line chart of six shares" width="1269" height="771" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;margin:0 0 18px"><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="global.pAAPL = 184.32;
+qtgui.applytheme(&#x27;Ocean Blue&#x27;);
+wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;MAIN&#x27;,&#x27;WINDOW&#x27;,&#x27;TITLE&#x27;,&#x27;Market Terminal&#x27;));
+{
+   qtgui.create(&#x27;AREA&#x27;,&#x27;MDIAREA&#x27;,&#x27;MAIN&#x27;);
+   qtgui.create(&#x27;LIST1&#x27;,&#x27;TABLE&#x27;,&#x27;AREA&#x27;);
+   qtgui.setprop(&#x27;LIST1&#x27;,&#x27;windowTitle&#x27;,&#x27;Watchlist - Live&#x27;);
+   qtgui.setprop(&#x27;LIST1&#x27;,&#x27;columnCount&#x27;,2);
+   qtgui.setprop(&#x27;LIST1&#x27;,&#x27;rowCount&#x27;,1);
+   qtgui.tablesetrow(&#x27;LIST1&#x27;,0,&#x27;AAPL&#x27;,&#x27;184.32&#x27;);
+};">global.pAAPL = 184.32;
+qtgui.applytheme('Ocean Blue');
+wgui(wguievents('GUIQT','QTWINDOWS','MAIN','WINDOW','TITLE','Market Terminal'));
+{
+   qtgui.create('AREA','MDIAREA','MAIN');
+   qtgui.create('LIST1','TABLE','AREA');
+   qtgui.setprop('LIST1','windowTitle','Watchlist - Live');
+   qtgui.setprop('LIST1','columnCount',2);
+   qtgui.setprop('LIST1','rowCount',1);
+   qtgui.tablesetrow('LIST1',0,'AAPL','184.32');
+};<button class="copy" type="button">Copy</button></div><p class="mean">Make the window. The lines in braces fill it: here a table with one share.</p></div></div>
+<div class="step"><div class="num">2</div><div class="sb"><div class="code" data-code="qtgui.createtimer(&#x27;MKT&#x27;, 100, 0);
+wgui(wguievents(&#x27;GUIQT&#x27;,&#x27;QTWINDOWS&#x27;,&#x27;MKT&#x27;,&#x27;TIMEOUT&#x27;));
+{
+   global.pAAPL = global.pAAPL + 0.45;
+   aT = picture.format(&#x27;@N$10.2&#x27;, global.pAAPL);
+   qtgui.tablesetitem(&#x27;LIST1&#x27;, 0, 1, aT);
+};">qtgui.createtimer('MKT', 100, 0);
+wgui(wguievents('GUIQT','QTWINDOWS','MKT','TIMEOUT'));
+{
+   global.pAAPL = global.pAAPL + 0.45;
+   aT = picture.format('@N$10.2', global.pAAPL);
+   qtgui.tablesetitem('LIST1', 0, 1, aT);
+};<button class="copy" type="button">Copy</button></div><p class="mean">Join lines to the timer. Ten times a second the price moves and the table shows it.</p></div></div>
+<div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="qtgui.windowdisplay(&#x27;MAIN&#x27;);
+qtgui.starttimer(&#x27;MKT&#x27;);">qtgui.windowdisplay('MAIN');
+qtgui.starttimer('MKT');<button class="copy" type="button">Copy</button></div><p class="mean">Show the window and start the timer.</p></div></div>
+<p style="margin-bottom:0">More of this terminal: <a href="qtgui/live-updates.html">live updates</a>, <a href="qtgui/tables-and-trends.html">tables and trends</a> and <a href="qtgui/charts.html">charts</a>.</p></div>
 <div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Running script when a menu item is chosen</li><li>Preparing a menu just before it opens</li></ul></div>
 <div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,3,&#x27;&#x27;))
 { debug(&#x27;The menu is about to open&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',3,''))
@@ -118,7 +156,7 @@ LiveMacro.MENU.ADDITEM('SCRIPTCUSTOM','Custom Script Item','');
 c = LiveMacro.MENU.ITEMCOUNT();<button class="copy" type="button">Copy</button></div><p class="mean">The menu is emptied and the item is added. The item has no action of its own: the script above is its action.</p></div></div>
 </div>
 <div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the service</code><div>The group the part belongs to, here <b>GUICLA</b>.</div></div><div class="feat"><code>2  the part</code><div>The menu, by the name it was registered under.</div></div><div class="feat"><code>3  the event</code><div>1 before an item is added, 2 after it is added, 3 before the menu opens, 4 item chosen, 5 item carried out.</div></div><div class="feat"><code>4  the item</code><div>The name of the menu item, or empty for the whole menu.</div></div></div>
-<div class="card reveal note"><h2>Good to know</h2><ul><li>The lines in braces are kept, not run, when the statement is read. They run each time the event comes.</li><li>The part must be registered by the application first. If it is not there, nothing is joined and no error is shown.</li><li>For windows and their controls use <a href="wguievents.html">wguievents</a>.</li></ul></div>
+<div class="card reveal note"><h2>Good to know</h2><ul><li>The lines in braces are kept, not run, when the statement is read. They run each time the event comes.</li><li>The part must be registered by the application first. If it is not there, nothing is joined and no error is shown.</li><li>For windows and their controls, and for everything made with Qt, use <a href="wguievents.html">wguievents</a>.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use guievents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
 <div class="nav reveal"><a href="objectevents.html"><small>&larr; Previous in For developers</small><b>objectevents</b></a><a class="nx" href="appevents.html"><small>Next in For developers &rarr;</small><b>appevents</b></a></div></main>
 <footer>&copy; Quantum Dynamics Ltd 2026 &middot; Universal Binding Service (UBS) services guide</footer>
