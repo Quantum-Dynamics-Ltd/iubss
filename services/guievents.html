@@ -95,7 +95,7 @@ details.grp[open] .feat{animation:fadein .45s ease}
 <body>
 <section class="hero"><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><img class="qdlogo" src="../images/brand/qd-logo-white.png" alt="Quantum Dynamics logo" width="1000" height="246">
 <a class="back" href="../index.html">&larr; All services</a>
-<span class="icon">&#128736;</span><h1>guievents</h1><p>Run script when a menu item is chosen</p></section>
+<span class="icon">&#128736;</span><h1>guievents</h1><p>Design a menu and run script when an item is chosen</p></section>
 <main>
 <div class="card reveal"><h2>What it is</h2><p class="intro">Joins lines of script to an event of a part of the application, such as a pop-up menu. When the event happens, the lines run.</p><p style="margin:0;color:#64748b">Part of: <b style="color:var(--c1)">For developers</b></p></div>
 <div class="card reveal"><h2>In short</h2><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,4,&#x27;SCRIPTCUSTOM&#x27;))
@@ -139,7 +139,7 @@ wgui(wguievents('GUIQT','QTWINDOWS','MKT','TIMEOUT'));
 qtgui.starttimer(&#x27;MKT&#x27;);">qtgui.windowdisplay('MAIN');
 qtgui.starttimer('MKT');<button class="copy" type="button">Copy</button></div><p class="mean">Show the window and start the timer.</p></div></div>
 <p style="margin-bottom:0">More of this terminal: <a href="qtgui/live-updates.html">live updates</a>, <a href="qtgui/tables-and-trends.html">tables and trends</a> and <a href="qtgui/charts.html">charts</a>.</p></div>
-<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Running script when a menu item is chosen</li><li>Preparing a menu just before it opens</li></ul></div>
+<div class="card reveal"><h2>When you might use it</h2><ul class="chips"><li>Running script when a menu item is chosen</li><li>Designing a menu from script</li><li>Preparing a menu just before it opens</li></ul></div>
 <div class="card reveal"><h2>The full example</h2><p style="margin-top:0;color:#64748b">Each step shows the UBS lines, then what they do in plain words.</p><div class="step"><div class="num">1</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,3,&#x27;&#x27;))
 { debug(&#x27;The menu is about to open&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',3,''))
 { debug('The menu is about to open'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 3 comes just before the menu opens. It belongs to the whole menu, so the item is left empty.</p></div></div>
@@ -149,13 +149,35 @@ qtgui.starttimer('MKT');<button class="copy" type="button">Copy</button></div><p
 <div class="step"><div class="num">3</div><div class="sb"><div class="code" data-code="wgui(guievents(&#x27;GUICLA&#x27;,&#x27;guipopupLiveMacro&#x27;,5,&#x27;SCRIPTCUSTOM&#x27;))
 { debug(&#x27;The item has been carried out&#x27;); };">wgui(guievents('GUICLA','guipopupLiveMacro',5,'SCRIPTCUSTOM'))
 { debug('The item has been carried out'); };<button class="copy" type="button">Copy</button></div><p class="mean">Event 5 comes when the work of the item is done.</p></div></div>
-<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="LiveMacro.MENU.RESET();
-LiveMacro.MENU.ADDITEM(&#x27;SCRIPTCUSTOM&#x27;,&#x27;Custom Script Item&#x27;,&#x27;&#x27;);
-c = LiveMacro.MENU.ITEMCOUNT();">LiveMacro.MENU.RESET();
-LiveMacro.MENU.ADDITEM('SCRIPTCUSTOM','Custom Script Item','');
-c = LiveMacro.MENU.ITEMCOUNT();<button class="copy" type="button">Copy</button></div><p class="mean">The menu is emptied and the item is added. The item has no action of its own: the script above is its action.</p></div></div>
+<div class="step"><div class="num">4</div><div class="sb"><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;Macros&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,56,0,&#x27;Design the popup menu from script at 6 seconds&#x27;,6));
+{{
+   LiveMacro.MENU.RESET();
+   LiveMacro.MENU.ADDITEM(&#x27;SCRIPTOPEN&#x27;,&#x27;Open From Script&#x27;,&#x27;TAGMENU&#x27;);
+   LiveMacro.MENU.ADDSEPARATOR();
+   LiveMacro.MENU.ADDITEM(&#x27;SCRIPTFILTER&#x27;,&#x27;Filter From Script&#x27;,&#x27;NEWUSEFILTERLIST&#x27;);
+   LiveMacro.MENU.ADDITEM(&#x27;SCRIPTCUSTOM&#x27;,&#x27;Custom Script Item&#x27;,&#x27;&#x27;);
+   LiveMacro.MENU.ENABLEITEM(&#x27;SCRIPTFILTER&#x27;,0);
+   LiveMacro.MENU.CHECKITEM(&#x27;SCRIPTOPEN&#x27;,1);
+};">autotask(taskevents('GUICLA','GuiClaWindow','Macros','AUTOTASK','','','',56,0,'Design the popup menu from script at 6 seconds',6));
+{{
+   LiveMacro.MENU.RESET();
+   LiveMacro.MENU.ADDITEM('SCRIPTOPEN','Open From Script','TAGMENU');
+   LiveMacro.MENU.ADDSEPARATOR();
+   LiveMacro.MENU.ADDITEM('SCRIPTFILTER','Filter From Script','NEWUSEFILTERLIST');
+   LiveMacro.MENU.ADDITEM('SCRIPTCUSTOM','Custom Script Item','');
+   LiveMacro.MENU.ENABLEITEM('SCRIPTFILTER',0);
+   LiveMacro.MENU.CHECKITEM('SCRIPTOPEN',1);
+};<button class="copy" type="button">Copy</button></div><p class="mean">Design the menu. LiveMacro is a list on the window, and <b>MENU</b> is its pop-up menu. The old items go, a separator line and three new items are added, one item is greyed out and one is ticked. It is done in a <a href="taskevents.html">timed task</a>, because the window and its list must be there first.</p></div></div>
+<div class="step"><div class="num">5</div><div class="sb"><div class="code" data-code="c = LiveMacro.MENU.ITEMCOUNT();
+n1 = LiveMacro.MENU.ITEMNAME(1);
+v1 = LiveMacro.MENU.ITEMVERB(&#x27;SCRIPTOPEN&#x27;);
+k = LiveMacro.MENU.ISCHECKED(&#x27;SCRIPTOPEN&#x27;);">c = LiveMacro.MENU.ITEMCOUNT();
+n1 = LiveMacro.MENU.ITEMNAME(1);
+v1 = LiveMacro.MENU.ITEMVERB('SCRIPTOPEN');
+k = LiveMacro.MENU.ISCHECKED('SCRIPTOPEN');<button class="copy" type="button">Copy</button></div><p class="mean">Read the menu back, inside the same task: how many items, the name of the first, the action of an item, and whether it is ticked.</p></div></div>
 </div>
-<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the service</code><div>The group the part belongs to, here <b>GUICLA</b>.</div></div><div class="feat"><code>2  the part</code><div>The menu, by the name it was registered under.</div></div><div class="feat"><code>3  the event</code><div>1 before an item is added, 2 after it is added, 3 before the menu opens, 4 item chosen, 5 item carried out.</div></div><div class="feat"><code>4  the item</code><div>The name of the menu item, or empty for the whole menu.</div></div></div>
+<div class="card reveal"><h2>What you give it</h2><div class="feat"><code>1  the service</code><div>The group the part belongs to, here <b>GUICLA</b>.</div></div><div class="feat"><code>2  the part</code><div>The menu, by the name it was registered under.</div></div><div class="feat"><code>3  the event</code><div>1 before an item is added, 2 after it is added, 3 before the menu opens, 4 item chosen, 5 item carried out, 6 menu closed with nothing chosen, 7 the tag sub menu opened or left.</div></div><div class="feat"><code>4  the item</code><div>The name of the menu item, or empty for the whole menu.</div></div></div>
+<div class="card reveal"><h2>What a menu can be told</h2><div class="feat"><code>ADDITEM(name, text, action)</code><div>Adds an item. The action is one the list knows, such as <b>TAGMENU</b>. Left empty, the item belongs to the script, and event 4 is its action.</div></div><div class="feat"><code>ADDSEPARATOR()</code><div>Adds a line between items.</div></div><div class="feat"><code>REMOVEITEM, SETTEXT, SETICON</code><div>Take an item away, or change its text or its picture.</div></div><div class="feat"><code>ENABLEITEM(name, 0 or 1)</code><div>Greys an item out, or allows it again.</div></div><div class="feat"><code>CHECKITEM(name, 0 or 1)</code><div>Takes the tick off an item, or puts it on.</div></div><div class="feat"><code>ISCHECKED(name)</code><div>Whether the item is ticked.</div></div><div class="feat"><code>ITEMCOUNT(), ITEMNAME(n), ITEMVERB(name)</code><div>How many items there are, the name of one, and its action.</div></div><div class="feat"><code>RESET()</code><div>Empties the menu, ready to be designed.</div></div></div>
 <div class="card reveal note"><h2>Good to know</h2><ul><li>The lines in braces are kept, not run, when the statement is read. They run each time the event comes.</li><li>The part must be registered by the application first. If it is not there, nothing is joined and no error is shown.</li><li>For windows and their controls, and for everything made with Qt, use <a href="wguievents.html">wguievents</a>.</li></ul></div>
 <div class="card reveal"><h2>Worked examples</h2><p style="margin-top:0;color:#64748b">Step-by-step guides that use guievents together with related services.</p><div class="grid" style="padding:0"><a class="svc" href="guides/application-events.html"><b>&#9881; Control the UBS application</b><span>Open application windows and run timed tasks from a script</span></a></div></div>
 <div class="nav reveal"><a href="objectevents.html"><small>&larr; Previous in For developers</small><b>objectevents</b></a><a class="nx" href="appevents.html"><small>Next in For developers &rarr;</small><b>appevents</b></a></div></main>
